@@ -110,10 +110,10 @@ return loadConfig().then((sites) => {
 const list = buildSiteList(sites);
 return {
 class: [
-{ type_id: 'movie', type_name: ''},
-{ type_id: 'anime', type_name: ''},
-{ type_id: 'cloud', type_name: ''},
-{ type_id: 'other', type_name: ''},
+{ type_id: 'movie', type_name: '【电影】'},
+{ type_id: 'anime', type_name: '【动漫】'},
+{ type_id: 'cloud', type_name: '【云盘】'},
+{ type_id: 'other', type_name: '【其他】'},
 ],
 list,
 filters: {},
@@ -186,7 +186,7 @@ sources.forEach((source, sourceIndex) => {
 source.split('#').filter(Boolean).forEach((part) => {
 const [name, url] = part.split('$');
 if (!url) return;
-episodes.push({ name: name || ``, url: url.trim(), source: sourceIndex});
+episodes.push({ name: name || `【第${episodes.length + 1}集】`, url: url.trim(), source: sourceIndex});
 });
 });
 return episodes;
@@ -264,14 +264,14 @@ return 'movie';
 }
 
 function groupTitle(group) {
-if (group === 'movie') return '';
-if (group === 'anime') return '';
-if (group === 'cloud') return '';
-return '';
+if (group === 'movie') return '【电影】';
+if (group === 'anime') return '【动漫】';
+if (group === 'cloud') return '【云盘】';
+return '【其他】';
 }
 
 function cleanSiteTitle(value) {
-return String(value || '').replace(/^[\[\(]/, '').replace(/\s+/g, ' ').trim();
+return String(value || '').replace(/^[\[\(【].*?[\]\)】]/, '').replace(/\s+/g, ' ').trim();
 }
 
 function extensionFromURL(url) {
