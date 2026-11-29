@@ -1,0 +1,10 @@
+{
+  "sites": [
+    {
+      "name": "[兔]玩偶哥哥☁️",
+      "type": 3,
+      "api": "csp_wogg_tu",
+      "ext": "https://cdn.jsdelivr.net/gh/xiaobaitulele/xptv@main/vod/wogg_tu.js"
+    }
+  ]
+}
