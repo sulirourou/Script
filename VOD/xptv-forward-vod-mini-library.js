@@ -24,22 +24,32 @@ const SOURCE_TYPE = 'vod';
 const SUBSCRIPTION_URL = 'https://raw.githubusercontent.com/sulirourou/Script/main/VOD/all.json';
 const DEFAULT_SITES = [];
 const USER_AGENT = 'Mozilla/5.0 (compatible; DreamBy/1.0)';
+function logError() { try { if (typeof console !== 'undefined' && console.error) console.error.apply(console, arguments); } catch (e) {} }
 
 let configCache = null;
 let loadConfigPromise = null;
 
 function fetchJSON(url, options = {}) {
-return fetch(url, {
-...options,
-headers: {
-Accept: 'application/json',
-'User-Agent': USER_AGENT,
-...(options.headers || {}),
-},
-signal: AbortSignal.timeout(15000),
-}).then((response) => {
-if (!response.ok) throw new Error(`HTTP ${response.status}`);
-return response.json();
+const headers = { Accept: 'application/json', 'User-Agent': USER_AGENT, ...(options.headers || {}) };
+let p;
+if (typeof Widget !== 'undefined' && Widget.http && typeof Widget.http.get === 'function') {
+p = Widget.http.get(url, { headers: headers, timeout: 15 });
+} else if (typeof $http !== 'undefined' && $http && typeof $http.get === 'function') {
+p = $http.get(url, { headers: headers, timeout: 15 });
+} else if (typeof fetch === 'function') {
+p = fetch(url, { headers: headers, redirect: 'follow' }).then(function (resp) {
+if (!resp.ok) throw new Error('HTTP ' + resp.status);
+return resp.text();
+});
+} else {
+return Promise.reject(new Error('当前小程序环境缺少 HTTP 请求能力'));
+}
+return Promise.resolve(p).then(function (response) {
+const raw = response && response.data !== undefined ? response.data : response && response.body !== undefined ? response.body : response;
+if (raw && typeof raw === 'object') return raw;
+const text = String(raw == null ? '' : raw).trim();
+if (!text) throw new Error('HTTP 空响应');
+return JSON.parse(text);
 });
 }
 
@@ -77,7 +87,7 @@ return true;
 return configCache;
 })
 .catch((error) => {
-console.error('[XPTV Forward VOD] load config failed', error);
+logError('[XPTV Forward VOD] load config failed', error);
 configCache = normalizeSites(DEFAULT_SITES);
 return configCache;
 });
@@ -148,7 +158,7 @@ vod_content: item.vod_content || item.vod_blurb || '',
 site,
 }));
 }
-} catch (error) { console.error('[XPTV Forward VOD] search failed', site.url, error);}
+} catch (error) { logError('[XPTV Forward VOD] search failed', site.url, error);}
 }
 return [];
 })();
@@ -232,7 +242,7 @@ vod_play_url: playUrl,
 episodes,
 };
 })
-.catch((error) => { console.error('[XPTV Forward VOD] detail failed', error); return { vod_id: vodId, vod_name: vodName, episodes: []};});
+.catch((error) => { logError('[XPTV Forward VOD] detail failed', error); return { vod_id: vodId, vod_name: vodName, episodes: []};});
 }
 
 function getPlay(id) {
