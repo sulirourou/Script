@@ -16,9 +16,9 @@ DOMAIN,tmead.y.qq.com,DIRECT
 
 [Script]
 # 获取/刷新 CK：原 QX script-request-body
-request if ${url} ~= /^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/QQMusic.js?v=2.0.1") with tag="QQ音乐获取CK", timeout=20, requires_body=true
+request if ${url} ~= /^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/QQMusic.js?v=loader-20261219") with tag="QQ音乐获取CK", timeout=20, requires_body=true
 # 定时任务：原 QX task_local，每 5 分钟一轮
-cron "0,5,10,15,20,25,30,35,40,45,50,55 * * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/QQMusic.js?v=2.0.1") with tag="QQ音乐全部任务", timeout=300
+cron "0,5,10,15,20,25,30,35,40,45,50,55 * * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/QQMusic.js?v=loader-20261219") with tag="QQ音乐全部任务", timeout=300
 
 [Mitm]
 hostname = u6.y.qq.com
