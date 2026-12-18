@@ -1,0 +1,24 @@
+#!name = QQ音乐 签到与金币领奖
+#!desc = 自动金币签到、自动金币任务、自动获取并刷新 CK。进入 QQ 音乐金币签到页保存登录凭证，每 5 分钟自动运行。原 QX 版脚本已适配 Loon API
+#!openUrl = https://apps.apple.com/app/id414603431
+#!author = 怎么肥事
+#!homepage = https://y.qq.com
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QQMusic.png
+#!source = b9f6a9bc5c2c5f28852d1ddbb6f96a6ee66d5cb9063276d22844e5b7f7d4a4f2
+#!system = iOS,iPadOS,tvOS,macOS
+#!date = 2026-12-19
+#!tag = QQ音乐,签到
+#!type = normal
+
+[Rule]
+# 作者要求：tmead.y.qq.com 走直连
+DOMAIN,tmead.y.qq.com,DIRECT
+
+[Script]
+# 获取/刷新 CK：原 QX script-request-body
+request if ${url} ~= /^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/QQMusic.js") with tag="QQ音乐获取CK", timeout=20, requires_body=true
+# 定时任务：原 QX task_local，每 5 分钟一轮
+cron "0,5,10,15,20,25,30,35,40,45,50,55 * * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/QQMusic.js") with tag="QQ音乐全部任务", timeout=300
+
+[Mitm]
+hostname = u6.y.qq.com
