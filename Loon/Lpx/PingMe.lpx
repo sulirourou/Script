@@ -12,11 +12,11 @@
 
 [Script]
 # 获取 CK：原 QX script-request-header
-request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219") with tag="PingMe获取CK", timeout=20, requires_body=true
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe获取CK", timeout=20, requires_body=true
 # 保存邀请码：原 QX script-response-body
-response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219") with tag="PingMe邀请码", timeout=20, requires_body=true
+response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe邀请码", timeout=20, requires_body=true
 # 每日任务：原 QX task_local 25 8 * * *
-cron "25 8 * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219") with tag="PingMe签到与5次视频", timeout=300
+cron "25 8 * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe签到与5次视频", timeout=300
 
 [Mitm]
 hostname = api.pingmeapp.net

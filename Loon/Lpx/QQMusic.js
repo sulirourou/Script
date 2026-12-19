@@ -3,7 +3,14 @@
 // 本文件只做 QX->Loon API 兼容层，每次运行实时拉取原作者最新脚本执行，作者更新自动同步
 // 原脚本地址：https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/qqmusic.js
 (function () {
-  var ORIGINAL_URL = "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/qqmusic.js";
+  var ORIGINAL_FILE = "qqmusic.js";
+  var MARKER = "qqmusic";
+  var MIRRORS = [
+    "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/",
+    "https://testingcf.jsdelivr.net/gh/ZenmoFeiShi/Qx@main/",
+    "https://gcore.jsdelivr.net/gh/ZenmoFeiShi/Qx@main/",
+    "https://cdn.jsdelivr.net/gh/ZenmoFeiShi/Qx@main/"
+  ];
   var APP_NAME = "QQ音乐";
   var NOTIFY_CAPTURE = true;
   function mapKey(k) {
@@ -40,15 +47,22 @@
     }
     realDone(v);
   };
-  $httpClient.get({ url: ORIGINAL_URL + "?t=" + Date.now(), timeout: 10000 }, function (error, response, data) {
-    if (error || !response || response.status !== 200 || !data) {
-      $notification.post(APP_NAME, "加载原作者脚本失败", String(error || ("HTTP " + (response && response.status))));
+  function tryLoad(i, lastError) {
+    if (i >= MIRRORS.length) {
+      $notification.post(APP_NAME, "加载原作者脚本失败", String(lastError || "全部镜像均失败"));
       globalThis.$done(typeof $request !== "undefined" || typeof $response !== "undefined" ? {} : undefined);
       return;
     }
-    try { (0, eval)(data); } catch (e) {
-      $notification.post(APP_NAME, "原作者脚本执行失败", String((e && e.message) || e));
-      globalThis.$done(typeof $request !== "undefined" || typeof $response !== "undefined" ? {} : undefined);
-    }
-  });
+    $httpClient.get({ url: MIRRORS[i] + ORIGINAL_FILE + "?t=" + Date.now(), timeout: 8000 }, function (error, response, data) {
+      if (error || !response || response.status !== 200 || !data || data.indexOf(MARKER) < 0) {
+        tryLoad(i + 1, error || ("HTTP " + (response && response.status)));
+        return;
+      }
+      try { (0, eval)(data); } catch (e) {
+        $notification.post(APP_NAME, "原作者脚本执行失败", String((e && e.message) || e));
+        globalThis.$done(typeof $request !== "undefined" || typeof $response !== "undefined" ? {} : undefined);
+      }
+    });
+  }
+  tryLoad(0, null);
 })();
