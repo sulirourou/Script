@@ -12,11 +12,11 @@
 
 [Script]
 # 获取 CK：原 QX script-request-header
-request if ${url} ~= /^https:\/\/m\.pinduoduo\.net\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDDDK.js?v=loader-20261221") with tag="拼多多获取CK", timeout=20, requires_body=true
-request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDDDK.js?v=loader-20261221") with tag="拼多多获取CK", timeout=20, requires_body=true
-request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDDDK.js?v=loader-20261221") with tag="拼多多获取CK", timeout=20, requires_body=true
+request if ${url} ~= /^https:\/\/m\.pinduoduo\.net\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDDDK.js?v=loader-20261221b") with tag="拼多多获取CK", timeout=20, requires_body=false
+request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDDDK.js?v=loader-20261221b") with tag="拼多多获取CK", timeout=20, requires_body=false
+request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDDDK.js?v=loader-20261221b") with tag="拼多多获取CK", timeout=20, requires_body=false
 # 每日任务：原 QX task_local 18 8 * * *
-cron "18 8 * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDDDK.js?v=loader-20261221") with tag="拼多多打卡", timeout=300
+cron "18 8 * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDDDK.js?v=loader-20261221b") with tag="拼多多打卡", timeout=300
 
 [Mitm]
 hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
