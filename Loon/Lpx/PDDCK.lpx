@@ -1,0 +1,24 @@
+#!name = 拼多多 CK 捕获（独立插件）
+#!desc = 打开拼多多百亿补贴会员打卡页，自动捕获并保存登录凭证；仅抓 CK，不打卡。存储键与原打卡脚本一致。
+#!author = 基于 TG@ZenMoFiShi 的 pdddk.js 提取
+#!icon = https://raw.githubusercontent.com/fishdown/Icon/refs/heads/master/app/pdd.png
+#!date = 2026-12-21
+#!tag = 拼多多,CK,工具
+#!type = normal
+
+# 部署说明：本插件由本文件（配置）与 pdd_ck.js（脚本）两部分组成。
+# script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDDCK.js?v=20261221") 为相对路径写法。若安装后脚本未生效，请把该处
+# 改成脚本的实际可访问地址，例如 script("https://你的域名/pdd_ck.js")。
+# 脚本与打卡脚本共用存储键 pdd_loon_state_v1，因此两者可共享捕获到的 CK。
+# 依赖 Loon 新版 Script 语法，建议 loon_version >= 3.5.1(983)。
+
+[Argument]
+enableCap = switch,true,type=boolean,tag=启用捕获
+notifyOn = switch,true,type=boolean,tag=捕获后通知
+stateKey = input,"pdd_loon_state_v1",type=string,tag=存储键名,desc=一般无需修改，需与打卡脚本一致
+
+[Script]
+request if ${url} ~= /^https:\/\/(m\.pinduoduo\.net|api\.pinduoduo\.com\/api|mobile\.yangkeduo\.com)\//i then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDDCK.js?v=20261221", {${enableCap}, ${notifyOn}, ${stateKey}}) with enable=${enableCap}, requires_body=false, timeout=20, tag="PDD-CK 捕获"
+
+[Mitm]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
