@@ -1,12 +1,12 @@
-#!name = WeTalk 签到+视频奖励
-#!desc = 每日签到+5次视频奖励。启用后打开 WeTalk「我」页获取 CK，每天 08:55 自动执行。原 QX 版脚本已适配 Loon API
+#!name = WeTalk
+#!desc = 签到+视频奖励：每日签到+5次视频奖励。启用后打开 WeTalk「我」页获取 CK，每天 08:55 自动执行。原 QX 版脚本已适配 Loon API
 #!openUrl = https://apps.apple.com/app/id455447012
 #!author = 怎么肥事
 #!homepage = https://wetalkapp.com
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/45/e6/49/45e64994-7147-60c8-6e7a-9c35f15afd20/AppIcon-WeTalk-1x_U007emarketing-0-5-0-sRGB-85-220-0.png/512x512bb.jpg
 #!source = fd3c812f03485b0db771a5e85e4ff6e80d80a0c02f3fb0412da654fa728001f6
 #!system = iOS,iPadOS,tvOS,macOS
-#!date = 2026-12-19
+#!date = 2026-12-24
 #!tag = WeTalk,签到
 #!type = normal
 

@@ -1,5 +1,5 @@
-#!name = 美的服务签到
-#!desc = 美的服务每日签到，每天 09:10 自动运行；打开美的服务小程序抓取登录材料
+#!name = 美的服务
+#!desc = 签到：每日签到，每天 09:10 自动运行；打开美的服务小程序抓取登录材料
 #!openUrl = https://apps.apple.com/app/id948600146
 #!author = 怎么肥事
 #!homepage = https://www.midea.com

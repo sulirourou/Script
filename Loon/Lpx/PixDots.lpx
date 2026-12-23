@@ -1,0 +1,16 @@
+#!name = 颂拼豆
+#!desc = 签到：每日自动签到，每天 08:05 自动运行；打开颂拼豆 App 抓取登录材料
+#!openUrl = https://apps.apple.com/cn/app/%E9%A2%82%E6%8B%BC%E8%B1%86/id6746666092
+#!author = Muse
+#!source = 25e7693a3e71d663e006f8cb5795d6798a0fb258d606c9f72d19f132aaa84106
+#!system = iOS,iPadOS,tvOS,macOS
+#!date = 2026-12-24
+#!tag = 颂拼豆,签到
+#!type = normal
+
+[Script]
+request if ${url} ~= /^https:\/\/api\.pixdots\.com:1127\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261224") with tag="颂拼豆获取CK", timeout=20
+cron "5 8 * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261224") with tag="颂拼豆签到", timeout=300
+
+[Mitm]
+hostname = api.pixdots.com
