@@ -9,9 +9,15 @@
 #!tag = 颂拼豆,签到
 #!type = normal
 
+[Argument]
+getCK = switch,true,tag=获取CK,desc=打开颂拼豆 App 时自动保存登录材料，获取后可关闭
+autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
+signTime = input,"5 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:05
+
 [Script]
-request if ${url} ~= /^https:\/\/api\.pixdots\.com:1127\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261224") with tag="颂拼豆获取CK", timeout=20
-cron "5 8 * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261224") with tag="颂拼豆签到", timeout=300
+request if ${url} ~= /^https:\/\/api\.pixdots\.com:1127\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261224b") with tag="颂拼豆获取CK", timeout=20, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261224b") with tag="颂拼豆签到", timeout=300, enable=${autoSign}
+generic then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261224b") with tag="颂拼豆手动签到", timeout=300
 
 [Mitm]
 hostname = api.pixdots.com
