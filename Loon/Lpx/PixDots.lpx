@@ -1,7 +1,8 @@
 #!name = 颂拼豆
 #!desc = 签到：每日自动签到，每天 08:05 自动运行；打开颂拼豆 App 抓取登录材料
-#!openUrl = https://apps.apple.com/cn/app/%E9%A2%82%E6%8B%BC%E8%B1%86/id6746666092
+#!openUrl = https://apps.apple.com/app/id6746666092
 #!author = Muse
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ae/87/bc/ae87bc5d-5a4f-5309-1988-6c8f0d3e19f2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg
 #!source = 25e7693a3e71d663e006f8cb5795d6798a0fb258d606c9f72d19f132aaa84106
 #!system = iOS,iPadOS,tvOS,macOS
 #!date = 2026-12-24
