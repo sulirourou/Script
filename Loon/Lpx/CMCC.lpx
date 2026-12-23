@@ -1,0 +1,22 @@
+#!name = 中国移动签到
+#!desc = 中国移动每日签到，每天 08:05 自动运行；打开中国移动 App 抓取登录材料
+#!author = 怎么肥事
+#!homepage = https://www.10086.cn
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChinaMobile.png
+#!source = 38f7af75fe9df71027e183564ff66529f2b2ad15310911e099847e0dbbd6fec6
+#!system = iOS,iPadOS,tvOS,macOS
+#!date = 2026-12-23
+#!tag = 中国移动,签到
+#!type = normal
+
+[Script]
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=loader-20261223") with tag="中国移动获取CK", timeout=20, requires_body=false
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=loader-20261223") with tag="中国移动获取CK", timeout=20, requires_body=false
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=loader-20261223") with tag="中国移动获取CK", timeout=20, requires_body=true
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=loader-20261223") with tag="中国移动获取CK", timeout=20, requires_body=true
+request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=loader-20261223") with tag="中国移动获取CK", timeout=20, requires_body=true
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=loader-20261223") with tag="中国移动获取CK", timeout=20, requires_body=true
+cron "5 8 * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=loader-20261223") with tag="中国移动签到", timeout=300
+
+[Mitm]
+hostname = wx.10086.cn, client.app.coc.10086.cn
