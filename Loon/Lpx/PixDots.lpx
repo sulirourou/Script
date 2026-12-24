@@ -18,5 +18,8 @@ signTime = input,"5 8 * * *",tag=签到时间,desc=cron 表达式，默认每天
 request if ${url} ~= /^https:\/\/api\.pixdots\.com:1127\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261224b") with tag="颂拼豆获取CK", timeout=20, enable=${getCK}
 cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261224b") with tag="颂拼豆签到", timeout=300, enable=${autoSign}
 
+[Rule]
+DOMAIN-SUFFIX,pixdots.com,DIRECT
+
 [Mitm]
 hostname = api.pixdots.com
