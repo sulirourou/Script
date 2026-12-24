@@ -2,7 +2,7 @@
 #!desc = 净化：关闭 SSP 广告层与广告 SDK，清空信息流/详情页/悬浮轮播广告，关闭底部弹窗与首页广告弹窗，隐藏「添加到主屏幕」横幅，清空播放器前后贴与暂停广告，屏蔽统计与广告埋点
 #!author = 怎么肥事
 #!homepage = https://github.com/ZenmoFeiShi/Qx
-#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/AdBlack.png
+#!icon = https://www.heiliao.com/favicon.ico
 #!source = 2087ba7e8d1d10d097750e14ea221c0db9ba95b281ec9d09e7802f7e1ad5794e
 #!system = iOS,iPadOS,tvOS,macOS
 #!date = 2026-12-24
