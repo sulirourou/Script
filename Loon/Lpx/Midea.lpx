@@ -2,7 +2,7 @@
 #!desc = 签到：每日签到，每天 09:10 自动运行；打开美的服务小程序抓取登录材料
 #!openUrl = https://apps.apple.com/app/id948600146
 #!author = 怎么肥事
-#!homepage = https://www.midea.com
+#!homepage = https://github.com/ZenmoFeiShi/Qx
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d9/af/ca/d9afca4f-46f6-29a3-943c-f5befbbd5789/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg
 #!source = c3ee98f033db641d1fef3a695f105f16ed10b40f4298b61ac107a77fd77523a1
 #!system = iOS,iPadOS,tvOS,macOS
@@ -10,11 +10,16 @@
 #!tag = 美的,签到
 #!type = normal
 
+[Argument]
+getCK = switch,true,tag=获取CK,desc=打开美的服务小程序时自动保存登录材料，获取后可关闭
+autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
+signTime = input,"10 9 * * *",tag=签到时间,desc=cron 表达式，默认每天 09:10
+
 [Script]
-response if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=loader-20261224") with tag="美的服务获取CK", timeout=20, requires_body=true
-request if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=loader-20261224") with tag="美的服务获取CK", timeout=20, requires_body=false
-request if ${url} ~= /^https:\/\/mcsp-api\.midea\.com\/api\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=loader-20261224") with tag="美的服务获取CK", timeout=20, requires_body=false
-cron "10 9 * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=loader-20261224") with tag="美的服务签到", timeout=300
+response if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=loader-20261224") with tag="美的服务获取CK", timeout=20, requires_body=true, enable=${getCK}
+request if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=loader-20261224") with tag="美的服务获取CK", timeout=20, requires_body=false, enable=${getCK}
+request if ${url} ~= /^https:\/\/mcsp-api\.midea\.com\/api\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=loader-20261224") with tag="美的服务获取CK", timeout=20, requires_body=false, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=loader-20261224") with tag="美的服务签到", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = mcsp.midea.com, mcsp-api.midea.com

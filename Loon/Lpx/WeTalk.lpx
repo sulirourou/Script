@@ -2,7 +2,7 @@
 #!desc = 签到+视频奖励：每日签到+5次视频奖励。启用后打开 WeTalk「我」页获取 CK，每天 08:55 自动执行。原 QX 版脚本已适配 Loon API
 #!openUrl = https://apps.apple.com/app/id455447012
 #!author = 怎么肥事
-#!homepage = https://wetalkapp.com
+#!homepage = https://github.com/ZenmoFeiShi/Qx
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/45/e6/49/45e64994-7147-60c8-6e7a-9c35f15afd20/AppIcon-WeTalk-1x_U007emarketing-0-5-0-sRGB-85-220-0.png/512x512bb.jpg
 #!source = fd3c812f03485b0db771a5e85e4ff6e80d80a0c02f3fb0412da654fa728001f6
 #!system = iOS,iPadOS,tvOS,macOS
@@ -10,13 +10,18 @@
 #!tag = WeTalk,签到
 #!type = normal
 
+[Argument]
+getCK = switch,true,tag=获取CK,desc=打开WeTalk「我」页时自动保存登录材料，获取后可关闭
+autoSign = switch,true,tag=自动签到,desc=每天定时自动签到与视频奖励
+signTime = input,"55 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:55
+
 [Script]
 # 获取 CK：原 QX script-request-header
-request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=loader-20261219b") with tag="WeTalk获取CK", timeout=20, requires_body=true
+request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=loader-20261219b") with tag="WeTalk获取CK", timeout=20, requires_body=true, enable=${getCK}
 # 保存邀请码：原 QX script-response-body
-response if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=loader-20261219b") with tag="WeTalk邀请码", timeout=20, requires_body=true
+response if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=loader-20261219b") with tag="WeTalk邀请码", timeout=20, requires_body=true, enable=${getCK}
 # 每日任务：原 QX task_local 55 8 * * *
-cron "55 8 * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=loader-20261219b") with tag="WeTalk签到与5次视频", timeout=300
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=loader-20261219b") with tag="WeTalk签到与5次视频", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = api.wetalkapp.com

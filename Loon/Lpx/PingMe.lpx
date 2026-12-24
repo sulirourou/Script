@@ -2,7 +2,7 @@
 #!desc = 签到+视频奖励：每日签到+5次视频奖励。启用后打开 PingMe「我的」页获取 CK，每天 08:25 自动执行。原 QX 版脚本已适配 Loon API
 #!openUrl = https://apps.apple.com/app/id1444762648
 #!author = 怎么肥事
-#!homepage = https://www.pingme.tel
+#!homepage = https://github.com/ZenmoFeiShi/Qx
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a2/c5/9f/a2c59f3e-be77-cd0f-1f5c-533f933ff404/AppIcon-0-0-1x_U007emarketing-0-8-0-0-sRGB-85-220.png/512x512bb.jpg
 #!source = 92208245901f80e0f13a969638d23e16f2d82e96ccd495267441d80a180f5a5e
 #!system = iOS,iPadOS,tvOS,macOS
@@ -10,13 +10,18 @@
 #!tag = PingMe,签到
 #!type = normal
 
+[Argument]
+getCK = switch,true,tag=获取CK,desc=打开PingMe「我的」页时自动保存登录材料，获取后可关闭
+autoSign = switch,true,tag=自动签到,desc=每天定时自动签到与视频奖励
+signTime = input,"25 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:25
+
 [Script]
 # 获取 CK：原 QX script-request-header
-request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe获取CK", timeout=20, requires_body=true
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe获取CK", timeout=20, requires_body=true, enable=${getCK}
 # 保存邀请码：原 QX script-response-body
-response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe邀请码", timeout=20, requires_body=true
+response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe邀请码", timeout=20, requires_body=true, enable=${getCK}
 # 每日任务：原 QX task_local 25 8 * * *
-cron "25 8 * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe签到与5次视频", timeout=300
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe签到与5次视频", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = api.pingmeapp.net
