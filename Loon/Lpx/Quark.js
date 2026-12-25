@@ -15,10 +15,9 @@ if (typeof $request !== "undefined") {
   });
   if (q.kps && q.sign && q.vcode) {
     const ck = JSON.stringify({ kps: q.kps, sign: q.sign, vcode: q.vcode });
-    if ($persistentStore.read(KEY) !== ck) {
-      $persistentStore.write(ck, KEY);
-      notify("CK 已保存", "以后每天自动签到，可关闭获取CK开关");
-    }
+    const first = !$persistentStore.read(KEY);
+    $persistentStore.write(ck, KEY);
+    if (first) notify("CK 已保存", "以后每天自动签到，可关闭获取CK开关");
   }
   $done({});
 } else {

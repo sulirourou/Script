@@ -16,8 +16,11 @@ autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
 signTime = input,"10 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:10
 
 [Script]
-request if ${url} ~= /^https:\/\/drive-m\.quark\.cn\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Quark.js?v=20261225") with tag="夸克网盘获取CK", timeout=20, enable=${getCK}
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Quark.js?v=20261225") with tag="夸克网盘签到", timeout=300, enable=${autoSign}
+request if ${url} ~= /^https:\/\/drive-m\.quark\.cn\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Quark.js?v=20261225b") with tag="夸克网盘获取CK", timeout=20, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Quark.js?v=20261225b") with tag="夸克网盘签到", timeout=300, enable=${autoSign}
+
+[Rule]
+DOMAIN-SUFFIX,quark.cn,DIRECT
 
 [Mitm]
 hostname = drive-m.quark.cn
