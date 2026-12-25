@@ -1,5 +1,5 @@
 const KEY = "Tieba_CK";
-function notify(t, s) { $notification.post("贴吧签到", t, s || ""); }
+function notify(t, s) { console.log("贴吧签到 " + t + "\n" + (s || "")); $notification.post("贴吧签到", t, s || ""); }
 if (typeof $request !== "undefined") {
   const h = $request.headers || {};
   const cookie = h.Cookie || h.cookie || "";
