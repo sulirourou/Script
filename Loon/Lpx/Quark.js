@@ -2,7 +2,7 @@
 // 获取CK: 打开夸克网盘 App, 从 drive-m.quark.cn 请求里保存 kps/sign/vcode
 // 自动签到: 查询成长信息, 未签到则提交签到领空间
 const KEY = "Quark_CK";
-function notify(sub, body) { $notification.post("夸克网盘签到", sub, body); }
+function notify(sub, body) { console.log("夸克网盘签到 " + sub + "\n" + (body || "")); $notification.post("夸克网盘签到", sub, body); }
 function fmt(bytes) {
   const u = ["B","KB","MB","GB","TB"]; let i = 0, n = Number(bytes) || 0;
   while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
