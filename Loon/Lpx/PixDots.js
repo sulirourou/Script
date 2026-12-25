@@ -1,7 +1,7 @@
 // 颂拼豆签到 v1.0 (2026-12-24) Muse
 // 抓 CK: 打开 PixDots App 任意页面自动保存登录头; 定时: 每天自动签到
 const KEY = "PixDots_CK";
-function notify(t, sub, body) { console.log(t + " " + sub + "\n" + (body || "")); notify(t, sub, body); }
+function notify(t, sub, body) { console.log(t + " " + sub + "\n" + (body || "")); $notification.post(t, sub, body); }
 if (typeof $request !== "undefined" && $request && $request.url) {
   const h = $request.headers || {};
   const get = (n) => h[n] || h[n.toLowerCase()] || h[n.toUpperCase()] || "";
