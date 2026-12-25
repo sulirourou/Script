@@ -22,20 +22,22 @@ if (typeof $request !== "undefined") {
         let forums = [];
         try { forums = JSON.parse(d2).data.like_forum || []; } catch (e) {}
         if (!forums.length) { notify("签到失败", "没获取到关注的吧"); $done(); return; }
-        let done = 0, ok = 0, already = 0, fail = [];
-        forums.forEach((f) => {
+        let i = 0, ok = 0, already = 0, fail = [];
+        (function next() {
+          if (i >= forums.length) {
+            notify("签到完成", `成功 ${ok}，已签 ${already}` + (fail.length ? `，失败 ${fail.length}：${fail.join("、")}` : ""));
+            $done(); return;
+          }
+          const f = forums[i++];
           const body = "ie=utf-8&kw=" + encodeURIComponent(f.forum_name) + "&tbs=" + tbs;
           $httpClient.post({ url: "https://tieba.baidu.com/sign/add", headers: Object.assign({ "Content-Type": "application/x-www-form-urlencoded" }, headers), body }, (e3, r3, d3) => {
             let j = {}; try { j = JSON.parse(d3); } catch (e) {}
             if (j.no === 0) ok++;
             else if (j.no === 1101) already++;
             else fail.push(f.forum_name);
-            if (++done === forums.length) {
-              notify("签到完成", `成功 ${ok}，已签 ${already}` + (fail.length ? `，失败 ${fail.length}：${fail.join("、")}` : ""));
-              $done();
-            }
+            setTimeout(next, 800);
           });
-        });
+        })();
       });
     });
   }
