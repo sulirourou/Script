@@ -1,5 +1,5 @@
 #!name = PingMe
-#!desc = 签到+视频奖励：每日签到+5次视频奖励。启用后打开 PingMe「我的」页获取 CK，每天 08:25 自动执行。原 QX 版脚本已适配 Loon API
+#!desc = 签到+视频奖励：每日签到+5次视频奖励。启用后打开 PingMe「我的」页获取 CK，每天 08:04 自动执行。原 QX 版脚本已适配 Loon API
 #!openUrl = https://apps.apple.com/app/id1444762648
 #!author = 怎么肥事
 #!homepage = https://github.com/ZenmoFeiShi/Qx
@@ -13,7 +13,7 @@
 [Argument]
 getCK = switch,true,tag=获取CK,desc=打开PingMe「我的」页时自动保存登录材料，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到与视频奖励
-signTime = input,"25 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:25
+signTime = input,"4 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:04
 
 [Script]
 # 获取 CK：原 QX script-request-header

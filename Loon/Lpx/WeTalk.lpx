@@ -1,5 +1,5 @@
 #!name = WeTalk
-#!desc = 签到+视频奖励：每日签到+5次视频奖励。启用后打开 WeTalk「我」页获取 CK，每天 08:55 自动执行。原 QX 版脚本已适配 Loon API
+#!desc = 签到+视频奖励：每日签到+5次视频奖励。启用后打开 WeTalk「我」页获取 CK，每天 08:06 自动执行。原 QX 版脚本已适配 Loon API
 #!openUrl = https://apps.apple.com/app/id455447012
 #!author = 怎么肥事
 #!homepage = https://github.com/ZenmoFeiShi/Qx
@@ -13,7 +13,7 @@
 [Argument]
 getCK = switch,true,tag=获取CK,desc=打开WeTalk「我」页时自动保存登录材料，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到与视频奖励
-signTime = input,"55 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:55
+signTime = input,"6 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:06
 
 [Script]
 # 获取 CK：原 QX script-request-header

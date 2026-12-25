@@ -1,5 +1,5 @@
 #!name = 中国移动
-#!desc = 签到：每日签到，每天 08:05 自动运行；打开中国移动 App 抓取登录材料
+#!desc = 签到：每日签到，每天 08:02 自动运行；打开中国移动 App 抓取登录材料
 #!author = 怎么肥事
 #!homepage = https://github.com/ZenmoFeiShi/Qx
 #!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChinaMobile.png
@@ -12,7 +12,7 @@
 [Argument]
 getCK = switch,true,tag=获取CK,desc=打开中国移动 App时自动保存登录材料，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
-signTime = input,"5 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:05
+signTime = input,"2 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:02
 
 [Script]
 request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=loader-20261223") with tag="中国移动获取CK", timeout=20, requires_body=false, enable=${getCK}
