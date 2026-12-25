@@ -22,18 +22,18 @@ if (typeof $request !== "undefined") {
         let forums = [];
         try { forums = JSON.parse(d2).data.like_forum || []; } catch (e) {}
         if (!forums.length) { notify("签到失败", "没获取到关注的吧"); $done(); return; }
-        let i = 0, ok = 0, already = 0, fail = [];
+        let i = 0, ok = [], already = [], fail = [];
         (function next() {
           if (i >= forums.length) {
-            notify("签到完成", `成功 ${ok}，已签 ${already}` + (fail.length ? `，失败 ${fail.length}：${fail.join("、")}` : ""));
+            notify("签到完成", `✅ 成功 ${ok.length}：${ok.join("、") || "无"}\n☑️ 已签 ${already.length}：${already.join("、") || "无"}` + (fail.length ? `\n❌ 失败 ${fail.length}：${fail.join("、")}` : ""));
             $done(); return;
           }
           const f = forums[i++];
           const body = "ie=utf-8&kw=" + encodeURIComponent(f.forum_name) + "&tbs=" + tbs;
           $httpClient.post({ url: "https://tieba.baidu.com/sign/add", headers: Object.assign({ "Content-Type": "application/x-www-form-urlencoded" }, headers), body }, (e3, r3, d3) => {
             let j = {}; try { j = JSON.parse(d3); } catch (e) {}
-            if (j.no === 0) ok++;
-            else if (j.no === 1101) already++;
+            if (j.no === 0) ok.push(f.forum_name);
+            else if (j.no === 1101) already.push(f.forum_name);
             else fail.push(f.forum_name);
             setTimeout(next, 800);
           });
