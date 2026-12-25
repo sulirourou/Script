@@ -15,7 +15,7 @@ if (typeof $request !== "undefined") {
   let ck = null;
   try { ck = JSON.parse($persistentStore.read(KEY) || "null"); } catch (e) {}
   function headers() {
-    return { "x-access-token": ck ? ck.token : "", "x-running-env": ck ? ck.env : "", "x-request-id": ck ? ck.rid : "", "Content-Type": "application/x-www-form-urlencoded" };
+    let rid = ""; for (let i = 0; i < 64; i++) rid += "0123456789abcdef"[Math.floor(Math.random() * 16)]; return { "x-access-token": ck ? ck.token : "", "x-running-env": ck ? ck.env : "", "x-request-id": rid, "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "WeiFeng/5.0 (iPhone; iOS 17.0)" };
   }
   function sign(retried) {
     $httpClient.post({ url: "https://api.wfdata.club/v1/attendance/userSignIn", headers: headers(), body: "" }, (err, resp, data) => {
