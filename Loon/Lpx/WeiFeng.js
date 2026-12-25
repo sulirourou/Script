@@ -1,5 +1,5 @@
 const KEY = "WeiFeng_CK";
-function notify(t, s) { $notification.post("威锋签到", t, s || ""); }
+function notify(t, s) { console.log("威锋签到 " + t + " " + (s || "")); $notification.post("威锋签到", t, s || ""); }
 if (typeof $request !== "undefined") {
   const h = $request.headers || {};
   const get = (n) => h[n] || h[n.toLowerCase()] || h[n.toUpperCase()] || "";
@@ -20,7 +20,7 @@ if (typeof $request !== "undefined") {
   function sign(retried) {
     $httpClient.post({ url: "https://api.wfdata.club/v1/attendance/userSignIn", headers: headers(), body: "" }, (err, resp, data) => {
       if (err) { notify("签到失败", String(err)); $done(); return; }
-      let j; try { j = JSON.parse(data); } catch (e) { notify("签到失败", "响应解析失败"); $done(); return; }
+      console.log("威锋签到响应 " + (resp && resp.status) + " " + String(data).slice(0, 200)); let j; try { j = JSON.parse(data); } catch (e) { notify("签到失败", "响应解析失败 HTTP " + (resp && resp.status) + "：" + String(data).slice(0, 80)); $done(); return; }
       const code = j.status && j.status.code, msg = (j.status && j.status.message) || "";
       if (code === 0 || code === 1021) {
         $httpClient.get({ url: "https://api.wfdata.club/v1/user/homePageInfo", headers: headers() }, (e2, r2, d2) => {
