@@ -11,17 +11,17 @@
 #!type = normal
 
 [Argument]
-getCK = switch,true,tag=获取CK,desc=打开PingMe「我的」页时自动保存登录材料，获取后可关闭
+getCK = switch,true,tag=获取CK,desc=打开PingMe「我的」页时自动保存 CK，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到与视频奖励
 signTime = input,"4 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:04
 
 [Script]
 # 获取 CK：原 QX script-request-header
-request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe获取CK", timeout=20, requires_body=true, enable=${getCK}
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=20261225e") with tag="PingMe获取CK", timeout=20, requires_body=true, enable=${getCK}
 # 保存邀请码：原 QX script-response-body
-response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe邀请码", timeout=20, requires_body=true, enable=${getCK}
+response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=20261225e") with tag="PingMe邀请码", timeout=20, requires_body=true, enable=${getCK}
 # 每日任务：原 QX task_local 25 8 * * *
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=loader-20261219b") with tag="PingMe签到与5次视频", timeout=300, enable=${autoSign}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=20261225e") with tag="PingMe签到与5次视频", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = api.pingmeapp.net

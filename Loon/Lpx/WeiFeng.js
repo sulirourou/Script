@@ -48,5 +48,5 @@ if (typeof $request !== "undefined") {
   }
   if (!ck && arg.username && arg.password) { ck = { token: "", env: "", rid: "" }; login(); }
   else if (!ck) { notify("签到失败", "未获取 CK，请打开威锋 App"); $done(); }
-  else sign(false);
+  else { console.log("威锋 CK 长度 token=" + (ck.token||"").length + " env=" + (ck.env||"").length + " rid=" + (ck.rid||"").length); sign(false); }
 }

@@ -1,5 +1,5 @@
 #!name = 颂拼豆
-#!desc = 签到：每日自动签到，每天 08:00 自动运行；打开颂拼豆 App 抓取登录材料
+#!desc = 签到：每日自动签到，每天 08:00 自动运行；打开颂拼豆 App 获取 CK
 #!openUrl = https://apps.apple.com/app/id6746666092
 #!author = Muse
 #!homepage = https://github.com/sulirourou/Script/blob/main/Loon/Lpx/PixDots.lpx
@@ -11,13 +11,13 @@
 #!type = normal
 
 [Argument]
-getCK = switch,true,tag=获取CK,desc=打开颂拼豆 App 时自动保存登录材料，获取后可关闭
+getCK = switch,true,tag=获取CK,desc=打开颂拼豆 App 时自动保存 CK，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
 signTime = input,"0 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:00
 
 [Script]
-request if ${url} ~= /^https:\/\/api\.pixdots\.com:1127\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261224b") with tag="颂拼豆获取CK", timeout=20, enable=${getCK}
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261224b") with tag="颂拼豆签到", timeout=300, enable=${autoSign}
+request if ${url} ~= /^https:\/\/api\.pixdots\.com:1127\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261225e") with tag="颂拼豆获取CK", timeout=20, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261225e") with tag="颂拼豆签到", timeout=300, enable=${autoSign}
 
 [Rule]
 DOMAIN-SUFFIX,pixdots.com,DIRECT
