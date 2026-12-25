@@ -6,29 +6,47 @@ if (typeof $request !== "undefined") {
   const token = get("x-access-token");
   if (token) {
     const old = $persistentStore.read(KEY);
-    const ck = JSON.stringify({ token, env: get("x-running-env"), rid: get("x-request-id") });
-    $persistentStore.write(ck, KEY);
+    $persistentStore.write(JSON.stringify({ token, env: get("x-running-env"), rid: get("x-request-id") }), KEY);
     if (!old) notify("CK 已保存", "以后每天自动签到");
   }
   $done({});
 } else {
-  const raw = $persistentStore.read(KEY);
-  if (!raw) { notify("签到失败", "未获取 CK，请打开威锋 App"); $done(); }
-  else {
-    const ck = JSON.parse(raw);
-    const headers = { "x-access-token": ck.token, "x-running-env": ck.env, "x-request-id": ck.rid, "Content-Type": "application/x-www-form-urlencoded" };
-    $httpClient.post({ url: "https://api.wfdata.club/v1/attendance/userSignIn", headers, body: "" }, (err, resp, data) => {
+  const arg = (typeof $argument === "object" && $argument) || {};
+  let ck = null;
+  try { ck = JSON.parse($persistentStore.read(KEY) || "null"); } catch (e) {}
+  function headers() {
+    return { "x-access-token": ck ? ck.token : "", "x-running-env": ck ? ck.env : "", "x-request-id": ck ? ck.rid : "", "Content-Type": "application/x-www-form-urlencoded" };
+  }
+  function sign(retried) {
+    $httpClient.post({ url: "https://api.wfdata.club/v1/attendance/userSignIn", headers: headers(), body: "" }, (err, resp, data) => {
       if (err) { notify("签到失败", String(err)); $done(); return; }
       let j; try { j = JSON.parse(data); } catch (e) { notify("签到失败", "响应解析失败"); $done(); return; }
       const code = j.status && j.status.code, msg = (j.status && j.status.message) || "";
       if (code === 0 || code === 1021) {
-        $httpClient.get({ url: "https://api.wfdata.club/v1/user/homePageInfo", headers }, (e2, r2, d2) => {
+        $httpClient.get({ url: "https://api.wfdata.club/v1/user/homePageInfo", headers: headers() }, (e2, r2, d2) => {
           let extra = "";
           try { const info = JSON.parse(d2).data; extra = `连续签到 ${info.signInTotalCount} 天，威币 ${info.weTicket}`; } catch (e) {}
           notify(code === 0 ? "签到成功" : "今日已签到", extra);
           $done();
         });
-      } else { notify("签到失败", msg || ("code " + code) + "，请打开威锋 App 刷新 CK"); $done(); }
+      } else if (!retried && arg.username && arg.password) {
+        login();
+      } else { notify("签到失败", (msg || ("code " + code)) + "，请打开威锋 App 刷新 CK"); $done(); }
     });
   }
+  function login() {
+    const body = "account=" + encodeURIComponent(arg.username) + "&password=" + encodeURIComponent(arg.password);
+    $httpClient.post({ url: "https://api.wfdata.club/v1/auth/signin", headers: headers(), body }, (err, resp, data) => {
+      let j; try { j = JSON.parse(data); } catch (e) { notify("签到失败", "重新登录失败"); $done(); return; }
+      if (j.status && j.status.code === 0 && j.data && j.data.accessToken) {
+        ck = ck || {};
+        ck.token = j.data.accessToken;
+        $persistentStore.write(JSON.stringify(ck), KEY);
+        sign(true);
+      } else { notify("签到失败", "重新登录失败：" + ((j.status && j.status.message) || "")); $done(); }
+    });
+  }
+  if (!ck && arg.username && arg.password) { ck = { token: "", env: "", rid: "" }; login(); }
+  else if (!ck) { notify("签到失败", "未获取 CK，请打开威锋 App"); $done(); }
+  else sign(false);
 }

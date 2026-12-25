@@ -14,13 +14,15 @@
 getCK = switch,true,tag=获取CK,desc=打开威锋 App 时自动保存登录材料，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
 signTime = input,"12 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:12
+username = input,"",tag=账号,desc=可选，CK 失效时自动重新登录
+password = input,"",tag=密码,desc=可选，只保存在本机
 
 [Rule]
 DOMAIN-SUFFIX,wfdata.club,DIRECT
 
 [Script]
 request if ${url} ~= /^https:\/\/api\.wfdata\.club\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.js?v=20261225") with tag="威锋获取CK", timeout=20, enable=${getCK}
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.js?v=20261225") with tag="威锋签到", timeout=300, enable=${autoSign}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.js?v=20261225b", {username:${username}, password:${password}}) with tag="威锋签到", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = api.wfdata.club
