@@ -12,7 +12,7 @@
 
 [Rewrite]
 request if ${url} ~= /^https:\/\/(hub\.)?kelee\.one/ then request.header.set("User-Agent", "StashCore/2.7.1 Stash/2.7.1 Clash/1.11.0")
-response if ${url} ~= /^https:\/\/(hub\.)?kelee\.one/ then response.header.add("Content-Disposition", "inline") | response.header.set("Content-Type", "text/plain;charset=utf-8")
+response if ${url} ~= /^https:\/\/kelee\.one/ then response.header.add("Content-Disposition", "inline") | response.header.set("Content-Type", "text/plain;charset=utf-8")
 
 [Mitm]
 hostname = kelee.one, hub.kelee.one
