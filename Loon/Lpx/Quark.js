@@ -28,7 +28,7 @@ if (typeof $request !== "undefined") {
     const params = "pr=ucpro&fr=android&kps=" + ck.kps + "&sign=" + ck.sign + "&vcode=" + ck.vcode;
     const infoUrl = "https://drive-m.quark.cn/1/clouddrive/capacity/growth/info?" + params;
     const signUrl = "https://drive-m.quark.cn/1/clouddrive/capacity/growth/sign?" + params;
-    $httpClient.get({ url: infoUrl, timeout: 20 }, (err, resp, data) => {
+    $httpClient.get({ url: infoUrl }, (err, resp, data) => {
       try {
         const info = JSON.parse(data).data;
         const cap = info.cap_sign;
@@ -37,7 +37,7 @@ if (typeof $request !== "undefined") {
           notify("今日已签到 +" + fmt(cap.sign_daily_reward), "总容量 " + total + "，连签 " + cap.sign_progress + "/" + cap.sign_target);
           $done();
         } else {
-          $httpClient.post({ url: signUrl, timeout: 20, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sign_cyclic: true }) }, (e2, r2, d2) => {
+          $httpClient.post({ url: signUrl, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sign_cyclic: true }) }, (e2, r2, d2) => {
             try {
               const reward = JSON.parse(d2).data.sign_daily_reward;
               notify("签到成功 +" + fmt(reward), "总容量 " + total + "，连签 " + (cap.sign_progress + 1) + "/" + cap.sign_target);
