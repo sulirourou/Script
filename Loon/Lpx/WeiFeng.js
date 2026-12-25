@@ -11,7 +11,7 @@ if (typeof $request !== "undefined") {
   }
   $done({});
 } else {
-  const arg = (typeof $argument === "object" && $argument) || {};
+  let arg = (typeof $argument === "object" && $argument) || {}; if (typeof $argument === "string" && $argument.indexOf(",") !== -1) { const p = $argument.split(","); arg = { username: p[0], password: p.slice(1).join(",") }; }
   let ck = null;
   try { ck = JSON.parse($persistentStore.read(KEY) || "null"); } catch (e) {}
   function headers() {
