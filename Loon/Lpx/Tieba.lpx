@@ -1,0 +1,26 @@
+#!name = 百度贴吧
+#!desc = 签到：每日自动签到关注的吧，每天 08:14 自动运行；打开贴吧 App 抓取登录材料
+#!openUrl = https://apps.apple.com/app/id477927812
+#!author = Muse
+#!homepage = https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Tieba.lpx
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ad/fd/5f/adfd5fd0-3762-2b33-8af8-473684f8886a/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg
+#!source = d651ef7cdc32862a5da482883463643a92bf4b9335b93381bed493d1e2a9cefc
+#!system = iOS,iPadOS,tvOS,macOS
+#!date = 2026-12-25
+#!tag = 百度贴吧,签到
+#!type = normal
+
+[Argument]
+getCK = switch,true,tag=获取CK,desc=打开贴吧 App 时自动保存登录材料，获取后可关闭
+autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
+signTime = input,"14 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:14
+
+[Rule]
+DOMAIN-SUFFIX,tieba.baidu.com,DIRECT
+
+[Script]
+request if ${url} ~= /^https:\/\/tieba\.baidu\.com\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Tieba.js?v=20261225") with tag="贴吧获取CK", timeout=20, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Tieba.js?v=20261225") with tag="贴吧签到", timeout=300, enable=${autoSign}
+
+[Mitm]
+hostname = tieba.baidu.com
