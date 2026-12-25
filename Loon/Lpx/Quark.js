@@ -1,0 +1,52 @@
+// 夸克网盘签到 v1.0 (2026-12-25)
+// 获取CK: 打开夸克网盘 App, 从 drive-m.quark.cn 请求里保存 kps/sign/vcode
+// 自动签到: 查询成长信息, 未签到则提交签到领空间
+const KEY = "Quark_CK";
+function notify(sub, body) { $notification.post("夸克网盘签到", sub, body); }
+function fmt(bytes) {
+  const u = ["B","KB","MB","GB","TB"]; let i = 0, n = Number(bytes) || 0;
+  while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+  return n.toFixed(2) + " " + u[i];
+}
+if (typeof $request !== "undefined") {
+  const q = {};
+  ($request.url.split("?")[1] || "").split("&").forEach(p => {
+    const i = p.indexOf("="); if (i > 0) q[p.slice(0, i)] = p.slice(i + 1);
+  });
+  if (q.kps && q.sign && q.vcode) {
+    const ck = JSON.stringify({ kps: q.kps, sign: q.sign, vcode: q.vcode });
+    if ($persistentStore.read(KEY) !== ck) {
+      $persistentStore.write(ck, KEY);
+      notify("CK 已保存", "以后每天自动签到，可关闭获取CK开关");
+    }
+  }
+  $done({});
+} else {
+  const raw = $persistentStore.read(KEY);
+  if (!raw) { notify("未获取CK", "请打开夸克网盘 App 进入签到页获取"); $done(); }
+  else {
+    const ck = JSON.parse(raw);
+    const params = "pr=ucpro&fr=android&kps=" + ck.kps + "&sign=" + ck.sign + "&vcode=" + ck.vcode;
+    const infoUrl = "https://drive-m.quark.cn/1/clouddrive/capacity/growth/info?" + params;
+    const signUrl = "https://drive-m.quark.cn/1/clouddrive/capacity/growth/sign?" + params;
+    $httpClient.get({ url: infoUrl, timeout: 20 }, (err, resp, data) => {
+      try {
+        const info = JSON.parse(data).data;
+        const cap = info.cap_sign;
+        const total = fmt(info.total_capacity);
+        if (cap.sign_daily) {
+          notify("今日已签到 +" + fmt(cap.sign_daily_reward), "总容量 " + total + "，连签 " + cap.sign_progress + "/" + cap.sign_target);
+          $done();
+        } else {
+          $httpClient.post({ url: signUrl, timeout: 20, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sign_cyclic: true }) }, (e2, r2, d2) => {
+            try {
+              const reward = JSON.parse(d2).data.sign_daily_reward;
+              notify("签到成功 +" + fmt(reward), "总容量 " + total + "，连签 " + (cap.sign_progress + 1) + "/" + cap.sign_target);
+            } catch (ex) { notify("签到失败", "接口返回异常，可能 CK 已失效，请重新打开 App 获取"); }
+            $done();
+          });
+        }
+      } catch (ex) { notify("签到失败", "查询成长信息失败，可能 CK 已失效，请重新打开 App 获取"); $done(); }
+    });
+  }
+}

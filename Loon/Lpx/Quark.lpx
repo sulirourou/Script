@@ -1,0 +1,23 @@
+#!name = 夸克网盘
+#!desc = 签到：每日自动签到领空间，每天 08:10 自动运行；打开夸克网盘 App 进入签到页抓取登录材料
+#!openUrl = https://apps.apple.com/app/id6755949705
+#!author = Muse
+#!homepage = https://github.com/sulirourou/Script/blob/main/Loon/Lpx/Quark.lpx
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/02/69/e1/0269e1f4-1ace-5a2c-2067-75319a9e09fd/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg
+#!source = cd77056e4f65da687b5c0e9c8e61a3ac7ee29f0bce86797ba21183686f8c27a9
+#!system = iOS,iPadOS,tvOS,macOS
+#!date = 2026-12-25
+#!tag = 夸克网盘,签到
+#!type = normal
+
+[Argument]
+getCK = switch,true,tag=获取CK,desc=打开夸克网盘 App 时自动保存登录材料，获取后可关闭
+autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
+signTime = input,"10 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:10
+
+[Script]
+request if ${url} ~= /^https:\/\/drive-m\.quark\.cn\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Quark.js?v=20261225") with tag="夸克网盘获取CK", timeout=20, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Quark.js?v=20261225") with tag="夸克网盘签到", timeout=300, enable=${autoSign}
+
+[Mitm]
+hostname = drive-m.quark.cn
