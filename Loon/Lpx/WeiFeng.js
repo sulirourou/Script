@@ -15,7 +15,7 @@ if (typeof $request !== "undefined") {
   let ck = null;
   try { ck = JSON.parse($persistentStore.read(KEY) || "null"); } catch (e) {}
   function headers() {
-    return { "x-access-token": ck ? ck.token : "", "x-running-env": ck ? ck.env : "", "x-request-id": ck ? ck.rid : "" };
+    return { "x-access-token": ck ? ck.token : "", "x-running-env": ck ? ck.env : "", "x-request-id": "UUhIl4ogsHmoE6MZNCc99B1mIRrrNqjukn0zzekcN3un0vaaH7FNHvgXi3qDMO9D" };
   }
   function sign(retried) {
     $httpClient.post({ url: "https://api.wfdata.club/v1/attendance/userSignIn", headers: headers() }, (err, resp, data) => {
