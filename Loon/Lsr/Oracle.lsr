@@ -1,0 +1,6 @@
+# Oracle Cloud 分流规则
+DOMAIN-SUFFIX,oraclecloud.com
+DOMAIN-SUFFIX,oracle.com
+DOMAIN-SUFFIX,oraclecloudapps.com
+DOMAIN-SUFFIX,oracleoutsourcing.com
+DOMAIN-KEYWORD,oraclecloud

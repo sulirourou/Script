@@ -1,0 +1,26 @@
+# Wise (TransferWise) 分流规则
+# 核心业务域名
+DOMAIN-SUFFIX,wise.com
+DOMAIN-SUFFIX,transferwise.com
+DOMAIN-SUFFIX,transferwise.tech
+DOMAIN-SUFFIX,wise-capsule.com
+DOMAIN-SUFFIX,wise-static.com
+# 身份验证与登录 (Okta)
+DOMAIN-SUFFIX,wise.okta.com
+# 技术、合规与基础设施
+DOMAIN-SUFFIX,tw-icp.com
+DOMAIN-SUFFIX,wise.cloud
+DOMAIN-SUFFIX,wise.engineering
+DOMAIN-SUFFIX,wise.jobs
+DOMAIN-SUFFIX,wise.social
+# 3D Secure 支付安全验证
+DOMAIN-SUFFIX,cardinalcommerce.com
+DOMAIN-SUFFIX,arkoselabs.com
+# 支付网关关联
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,adyen.com
+DOMAIN-SUFFIX,plaid.com
+# 关键词匹配
+DOMAIN-KEYWORD,transferwise
+DOMAIN-KEYWORD,wise-bank
+DOMAIN-KEYWORD,wise
