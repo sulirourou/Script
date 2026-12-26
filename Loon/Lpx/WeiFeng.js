@@ -3,7 +3,7 @@ function notify(t, s) { console.log("威锋签到 " + t + " " + (s || "")); $not
 if (typeof $request !== "undefined") {
   const h = $request.headers || {};
   const get = (n) => h[n] || h[n.toLowerCase()] || h[n.toUpperCase()] || "";
-  const token = get("x-access-token");
+  const token = get("x-access-token"); console.log("威锋抓CK触发 token长度=" + token.length + " 头=" + Object.keys(h).join(","));
   if (token) {
     const old = $persistentStore.read(KEY);
     $persistentStore.write(JSON.stringify({ token, env: get("x-running-env"), rid: get("x-request-id") }), KEY);
