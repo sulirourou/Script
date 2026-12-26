@@ -1,12 +1,21 @@
 const KEY = "WeiFeng_CK";
 function notify(t, s) { console.log("威锋签到 " + t + " " + (s || "")); $notification.post("威锋签到", t, s || ""); }
+
+const _origNotify = notify;
+notify = function(t, s) {
+  const ct = Number($persistentStore.read(KEY + "_time") || 0);
+  if (ct && Date.now() - ct > 36 * 3600 * 1000 && !/CK 已/.test(t)) s = (s ? s + "；" : "") + "CK 已超过 36 小时，若失败请打开 App 刷新";
+  $persistentStore.write(JSON.stringify({ time: new Date().toISOString(), title: t, detail: s || "" }), KEY + "_result");
+  _origNotify(t, s);
+};
+
 if (typeof $request !== "undefined") {
   const h = $request.headers || {};
   const get = (n) => h[n] || h[n.toLowerCase()] || h[n.toUpperCase()] || "";
   const token = get("x-access-token"); console.log("威锋抓CK触发 token长度=" + token.length + " 头=" + Object.keys(h).join(","));
   if (token) {
     const old = $persistentStore.read(KEY);
-    $persistentStore.write(JSON.stringify({ token, env: get("x-running-env"), rid: get("x-request-id") }), KEY);
+    $persistentStore.write(JSON.stringify({ token, env: get("x-running-env"), rid: get("x-request-id") }), KEY); $persistentStore.write(String(Date.now()), KEY + "_time");
     notify(old ? "CK 已刷新" : "CK 已保存", "以后每天自动签到");
   }
   $done({});
@@ -41,7 +50,7 @@ if (typeof $request !== "undefined") {
       if (j.status && j.status.code === 0 && j.data && j.data.accessToken) {
         ck = ck || {};
         ck.token = j.data.accessToken;
-        $persistentStore.write(JSON.stringify(ck), KEY);
+        $persistentStore.write(JSON.stringify(ck), KEY); $persistentStore.write(String(Date.now()), KEY + "_time");
         sign(true);
       } else { notify("签到失败", "重新登录失败：" + ((j.status && j.status.message) || "")); $done(); }
     });

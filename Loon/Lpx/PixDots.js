@@ -2,6 +2,15 @@
 // 抓 CK: 打开 PixDots App 任意页面自动保存登录头; 定时: 每天自动签到
 const KEY = "PixDots_CK";
 function notify(t, sub, body) { console.log(t + " " + sub + "\n" + (body || "")); $notification.post(t, sub, body); }
+
+const _origNotify = notify;
+notify = function(t, s) {
+  const ct = Number($persistentStore.read(KEY + "_time") || 0);
+  if (ct && Date.now() - ct > 36 * 3600 * 1000 && !/CK 已/.test(t)) s = (s ? s + "；" : "") + "CK 已超过 36 小时，若失败请打开 App 刷新";
+  $persistentStore.write(JSON.stringify({ time: new Date().toISOString(), title: t, detail: s || "" }), KEY + "_result");
+  _origNotify(t, s);
+};
+
 if (typeof $request !== "undefined" && $request && $request.url) {
   const h = $request.headers || {};
   const get = (n) => h[n] || h[n.toLowerCase()] || h[n.toUpperCase()] || "";
@@ -13,7 +22,7 @@ if (typeof $request !== "undefined" && $request && $request.url) {
       version: get("version") || "3.12.0",
     });
     if ($persistentStore.read(KEY) !== ck) {
-      $persistentStore.write(ck, KEY);
+      $persistentStore.write(ck, KEY); $persistentStore.write(String(Date.now()), KEY + "_time");
       notify("颂拼豆签到", "CK 已保存", "以后每天自动签到");
     }
   }

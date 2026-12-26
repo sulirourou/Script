@@ -3,6 +3,15 @@
 // 自动签到: 查询成长信息, 未签到则提交签到领空间
 const KEY = "Quark_CK";
 function notify(sub, body) { console.log("夸克网盘签到 " + sub + "\n" + (body || "")); $notification.post("夸克网盘签到", sub, body); }
+
+const _origNotify = notify;
+notify = function(t, s) {
+  const ct = Number($persistentStore.read(KEY + "_time") || 0);
+  if (ct && Date.now() - ct > 36 * 3600 * 1000 && !/CK 已/.test(t)) s = (s ? s + "；" : "") + "CK 已超过 36 小时，若失败请打开 App 刷新";
+  $persistentStore.write(JSON.stringify({ time: new Date().toISOString(), title: t, detail: s || "" }), KEY + "_result");
+  _origNotify(t, s);
+};
+
 function fmt(bytes) {
   const u = ["B","KB","MB","GB","TB"]; let i = 0, n = Number(bytes) || 0;
   while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
@@ -16,7 +25,7 @@ if (typeof $request !== "undefined") {
   if (q.kps && q.sign && q.vcode) {
     const ck = JSON.stringify({ kps: q.kps, sign: q.sign, vcode: q.vcode });
     const first = !$persistentStore.read(KEY);
-    $persistentStore.write(ck, KEY);
+    $persistentStore.write(ck, KEY); $persistentStore.write(String(Date.now()), KEY + "_time");
     if (first) notify("CK 已保存", "以后每天自动签到，可关闭获取CK开关");
   }
   $done({});
