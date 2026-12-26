@@ -6,7 +6,7 @@
 #!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QQMusic.png
 #!source = b9f6a9bc5c2c5f28852d1ddbb6f96a6ee66d5cb9063276d22844e5b7f7d4a4f2
 #!system = iOS,iPadOS,tvOS,macOS
-#!date = 2026-12-24
+#!date = 2026-12-26
 #!tag = QQ音乐,签到
 #!type = normal
 
@@ -18,6 +18,8 @@ signTime = input,"0,5,10,15,20,25,30,35,40,45,50,55 * * * *",tag=签到时间,de
 [Rule]
 # 作者要求：tmead.y.qq.com 走直连
 DOMAIN,tmead.y.qq.com,DIRECT
+DOMAIN,u6.y.qq.com,DIRECT
+DOMAIN,u.y.qq.com,DIRECT
 
 [Script]
 # 获取/刷新 CK：原 QX script-request-body
