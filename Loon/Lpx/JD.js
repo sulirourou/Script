@@ -23,11 +23,16 @@ if (typeof $request !== "undefined") {
       console.log("京东签到响应 " + (resp && resp.status) + " " + String(data).slice(0, 300));
       let j; try { j = JSON.parse(data); } catch (e) { notify("签到失败", "响应解析失败 HTTP " + (resp && resp.status)); $done(); return; }
       const award = j.data && j.data.dailyAward && j.data.dailyAward.beanAward;
-      if (j.code === "0" && award) notify("签到成功", "获得京豆 " + award.beanCount);
-      else if (j.errorCode === "S109") notify("签到繁忙", "当前签到人数较多，稍后再试");
-      else if (j.code === "0") notify("今日已签到", (j.data && j.data.signStatus) || "");
-      else notify("签到失败", j.errorMessage || j.message || ("code " + j.code) + "，请打开京东 App 刷新 CK");
-      $done();
+      let title, sub;
+      if (j.code === "0" && award) { title = "签到成功"; sub = "获得京豆 " + award.beanCount; }
+      else if (j.errorCode === "S109") { title = "签到繁忙"; sub = "当前签到人数较多，稍后再试"; }
+      else if (j.code === "0") { title = "今日已签到"; sub = (j.data && j.data.signStatus) || ""; }
+      else { title = "签到失败"; sub = j.errorMessage || j.message || ("code " + j.code); }
+      $httpClient.get({ url: "https://wq.jd.com/user_new/info/GetJDUserInfoUnion?orgFlag=JD_PinGou_New&callSource=mainorder&channel=4&isHomewhite=0&sceneval=2&g_login_type=1&g_ty=ls", headers: { Cookie: ck, "User-Agent": "JD4iPhone/167637 (iPhone; iOS 17.0; Scale/3.00)" } }, (e2, r2, d2) => {
+        try { const info = JSON.parse(d2); const bean = info.data && info.data.assetInfo && info.data.assetInfo.beanNum; if (bean !== undefined) sub += (sub ? "，" : "") + "京豆总计 " + bean; } catch (e) {}
+        notify(title, sub);
+        $done();
+      });
     });
   }
 }
