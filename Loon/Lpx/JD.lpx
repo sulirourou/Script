@@ -19,8 +19,8 @@ signTime = input,"16 8 * * *",tag=签到时间,desc=cron 表达式，默认每�
 DOMAIN-SUFFIX,jd.com,DIRECT
 
 [Script]
-request if ${url} ~= /^https:\/\/api\.m\.jd\.com\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/JD.js?v=20261226d") with tag="京东获取CK", timeout=20, enable=${getCK}
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/JD.js?v=20261226d") with tag="京东签到", timeout=300, enable=${autoSign}
+request if ${url} ~= /^https:\/\/api\.m\.jd\.com\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/JDSign.js") with tag="京东获取CK", timeout=20, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/JDSign.js") with tag="京东签到", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = api.m.jd.com
