@@ -24,6 +24,7 @@ if (typeof $request !== "undefined") {
       let j; try { j = JSON.parse(data); } catch (e) { notify("签到失败", "响应解析失败 HTTP " + (resp && resp.status)); $done(); return; }
       const award = j.data && j.data.dailyAward && j.data.dailyAward.beanAward;
       if (j.code === "0" && award) notify("签到成功", "获得京豆 " + award.beanCount);
+      else if (j.errorCode === "S109") notify("签到繁忙", "当前签到人数较多，稍后再试");
       else if (j.code === "0") notify("今日已签到", (j.data && j.data.signStatus) || "");
       else notify("签到失败", j.errorMessage || j.message || ("code " + j.code) + "，请打开京东 App 刷新 CK");
       $done();
