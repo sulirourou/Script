@@ -1,0 +1,26 @@
+#!name = 京东
+#!desc = 签到：每日签到领京豆，每天 08:16 自动运行；打开京东 App 获取 CK
+#!openUrl = https://apps.apple.com/app/id414245413
+#!author = Muse
+#!homepage = https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/JD.lpx
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c8/bd/b9/c8bdb98a-7a65-0296-8359-5bc479668328/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg
+#!source = ef2253c07ed154dc2d3e901812e104724b381015aca96cfd4711735d78f8ec48
+#!system = iOS,iPadOS,tvOS,macOS
+#!date = 2026-12-26
+#!tag = 京东,签到
+#!type = normal
+
+[Argument]
+getCK = switch,true,tag=获取CK,desc=打开京东 App 时自动保存 CK，获取后可关闭
+autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
+signTime = input,"16 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:16
+
+[Rule]
+DOMAIN-SUFFIX,jd.com,DIRECT
+
+[Script]
+request if ${url} ~= /^https:\/\/api\.m\.jd\.com\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/JD.js?v=20261226a") with tag="京东获取CK", timeout=20, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/JD.js?v=20261226a") with tag="京东签到", timeout=300, enable=${autoSign}
+
+[Mitm]
+hostname = api.m.jd.com
