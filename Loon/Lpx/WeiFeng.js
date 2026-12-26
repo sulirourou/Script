@@ -11,7 +11,7 @@ if (typeof $request !== "undefined") {
   }
   $done({});
 } else {
-  let arg = (typeof $argument === "object" && $argument) || {}; if (typeof ctx !== "undefined" && ctx.env) { arg.username = arg.username || ctx.env.username || ctx.env.WF_USERNAME; arg.password = arg.password || ctx.env.password || ctx.env.WF_PASSWORD; } console.log("威锋账号参数 " + (arg.username ? "有" : "无")); if (typeof $argument === "string" && $argument.indexOf(",") !== -1) { const p = $argument.split(","); arg = { username: p[0], password: p.slice(1).join(",") }; }
+  let arg = (typeof $argument === "object" && $argument) || {}; if (typeof ctx !== "undefined" && ctx.env) { arg.username = arg.username || ctx.env.username || ctx.env.WF_USERNAME; arg.password = arg.password || ctx.env.password || ctx.env.WF_PASSWORD; } console.log("威锋ctx " + (typeof ctx) + " 账号参数 " + (arg.username ? "有" : "无")); if (typeof $argument === "string" && $argument.indexOf(",") !== -1) { const p = $argument.split(","); arg = { username: p[0], password: p.slice(1).join(",") }; }
   let ck = null;
   try { ck = JSON.parse($persistentStore.read(KEY) || "null"); } catch (e) {}
   function headers() {
