@@ -15,10 +15,10 @@ if (typeof $request !== "undefined") {
   let ck = null;
   try { ck = JSON.parse($persistentStore.read(KEY) || "null"); } catch (e) {}
   function headers() {
-    let rid = ""; for (let i = 0; i < 64; i++) rid += "0123456789abcdef"[Math.floor(Math.random() * 16)]; return { "x-access-token": ck ? ck.token : "", "x-running-env": ck ? ck.env : "", "x-request-id": rid, "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "WeiFeng/5.0 (iPhone; iOS 17.0)" };
+    return { "x-access-token": ck ? ck.token : "", "x-running-env": ck ? ck.env : "", "x-request-id": ck ? ck.rid : "" };
   }
   function sign(retried) {
-    $httpClient.post({ url: "https://api.wfdata.club/v1/attendance/userSignIn", headers: headers(), body: "" }, (err, resp, data) => {
+    $httpClient.post({ url: "https://api.wfdata.club/v1/attendance/userSignIn", headers: headers() }, (err, resp, data) => {
       if (err) { notify("签到失败", String(err)); $done(); return; }
       console.log("威锋签到响应 " + (resp && resp.status) + " " + String(data).slice(0, 200)); let j; try { j = JSON.parse(data); } catch (e) { notify("签到失败", "响应解析失败 HTTP " + (resp && resp.status) + "：" + String(data).slice(0, 80)); $done(); return; }
       const code = j.status && j.status.code, msg = (j.status && j.status.message) || "";
@@ -36,7 +36,7 @@ if (typeof $request !== "undefined") {
   }
   function login() {
     const body = "account=" + encodeURIComponent(arg.username) + "&password=" + encodeURIComponent(arg.password);
-    $httpClient.post({ url: "https://api.wfdata.club/v1/auth/signin", headers: headers(), body }, (err, resp, data) => {
+    $httpClient.post({ url: "https://api.wfdata.club/v1/auth/signin", headers: Object.assign(headers(), { "Content-Type": "application/x-www-form-urlencoded" }), body }, (err, resp, data) => {
       let j; try { j = JSON.parse(data); } catch (e) { notify("签到失败", "重新登录失败"); $done(); return; }
       if (j.status && j.status.code === 0 && j.data && j.data.accessToken) {
         ck = ck || {};
