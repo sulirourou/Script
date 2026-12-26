@@ -1,0 +1,173 @@
+{
+  "id": "sulirourou.signin.sub",
+  "name": "sulirourou 签到订阅",
+  "author": "@Muse",
+  "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/CheckIn.png",
+  "apps": [
+    {
+      "id": "sulirourou.pixdots_ck",
+      "name": "颂拼豆签到",
+      "author": "@Muse",
+      "keys": [
+        "PixDots_CK",
+        "PixDots_CK_time",
+        "PixDots_CK_result"
+      ],
+      "settings": [
+        {
+          "id": "PixDots_CK",
+          "name": "CK（自动捕获）",
+          "type": "textarea",
+          "val": "",
+          "desc": "由获取CK脚本自动写入，无需手填；含登录态，不要外传"
+        },
+        {
+          "id": "PixDots_CK_time",
+          "name": "CK 捕获时间",
+          "type": "text",
+          "val": "",
+          "desc": "毫秒时间戳，超过 36 小时签到通知会提醒刷新"
+        },
+        {
+          "id": "PixDots_CK_result",
+          "name": "上次签到结果",
+          "type": "textarea",
+          "val": "",
+          "desc": "最近一次签到的时间与结果"
+        }
+      ]
+    },
+    {
+      "id": "sulirourou.quark_ck",
+      "name": "夸克网盘签到",
+      "author": "@Muse",
+      "keys": [
+        "Quark_CK",
+        "Quark_CK_time",
+        "Quark_CK_result"
+      ],
+      "settings": [
+        {
+          "id": "Quark_CK",
+          "name": "CK（自动捕获）",
+          "type": "textarea",
+          "val": "",
+          "desc": "由获取CK脚本自动写入，无需手填；含登录态，不要外传"
+        },
+        {
+          "id": "Quark_CK_time",
+          "name": "CK 捕获时间",
+          "type": "text",
+          "val": "",
+          "desc": "毫秒时间戳，超过 36 小时签到通知会提醒刷新"
+        },
+        {
+          "id": "Quark_CK_result",
+          "name": "上次签到结果",
+          "type": "textarea",
+          "val": "",
+          "desc": "最近一次签到的时间与结果"
+        }
+      ]
+    },
+    {
+      "id": "sulirourou.weifeng_ck",
+      "name": "威锋签到",
+      "author": "@Muse",
+      "keys": [
+        "WeiFeng_CK",
+        "WeiFeng_CK_time",
+        "WeiFeng_CK_result"
+      ],
+      "settings": [
+        {
+          "id": "WeiFeng_CK",
+          "name": "CK（自动捕获）",
+          "type": "textarea",
+          "val": "",
+          "desc": "由获取CK脚本自动写入，无需手填；含登录态，不要外传"
+        },
+        {
+          "id": "WeiFeng_CK_time",
+          "name": "CK 捕获时间",
+          "type": "text",
+          "val": "",
+          "desc": "毫秒时间戳，超过 36 小时签到通知会提醒刷新"
+        },
+        {
+          "id": "WeiFeng_CK_result",
+          "name": "上次签到结果",
+          "type": "textarea",
+          "val": "",
+          "desc": "最近一次签到的时间与结果"
+        }
+      ]
+    },
+    {
+      "id": "sulirourou.tieba_ck",
+      "name": "百度贴吧签到",
+      "author": "@Muse",
+      "keys": [
+        "Tieba_CK",
+        "Tieba_CK_time",
+        "Tieba_CK_result"
+      ],
+      "settings": [
+        {
+          "id": "Tieba_CK",
+          "name": "CK（自动捕获）",
+          "type": "textarea",
+          "val": "",
+          "desc": "由获取CK脚本自动写入，无需手填；含登录态，不要外传"
+        },
+        {
+          "id": "Tieba_CK_time",
+          "name": "CK 捕获时间",
+          "type": "text",
+          "val": "",
+          "desc": "毫秒时间戳，超过 36 小时签到通知会提醒刷新"
+        },
+        {
+          "id": "Tieba_CK_result",
+          "name": "上次签到结果",
+          "type": "textarea",
+          "val": "",
+          "desc": "最近一次签到的时间与结果"
+        }
+      ]
+    },
+    {
+      "id": "sulirourou.jd_ck",
+      "name": "京东签到",
+      "author": "@Muse",
+      "keys": [
+        "JD_CK",
+        "JD_CK_time",
+        "JD_CK_result"
+      ],
+      "settings": [
+        {
+          "id": "JD_CK",
+          "name": "CK（自动捕获）",
+          "type": "textarea",
+          "val": "",
+          "desc": "由获取CK脚本自动写入，无需手填；含登录态，不要外传"
+        },
+        {
+          "id": "JD_CK_time",
+          "name": "CK 捕获时间",
+          "type": "text",
+          "val": "",
+          "desc": "毫秒时间戳，超过 36 小时签到通知会提醒刷新"
+        },
+        {
+          "id": "JD_CK_result",
+          "name": "上次签到结果",
+          "type": "textarea",
+          "val": "",
+          "desc": "最近一次签到的时间与结果"
+        }
+      ]
+    }
+  ]
+}
