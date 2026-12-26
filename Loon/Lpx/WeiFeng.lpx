@@ -21,8 +21,8 @@ password = input,"",tag=密码,desc=可选，只保存在本机
 DOMAIN-SUFFIX,wfdata.club,DIRECT
 
 [Script]
-request if ${url} ~= /^https:\/\/api\.wfdata\.club\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.js?v=20261226b") with tag="威锋获取CK", timeout=20, enable=${getCK}
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.js?v=20261226b") with tag="威锋签到", timeout=300, enable=${autoSign}
+request if ${url} ~= /^https:\/\/api\.wfdata\.club\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.js?v=20261226c") with tag="威锋获取CK", timeout=20, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.js?v=20261226c") with tag="威锋签到", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = api.wfdata.club

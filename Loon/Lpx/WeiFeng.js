@@ -7,7 +7,7 @@ if (typeof $request !== "undefined") {
   if (token) {
     const old = $persistentStore.read(KEY);
     $persistentStore.write(JSON.stringify({ token, env: get("x-running-env"), rid: get("x-request-id") }), KEY);
-    if (!old) notify("CK 已保存", "以后每天自动签到");
+    notify(old ? "CK 已刷新" : "CK 已保存", "以后每天自动签到");
   }
   $done({});
 } else {
