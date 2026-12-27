@@ -1,6 +1,7 @@
 name: "IP信息面板增强"
 description: "为节点IP信息面板增加出口信息、IPPure 纯净度与中转入口查询；策略组已内置，无需填变量；需将 IP 信息 URL 设为 http://ip-api.com/json/${ip}?lang=zh-CN&nc=1"
 author: "Bf0rest / Muse"
+icon: "network"
 
 real_ip_domains:
   - my.ippure.com
