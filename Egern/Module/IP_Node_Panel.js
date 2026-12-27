@@ -63,7 +63,8 @@ function __trunc(v, max) {
 
 function isDebugOn(ctx) {
   const v = ctx && ctx.env && ctx.env.DEBUG;
-  return v != null && /^(开启|on|true|1)$/i.test(String(v).trim());
+  if (v == null || String(v).trim() === '') return true;
+  return /^(开启|on|true|1)$/i.test(String(v).trim());
 }
 
 function flagOf(code) {
