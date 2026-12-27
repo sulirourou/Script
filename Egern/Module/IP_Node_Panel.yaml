@@ -25,7 +25,7 @@ env_schema:
     options:
       - 关闭（默认）
       - 开启
-    default_value: 关闭（默认）
+    default_value: 开启
 
 scriptings:
   - http_response:
