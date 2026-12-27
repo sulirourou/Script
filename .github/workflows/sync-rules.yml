@@ -1,0 +1,50 @@
+name: Sync Rules
+
+on:
+  schedule:
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download rules from blackmatrix7 (MagicRule author) Loon source
+        run: |
+          set -u
+          base="https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon"
+          pairs="HP:HP Tencent:Tencent Apple:Apple PayPal:PayPal Microsoft:Microsoft Google:Google YouTube:YouTube GitHub:GitHub GitLab:GitLab Spotify:Spotify Telegram:Telegram OpenAI:OpenAI Lan:Lan China:China ChinaIPs:ChinaIPs"
+          mkdir -p Loon/Lsr
+          for pair in $pairs; do
+            src="${pair%%:*}"
+            dst="${pair##*:}"
+            tmp="$(mktemp)"
+            if curl -sfL --max-time 60 "$base/$src/$src.list" -o "$tmp"; then
+              if grep -qE '^(DOMAIN|IP-CIDR|IP-ASN|GEOIP|PROCESS-NAME|URL-REGEX|USER-AGENT)' "$tmp" && ! grep -qi '<!DOCTYPE html' "$tmp"; then
+                cp "$tmp" "Loon/Lsr/$dst.lsr"
+                echo "OK $dst"
+              else
+                echo "SKIP $dst: content is not rules"
+              fi
+            else
+              echo "SKIP $dst: download failed"
+            fi
+            rm -f "$tmp"
+          done
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Loon/Lsr
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Sync rules from blackmatrix7 $(date -u +%Y-%m-%d)"
+            git push
+          fi
