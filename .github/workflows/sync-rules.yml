@@ -2,6 +2,7 @@ name: Sync Rules
 
 on:
   schedule:
+    # 每天北京时间 04:30（UTC 20:30）
     - cron: "30 20 * * *"
   workflow_dispatch:
 
@@ -14,18 +15,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download rules from blackmatrix7 (MagicRule author) Loon source
+      - name: Download rules (SynlenceRule aggregate source + MagicRule China)
         run: |
           set -u
-          base="https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon"
-          pairs="HP:HP Tencent:Tencent Apple:Apple PayPal:PayPal Microsoft:Microsoft Google:Google YouTube:YouTube GitHub:GitHub GitLab:GitLab Spotify:Spotify Telegram:Telegram OpenAI:OpenAI Lan:Lan China:China ChinaIPs:ChinaIPs"
+          base="https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Loon"
+          # 来源集名:仓库文件名
+          pairs="HP:HP Tencent:Tencent Apple:Apple PayPal:PayPal Microsoft:Microsoft Google:Google YouTube:YouTube GitHub:GitHub GitLab:GitLab Spotify:Spotify Telegram:Telegram OpenAI:OpenAI AI:GlobalAI Lan:Lan ChinaIPs:ChinaIPs"
           mkdir -p Loon/Lsr
           for pair in $pairs; do
             src="${pair%%:*}"
             dst="${pair##*:}"
             tmp="$(mktemp)"
             if curl -sfL --max-time 60 "$base/$src/$src.list" -o "$tmp"; then
-              if grep -qE '^(DOMAIN|IP-CIDR|IP-ASN|GEOIP|PROCESS-NAME|URL-REGEX|USER-AGENT)' "$tmp" && ! grep -qi '<!DOCTYPE html' "$tmp"; then
+              if grep -qE '^(DOMAIN|IP-CIDR|IP-ASN|GEOIP|PROCESS-NAME|URL-REGEX|USER-AGENT|AND|OR|NOT)' "$tmp" && ! grep -qi '<!DOCTYPE html' "$tmp"; then
                 cp "$tmp" "Loon/Lsr/$dst.lsr"
                 echo "OK $dst"
               else
@@ -36,6 +38,15 @@ jobs:
             fi
             rm -f "$tmp"
           done
+          # China 用 MagicRule 直链（哈希地址，作者更新后可能失效，失效则跳过不覆盖）
+          tmp="$(mktemp)"
+          if curl -sfL --max-time 60 "https://magicrule.pages.dev/data/_shared/artifacts/China_rules_25adbc0394103807.list" -o "$tmp" && grep -qE '^DOMAIN' "$tmp" && ! grep -qi '<!DOCTYPE html' "$tmp"; then
+            cp "$tmp" "Loon/Lsr/China.lsr"
+            echo "OK China"
+          else
+            echo "SKIP China: download failed or not rules"
+          fi
+          rm -f "$tmp"
 
       - name: Commit if changed
         run: |
@@ -45,6 +56,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Sync rules from blackmatrix7 $(date -u +%Y-%m-%d)"
+            git commit -m "Sync rules $(date -u +%Y-%m-%d)"
             git push
           fi
