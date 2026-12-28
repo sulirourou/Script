@@ -21,7 +21,15 @@
     setValueForKey: function (v, k) { return $persistentStore.write(v, mapKey(k)); },
     removeValueForKey: function (k) { return $persistentStore.write(null, mapKey(k)); }
   };
-  globalThis.$notify = function (t, s, b) { $notification.post(t, s, b || ""); };
+  globalThis.$notify = function (t, s, b) {
+    // 通知节流：每小时最多弹一次（任务每 5 分钟跑一次，避免刷屏）
+    try {
+      var last = parseInt($persistentStore.read("qqmusic_last_notify") || "0", 10);
+      if (Date.now() - last < 3600000) return;
+      $persistentStore.write(String(Date.now()), "qqmusic_last_notify");
+    } catch (e) {}
+    $notification.post(t, s, b || "");
+  };
   globalThis.$task = {
     fetch: function (opts) {
       return new Promise(function (resolve, reject) {
