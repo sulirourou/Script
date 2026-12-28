@@ -22,11 +22,14 @@
     removeValueForKey: function (k) { return $persistentStore.write(null, mapKey(k)); }
   };
   globalThis.$notify = function (t, s, b) {
-    // 通知节流：每小时最多弹一次（任务每 5 分钟跑一次，避免刷屏）
+    // 通知节流：每天早中晚各弹一次（8 点、13 点、20 点后第一次运行）
     try {
-      var last = parseInt($persistentStore.read("qqmusic_last_notify") || "0", 10);
-      if (Date.now() - last < 3600000) return;
-      $persistentStore.write(String(Date.now()), "qqmusic_last_notify");
+      var now = new Date();
+      var slot = now.getHours() >= 20 ? "20" : now.getHours() >= 13 ? "13" : now.getHours() >= 8 ? "8" : "";
+      if (!slot) return;
+      var key = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate() + "-" + slot;
+      if ($persistentStore.read("qqmusic_last_notify") === key) return;
+      $persistentStore.write(key, "qqmusic_last_notify");
     } catch (e) {}
     $notification.post(t, s, b || "");
   };
