@@ -1,5 +1,5 @@
-name: "中国联通小组件"
-description: "打开中国联通 App 余量页或微信「余量查询」页查询一次即可自动读取"
+name: "中国联通"
+description: "小组件：打开中国联通 App 余量页或微信「余量查询」页查询一次即可自动读取"
 author: "iBL3ND"
 homepage: "https://github.com/moyuzaime/egern/tree/main/ChinaUnicom"
 icon: "https://iili.io/nEuB6Jt.png"
