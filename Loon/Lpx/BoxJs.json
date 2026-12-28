@@ -135,39 +135,6 @@
           "desc": "最近一次签到的时间与结果"
         }
       ]
-    },
-    {
-      "id": "sulirourou.jd_ck",
-      "name": "京东签到",
-      "author": "@Muse",
-      "keys": [
-        "JD_CK",
-        "JD_CK_time",
-        "JD_CK_result"
-      ],
-      "settings": [
-        {
-          "id": "JD_CK",
-          "name": "CK（自动捕获）",
-          "type": "textarea",
-          "val": "",
-          "desc": "由获取CK脚本自动写入，无需手填；含登录态，不要外传"
-        },
-        {
-          "id": "JD_CK_time",
-          "name": "CK 捕获时间",
-          "type": "text",
-          "val": "",
-          "desc": "毫秒时间戳，超过 36 小时签到通知会提醒刷新"
-        },
-        {
-          "id": "JD_CK_result",
-          "name": "上次签到结果",
-          "type": "textarea",
-          "val": "",
-          "desc": "最近一次签到的时间与结果"
-        }
-      ]
     }
   ]
 }
