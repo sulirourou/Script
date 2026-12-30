@@ -114,19 +114,19 @@ async function readJSONResponse(resp) {
   try { return JSON.parse(textBody); } catch (e) { throw new Error(`接口异常 HTTP ${resp.status || ''}`); }
 }
 async function loadData(ctx, province) {
-  const initResp = await ctx.http.get(`${BASE}/data/initMainData`, { headers: COMMON_HEADERS, credentials: 'include', timeout: 15000 });
+  const initResp = await ctx.http.get(`${BASE}/data/initMainData`, { headers: COMMON_HEADERS, credentials: 'include', timeout: 1500, policy: 'DIRECT'0, policy: 'DIRECT' });
   const initJSON = await readJSONResponse(initResp);
   const cookie = parseSetCookie(initResp.headers);
   let current = initJSON;
   const headers = { ...COMMON_HEADERS, 'Content-Type': 'application/json;charset=UTF-8' };
   if (cookie) headers.Cookie = cookie;
   const resp = await ctx.http.post(`${BASE}/data/switchProvince`, {
-    headers, body: { provinceId: String(province) }, credentials: 'include', timeout: 15000
+    headers, body: { provinceId: String(province) }, credentials: 'include', timeout: 1500, policy: 'DIRECT'0, policy: 'DIRECT'
   });
   const switched = await readJSONResponse(resp);
   if (switched?.data?.provinceCheck || switched?.data?.area?.length) current = switched;
   const histResp = await ctx.http.get(`${BASE}/data/initOilPrice`, {
-    headers: cookie ? { ...COMMON_HEADERS, Cookie: cookie } : COMMON_HEADERS, credentials: 'include', timeout: 15000
+    headers: cookie ? { ...COMMON_HEADERS, Cookie: cookie } : COMMON_HEADERS, credentials: 'include', timeout: 1500, policy: 'DIRECT'0, policy: 'DIRECT'
   });
   const history = await readJSONResponse(histResp);
   return { current, history };
@@ -140,7 +140,7 @@ async function loadPrediction(ctx, provinceCode) {
       'Accept': 'text/html,application/xhtml+xml,*/*',
       'User-Agent': COMMON_HEADERS['User-Agent']
     },
-    timeout: 10000
+    timeout: 10000, policy: 'DIRECT'
   });
   const html = await resp.text();
   const dm = html.match(/下次油价(\d{1,2})月(\d{1,2})日24时调整/);
