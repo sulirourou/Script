@@ -748,7 +748,7 @@ async function main(ctx) {
     ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
   }
   const S = await getState(ctx);
-  const family = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge', extraLarge: 'systemExtraLarge' })[ctx.widgetFamily] || ctx.widgetFamily || 'systemMedium';
+  const sizeEnv = String((ctx.env || {}).SIZE || '').toLowerCase(); const family = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge' })[sizeEnv] || ctx.widgetFamily || 'systemMedium';
   if (!S.state) return errorWidget(S, family);
   if (family.startsWith('accessory')) return buildLock(S, family);
   if (family === 'systemSmall') return buildSmall(S);
@@ -769,7 +769,7 @@ export async function history(ctx) {
   if (String((ctx.env || ctx.args || {}).SHOW_HISTORY ?? '1') === '0') return { type: 'widget', children: [T('历史油价已关闭', 11, PAL.dim, 'medium', { minScale: 1 })] };
   const S = await getState(ctx);
   if (!S.state) return errorWidget(S, 'systemLarge');
-  const fam = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge' })[ctx.widgetFamily] || ctx.widgetFamily || 'systemLarge'; const sec = historySection(S, fam === 'systemSmall' ? 4 : fam === 'systemMedium' ? 6 : 12);
+  const fam = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge' })[String((ctx.env || {}).SIZE || '').toLowerCase()] || ctx.widgetFamily || 'systemLarge'; const sec = historySection(S, fam === 'systemSmall' ? 4 : fam === 'systemMedium' ? 6 : 12);
   return root(S, [header(S, 14), ...(sec ? [sec] : []), { type: 'spacer' }], 14, 8, 'large');
 }
 

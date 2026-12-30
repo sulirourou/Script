@@ -28,6 +28,10 @@ env_schema:
     name: 显示历史油价
     description: 1 显示，0 关闭（卡片还在，内容空白）
     default_value: '1'
+  SIZE:
+    name: 小组件尺寸
+    description: small / medium / large，留空自动
+    default_value: ''
   TITLE:
     name: 标题
     description: 留空显示「城市+油价」
