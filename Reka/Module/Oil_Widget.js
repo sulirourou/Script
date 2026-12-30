@@ -681,7 +681,7 @@ function buildLarge(S) {
     const lo = (pr.minV * S.tank).toFixed(1), hi = (pr.maxV * S.tank).toFixed(1);
     parts.push(T('·', 10, PAL.dim), T(`下轮预计${pr.up ? '多花' : '省'} ¥${lo === hi ? lo : lo + '-' + hi}`, 10, pr.up ? C.up : C.down, 'medium', { minScale: 1 }));
   }
-  const showHist = typeof reka === 'undefined' && String(getEnv(S.env || {}, ['SHOW_HISTORY'], '1')) !== '0';
+  const showHist = false;
   const children = [
     header(S, 14),
     ...(LIQUID ? [specular] : []),
