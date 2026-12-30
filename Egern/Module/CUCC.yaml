@@ -46,13 +46,6 @@ scriptings:
       timeout: 120
       env:
         argument: "EnableSign=true&SignCapture=true"
-  - generic:
-      name: "中国联通手动签到"
-      script_url: "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom_sign.js?v=1.0.6"
-      timeout: 120
-      env:
-        argument: "EnableSign=true&SignCapture=true"
-
 mitm:
   hostnames:
     - "m.client.10010.com"
