@@ -664,7 +664,7 @@ function historySection(S, maxRows = 12) {
   for (let i = 0; i < Math.min(n, maxRows); i++) {
     const idx = n - 1 - i;
     const dt = past[i] ? (maxRows <= 4 ? `${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}` : `${past[i].getFullYear()}-${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}`) : '--';
-    rows.push(row([cell(dt, 9, PAL.dim, 'medium', 1.6), ...series.map(a => cell(Number.isFinite(a[idx]) ? a[idx].toFixed(2) : '--', maxRows <= 4 ? 7 : 10, PAL.text, 'medium', 1))], { gap: 4 }));
+    rows.push(row([cell(dt, 9, PAL.dim, 'medium', 1.6), ...series.map(a => cell(Number.isFinite(a[idx]) ? a[idx].toFixed(2) : '--', maxRows <= 4 ? 6 : 10, PAL.text, 'medium', 1))], { gap: 4 }));
   }
   return glass(rows, { gap: 4, padding: [8, 12], borderRadius: 14 });
 }
@@ -748,7 +748,7 @@ export default async function (ctx) {
     ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
   }
   const S = await getState(ctx);
-  const family = ctx.widgetFamily || 'systemMedium';
+  const family = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge', extraLarge: 'systemExtraLarge' })[ctx.widgetFamily] || ctx.widgetFamily || 'systemMedium';
   if (!S.state) return errorWidget(S, family);
   if (family.startsWith('accessory')) return buildLock(S, family);
   if (family === 'systemSmall') return buildSmall(S);
@@ -769,6 +769,6 @@ export async function history(ctx) {
   if (String((ctx.env || ctx.args || {}).SHOW_HISTORY ?? '1') === '0') return { type: 'widget', children: [T('历史油价已关闭', 11, PAL.dim, 'medium', { minScale: 1 })] };
   const S = await getState(ctx);
   if (!S.state) return errorWidget(S, 'systemLarge');
-  const fam = ctx.widgetFamily || 'systemLarge'; const sec = historySection(S, fam === 'systemSmall' ? 4 : fam === 'systemMedium' ? 6 : 12);
+  const fam = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge' })[ctx.widgetFamily] || ctx.widgetFamily || 'systemLarge'; const sec = historySection(S, fam === 'systemSmall' ? 4 : fam === 'systemMedium' ? 6 : 12);
   return root(S, [header(S, 14), ...(sec ? [sec] : []), { type: 'spacer' }], 14, 8, 'large');
 }
