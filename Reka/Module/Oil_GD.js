@@ -650,6 +650,24 @@ function buildMedium(S) {
   ];
   return root(S, children, [10, 11], 6, 'medium');
 }
+function historySection(S, maxRows = 12) {
+  const series = FUELS.map(fu => (S.state.fuels[fu.key]?.series || []));
+  const n = Math.min(...series.map(a => a.length));
+  if (!n) return null;
+  const dates = [];
+  Object.keys(CALENDAR).forEach(y => CALENDAR[y].forEach(([m, d]) => dates.push(new Date(Number(y), m - 1, d))));
+  const past = dates.filter(d => d <= S.now).slice(-n).reverse();
+  const cell = (text, size, color, weight, flex) => ({ type: 'stack', direction: 'column', alignItems: 'center', flex, children: [T(text, size, color, weight, { minScale: 1 })] });
+  const rows = [row([T('历史油价（近一年）', 11, PAL.text, 'semibold', { minScale: 1 }), { type: 'spacer' }, T('元/升', 9, PAL.dim, 'medium', { minScale: 1 })]),
+    row([cell(maxRows <= 4 ? '日期' : '调价日期', 9, PAL.dim, 'semibold', 1.6), ...FUELS.map(fu => cell(maxRows <= 4 ? fu.label.replace('号','').replace('柴油','0') : fu.label, 9, fu.hex, 'semibold', 1))], { gap: 4 })];
+  for (let i = 0; i < Math.min(n, maxRows); i++) {
+    const idx = n - 1 - i;
+    const dt = past[i] ? (maxRows <= 4 ? `${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}` : `${past[i].getFullYear()}-${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}`) : '--';
+    rows.push(row([cell(dt, 9, PAL.dim, 'medium', 1.6), ...series.map(a => cell(Number.isFinite(a[idx]) ? a[idx].toFixed(2) : '--', maxRows <= 4 ? 6 : 10, PAL.text, 'medium', 1))], { gap: 4 }));
+  }
+  return glass(rows, { gap: 4, padding: [8, 12], borderRadius: 14 });
+}
+
 function buildLarge(S) {
   const o = { label: 11, price: 21, delta: 10, spark: true, sparkW: 80, sparkH: 16, pad: [5, 6], gap: 2, height: 88, radius: 14 };
   const tk = FUELS.map(fu => {
@@ -701,7 +719,7 @@ function buildLock(S, family) {
     ],
   };
 }
-export default async function (ctx) {
+async function main(ctx) {
   const S = await getState(ctx);
   const family = ctx.widgetFamily || 'systemMedium';
   if (!S.state) return errorWidget(S, family);
@@ -710,3 +728,76 @@ export default async function (ctx) {
   if (family === 'systemLarge' || family === 'systemExtraLarge') return buildLarge(S);
   return buildMedium(S);
 }
+
+function buildLarge(S) {
+  const o = { label: 11, price: 21, delta: 10, spark: true, sparkW: 80, sparkH: 16, pad: [5, 6], gap: 2, height: 88, radius: 14 };
+  const tk = FUELS.map(fu => {
+    const f = S.state.fuels[fu.key];
+    return { type: 'stack', direction: 'column', alignItems: 'center', gap: 1, flex: 1, children: [T(fu.label, 9, fu.hex, 'semibold', { minScale: 1 }), T(f && Number.isFinite(f.price) ? `¥${(f.price * (fu.key === 'diesel' ? S.dieselTank : S.gasTank)).toFixed(0)}` : '--', 12, PAL.text, 'bold', { minScale: 0.8 })] };
+  });
+  const t = tankInfo(S), pr = S.state.pred;
+  const parts = [];
+  if (t) parts.push(T(t.diff ? `本轮${t.diff > 0 ? '多花' : '省'} ¥${Math.abs(t.diff).toFixed(1)}` : '本轮持平', 10, t.diff > 0 ? C.up : t.diff < 0 ? C.down : PAL.dim, 'medium', { minScale: 1 }));
+  if (pr && !pr.flat) {
+    const lo = (pr.minV * S.tank).toFixed(1), hi = (pr.maxV * S.tank).toFixed(1);
+    parts.push(T('·', 10, PAL.dim), T(`下轮预计${pr.up ? '多花' : '省'} ¥${lo === hi ? lo : lo + '-' + hi}`, 10, pr.up ? C.up : C.down, 'medium', { minScale: 1 }));
+  }
+  const children = [
+    header(S, 14),
+    ...(LIQUID ? [specular] : []),
+    row(FUELS.slice(0, 2).map(f => priceCard(S, f, o)), { gap: 8 }),
+    row(FUELS.slice(2).map(f => priceCard(S, f, o)), { gap: 8 }),
+    glass([
+      row([countdownRow(S, 90), { type: 'spacer' }]),
+      row([trendRow(S), { type: 'spacer' }, icon('drop.fill', S.my.hex, 9), T(`汽油加满 ${S.gasTank}L · 柴油加满 ${S.dieselTank}L`, 10, PAL.dim, 'medium', { minScale: 1 })]),
+      row(tk, { gap: 4 }),
+      row([icon('drop.fill', S.my.hex, 9), T(`${S.my.label}`, 10, PAL.text, 'medium', { minScale: 1 }), ...parts, { type: 'spacer' }], { gap: 3 }),
+    ], { gap: 5, padding: [8, 12], borderRadius: 14 }),
+    { type: 'spacer' },
+  ];
+  return root(S, children, 14, 8, 'large');
+}
+function buildLock(S, family) {
+  const f = S.state.fuels[S.my.key];
+  const price = f && Number.isFinite(f.price) ? f.price.toFixed(2) : '--';
+  const d = fmtDelta(f && f.offset);
+  const when = S.win ? `${S.win.countdown}后调价` : '调价待公布';
+  if (family === 'accessoryInline') {
+    return { type: 'widget', children: [T(`⛽ ${S.my.label} ${price} ${d.text} · ${when}`, 12, PAL.text, 'medium', { noShadow: true })] };
+  }
+  if (family === 'accessoryCircular') {
+    return {
+      type: 'widget', padding: 4, gap: 0, children: [
+        { type: 'spacer' }, icon('fuelpump.fill', PAL.text, 12), T(price, 13, PAL.text, 'bold', { minScale: 0.6, noShadow: true }), T(S.my.label, 8, PAL.dim, 'medium', { noShadow: true }), { type: 'spacer' },
+      ],
+    };
+  }
+  return {
+    type: 'widget', gap: 2, children: [
+      row([icon('fuelpump.fill', PAL.text, 11), T(S.title, 11, PAL.text, 'semibold', { noShadow: true })]),
+      T(FUELS.map(fu => { const x = S.state.fuels[fu.key]; return `${fu.label.replace('号', '')} ${x && Number.isFinite(x.price) ? x.price.toFixed(2) : '--'}`; }).slice(0, 3).join('  '), 11, PAL.text, 'medium', { noShadow: true }),
+      T(S.win ? `${S.win.dateStr} 调价 · ${S.win.countdown}后` : '下轮调价 待公布', 10, PAL.dim, 'medium', { noShadow: true }),
+    ],
+  };
+}
+async function main(ctx) {
+  const S = await getState(ctx);
+  const family = ctx.widgetFamily || 'systemMedium';
+  if (!S.state) return errorWidget(S, family);
+  if (family.startsWith('accessory')) return buildLock(S, family);
+  if (family === 'systemSmall') return buildSmall(S);
+  if (family === 'systemLarge' || family === 'systemExtraLarge') return buildLarge(S);
+  return buildMedium(S);
+}
+
+export async function history(ctx) {
+  if (String((ctx.env || {}).SHOW_HISTORY ?? '1') === '0') return { type: 'widget', children: [T('历史油价已关闭', 11, PAL.dim, 'medium', { minScale: 1 })] };
+  const S = await getState(ctx);
+  if (!S.state) return errorWidget(S, 'systemLarge');
+  const fam = ctx.widgetFamily || 'systemMedium';
+  const sec = historySection(S, fam === 'systemSmall' ? 4 : fam === 'systemMedium' ? 6 : 12);
+  return root(S, [header(S, 14), ...(sec ? [sec] : []), { type: 'spacer' }], 14, 8, 'large');
+}
+
+
+export default async function (ctx) { return String((ctx.env||{}).MODE||'')==='history' ? history(ctx) : main(ctx); }
