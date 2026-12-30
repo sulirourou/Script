@@ -27,5 +27,7 @@ request if ${url} ~= /^https:\/\/img\.client\.10010\.com\/unicompure\/(save|rese
 request if ${url} ~= /^https:\/\/(loginxx\.10010\.com\/mobileService\/onLine\.htm|act\.10010\.com\/SigninApp\/convert\/getTelephone|activity\.10010\.com\/sixPalaceGridTurntableLottery\/signin\/(getIntegral|getContinuous))(\?|$)/ then script("https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom_sign.js?v=1.0.6") with tag="中国联通获取CK", timeout=15, requires_body=true, argument="EnableSign=true&SignCapture=true", enable=${getCK}
 cron ${signTime} then script("https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom_sign.js?v=1.0.6") with tag="中国联通签到", timeout=120, argument="EnableSign=true&SignCapture=true", enable=${autoSign}
 
+generic then script("https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom_sign.js?v=1.0.6") with tag="中国联通手动签到", timeout=120, argument="EnableSign=true&SignCapture=true"
+
 [Mitm]
 hostname = m.client.10010.com, img.client.10010.com, activity.10010.com, act.10010.com, loginxx.10010.com
