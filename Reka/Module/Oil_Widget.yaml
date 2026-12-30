@@ -24,6 +24,10 @@ env_schema:
     name: 柴油油箱容量（升）
     description: 常加油号为柴油（0）时，计算加满一箱的花费
     default_value: '150'
+  SHOW_HISTORY:
+    name: 显示历史油价
+    description: 1 显示，0 关闭（卡片还在，内容空白）
+    default_value: '1'
   TITLE:
     name: 标题
     description: 留空显示「城市+油价」
