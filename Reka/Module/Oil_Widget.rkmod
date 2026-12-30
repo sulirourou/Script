@@ -62,7 +62,7 @@ scripts:
   - id: oil-panel
     name: 今日油价
     on: panel
-    api: legacy
+    api: reka/1
     source: oil
     timeout: 30
 panels:
