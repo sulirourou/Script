@@ -650,6 +650,23 @@ function buildMedium(S) {
   ];
   return root(S, children, [10, 11], 6, 'medium');
 }
+
+function historySection(S) {
+  const series = FUELS.map(fu => (S.state.fuels[fu.key]?.series || []));
+  const n = Math.min(...series.map(a => a.length));
+  if (!n) return null;
+  const dates = [];
+  Object.keys(CALENDAR).forEach(y => CALENDAR[y].forEach(([m, d]) => dates.push(new Date(Number(y), m - 1, d))));
+  const past = dates.filter(d => d <= S.now).slice(-n).reverse();
+  const rows = [row([T('历史油价（近一年）', 11, PAL.text, 'semibold', { minScale: 1 }), { type: 'spacer' }, T('元/升', 9, PAL.dim, 'medium', { minScale: 1 })]),
+    row([T('调价日期', 9, PAL.dim, 'semibold', { minScale: 1 }), ...FUELS.map(fu => T(fu.label, 9, fu.hex, 'semibold', { minScale: 1 }))], { gap: 4 })];
+  for (let i = 0; i < Math.min(n, 12); i++) {
+    const idx = n - 1 - i;
+    const dt = past[i] ? `${past[i].getFullYear()}-${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}` : '--';
+    rows.push(row([T(dt, 9, PAL.dim, 'medium', { minScale: 1 }), ...series.map(a => T(Number.isFinite(a[idx]) ? a[idx].toFixed(2) : '--', 10, PAL.text, 'medium', { minScale: 1 }))], { gap: 4 }));
+  }
+  return glass(rows, { gap: 4, padding: [8, 12], borderRadius: 14 });
+}
 function buildLarge(S) {
   const o = { label: 11, price: 21, delta: 10, spark: true, sparkW: 80, sparkH: 16, pad: [5, 6], gap: 2, height: 88, radius: 14 };
   const tk = FUELS.map(fu => {
@@ -674,6 +691,7 @@ function buildLarge(S) {
       row(tk, { gap: 4 }),
       row([icon('drop.fill', S.my.hex, 9), T(`${S.my.label}`, 10, PAL.text, 'medium', { minScale: 1 }), ...parts, { type: 'spacer' }], { gap: 3 }),
     ], { gap: 5, padding: [8, 12], borderRadius: 14 }),
+    ...(historySection(S) ? [historySection(S)] : []),
     { type: 'spacer' },
   ];
   return root(S, children, 14, 8, 'large');
