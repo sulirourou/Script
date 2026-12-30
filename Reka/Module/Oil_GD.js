@@ -447,7 +447,7 @@ async function getState(ctx) {
 function tankInfo(S) {
   const f = S.state && S.state.fuels[S.my.key];
   if (!f || !Number.isFinite(f.price)) return null;
-  return { full: f.price * (fu.key === 'diesel' ? S.dieselTank : S.gasTank), diff: (f.offset || 0) * S.tank };
+  return { full: f.price * S.tank, diff: (f.offset || 0) * S.tank };
 }
 // ---------------------------------------------------------------------------
 // 组件
