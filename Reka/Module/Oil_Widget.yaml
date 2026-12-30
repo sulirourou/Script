@@ -25,7 +25,7 @@ env_schema:
     description: 常加油号为柴油（0）时，计算加满一箱的花费
     default_value: '150'
   SHOW_HISTORY:
-    name: 显示历史油价
+    name: 显示广东历史油价
     description: 1 显示，0 关闭（卡片还在，内容空白）
     default_value: '1'
   TITLE:
@@ -49,15 +49,15 @@ env_schema:
     default_value: 'liquid'
 scriptings:
 - generic:
-    name: 广东油价
+    name: 广东今日油价
     script_url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget.js
     timeout: 30
 - generic:
-    name: 历史油价
+    name: 广东历史油价
     script_url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_History.js
     timeout: 30
 widgets:
-- name: 广东油价
-  script_name: 广东油价
-- name: 历史油价
-  script_name: 历史油价
+- name: 广东今日油价
+  script_name: 广东今日油价
+- name: 广东历史油价
+  script_name: 广东历史油价
