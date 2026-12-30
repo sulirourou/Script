@@ -18,21 +18,27 @@ env_schema:
     default_value: '0'
   GAS_TANK_L:
     name: 汽油油箱容量（升）
+    description: 汽油加满花费
     default_value: '50'
   DIESEL_TANK_L:
     name: 柴油油箱容量（升）
+    description: 柴油加满花费
     default_value: '150'
   TITLE:
     name: 标题
+    description: 留空自动
     default_value: ''
   AREA_INDEX:
     name: 地区索引
+    description: 可选
     default_value: ''
   OFFSET_SCALE:
     name: 涨跌幅系数
+    description: 默认 1
     default_value: '1'
   STYLE:
     name: 显示风格
+    description: liquid/glass/classic
     default_value: 'liquid'
 scriptings:
 - generic:
