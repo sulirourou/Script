@@ -658,12 +658,13 @@ function historySection(S) {
   const dates = [];
   Object.keys(CALENDAR).forEach(y => CALENDAR[y].forEach(([m, d]) => dates.push(new Date(Number(y), m - 1, d))));
   const past = dates.filter(d => d <= S.now).slice(-n).reverse();
+  const cell = (text, size, color, weight, flex) => ({ type: 'stack', direction: 'column', alignItems: 'center', flex, children: [T(text, size, color, weight, { minScale: 1 })] });
   const rows = [row([T('历史油价（近一年）', 11, PAL.text, 'semibold', { minScale: 1 }), { type: 'spacer' }, T('元/升', 9, PAL.dim, 'medium', { minScale: 1 })]),
-    row([T('调价日期', 9, PAL.dim, 'semibold', { minScale: 1 }), ...FUELS.map(fu => T(fu.label, 9, fu.hex, 'semibold', { minScale: 1 }))], { gap: 4 })];
+    row([cell('调价日期', 9, PAL.dim, 'semibold', 1.6), ...FUELS.map(fu => cell(fu.label, 9, fu.hex, 'semibold', 1))], { gap: 4 })];
   for (let i = 0; i < Math.min(n, 12); i++) {
     const idx = n - 1 - i;
     const dt = past[i] ? `${past[i].getFullYear()}-${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}` : '--';
-    rows.push(row([T(dt, 9, PAL.dim, 'medium', { minScale: 1 }), ...series.map(a => T(Number.isFinite(a[idx]) ? a[idx].toFixed(2) : '--', 10, PAL.text, 'medium', { minScale: 1 }))], { gap: 4 }));
+    rows.push(row([cell(dt, 9, PAL.dim, 'medium', 1.6), ...series.map(a => cell(Number.isFinite(a[idx]) ? a[idx].toFixed(2) : '--', 10, PAL.text, 'medium', 1))], { gap: 4 }));
   }
   return glass(rows, { gap: 4, padding: [8, 12], borderRadius: 14 });
 }
