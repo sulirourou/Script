@@ -30,8 +30,8 @@ env_schema:
     default_value: '1'
   SIZE:
     name: 小组件尺寸
-    description: small / medium / large，留空自动
-    default_value: ''
+    description: small / medium / large
+    default_value: 'large'
   TITLE:
     name: 标题
     description: 留空显示「城市+油价」
