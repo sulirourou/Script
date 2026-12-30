@@ -387,12 +387,12 @@ async function getState(ctx) {
   TXT_SHADOW = LIQUID
     ? { shadowColor: { light: 'rgba(0, 0, 0, 0.14)', dark: 'rgba(0, 0, 0, 0.35)' }, shadowRadius: 3, shadowOffset: { x: 0, y: 1 } }
     : {};
-  const provinceCode = normalizeProvince(getEnv(env, ['PROVINCE_GD'], '广东'));
+  const provinceCode = normalizeProvince(getEnv(env, ['PROVINCE_GD'], '44'));
   const cityName = getEnv(env, ['CITY_NAME'], PROVINCES[provinceCode] || '台州');
   const rawArea = getEnv(env, ['AREA', 'AREA_INDEX', 'area'], '');
   const explicitArea = rawArea === '' ? null : toNumber(rawArea, null);
   const offsetScale = toNumber(getEnv(env, ['OFFSET_SCALE', 'offset_scale'], '1'), 1);
-  const cacheKey = `gas.gd.v2.${provinceCode}.${cityName}`;
+  const cacheKey = `gas.gd.v3.${provinceCode}.${cityName}`;
   const now = new Date();
   let win = adjustWindow(now);
   let state = null, error = null;
@@ -438,11 +438,11 @@ async function getState(ctx) {
   const myId = getEnv(env, ['MY_FUEL'], '92').replace(/号|#/g, '');
   const my = FUELS.find(x => x.id === myId || ((myId === '0' || myId.includes('柴')) && x.id === '柴油')) || FUELS[0];
   const isDiesel = myId === '0' || myId.includes('柴');
-  const tank = Math.max(1, toNumber(getEnv(env, isDiesel ? ['DIESEL_TANK_L', 'TANK_L'] : ['GAS_TANK_L', 'TANK_L'], isDiesel ? '150' : '50'), isDiesel ? 150 : 50));
+  const tank = Math.max(1, toNumber(getEnv(env, isDiesel ? ['DIESEL_TANK_L'] : ['GAS_TANK_L'], isDiesel ? '150' : '50'), isDiesel ? 150 : 50));
   const gasTank = Math.max(1, toNumber(getEnv(env, ['GAS_TANK_L'], '50'), 50));
   const dieselTank = Math.max(1, toNumber(getEnv(env, ['DIESEL_TANK_L'], '150'), 150));
   const title = getEnv(env, ['TITLE'], `${cityName || '全国'}油价`);
-  return { state, error, win, trend, my, tank, gasTank, dieselTank, title, now, cityName, style, env };
+  return { state, error, win, trend, my, tank, gasTank, dieselTank, title, now, cityName, style };
 }
 function tankInfo(S) {
   const f = S.state && S.state.fuels[S.my.key];
@@ -650,24 +650,6 @@ function buildMedium(S) {
   ];
   return root(S, children, [10, 11], 6, 'medium');
 }
-function historySection(S, maxRows = 12) {
-  const series = FUELS.map(fu => (S.state.fuels[fu.key]?.series || []));
-  const n = Math.min(...series.map(a => a.length));
-  if (!n) return null;
-  const dates = [];
-  Object.keys(CALENDAR).forEach(y => CALENDAR[y].forEach(([m, d]) => dates.push(new Date(Number(y), m - 1, d))));
-  const past = dates.filter(d => d <= S.now).slice(-n).reverse();
-  const cell = (text, size, color, weight, flex) => ({ type: 'stack', direction: 'column', alignItems: 'center', flex, children: [T(text, size, color, weight, { minScale: 1 })] });
-  const rows = [row([T('历史油价（近一年）', 11, PAL.text, 'semibold', { minScale: 1 }), { type: 'spacer' }, T('元/升', 9, PAL.dim, 'medium', { minScale: 1 })]),
-    row([cell(maxRows <= 4 ? '日期' : '调价日期', 9, PAL.dim, 'semibold', 1.6), ...FUELS.map(fu => cell(maxRows <= 4 ? fu.label.replace('号','').replace('柴油','0') : fu.label, 9, fu.hex, 'semibold', 1))], { gap: 4 })];
-  for (let i = 0; i < Math.min(n, maxRows); i++) {
-    const idx = n - 1 - i;
-    const dt = past[i] ? (maxRows <= 4 ? `${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}` : `${past[i].getFullYear()}-${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}`) : '--';
-    rows.push(row([cell(dt, 9, PAL.dim, 'medium', 1.6), ...series.map(a => cell(Number.isFinite(a[idx]) ? a[idx].toFixed(2) : '--', maxRows <= 4 ? 6 : 10, PAL.text, 'medium', 1))], { gap: 4 }));
-  }
-  return glass(rows, { gap: 4, padding: [8, 12], borderRadius: 14 });
-}
-
 function buildLarge(S) {
   const o = { label: 11, price: 21, delta: 10, spark: true, sparkW: 80, sparkH: 16, pad: [5, 6], gap: 2, height: 88, radius: 14 };
   const tk = FUELS.map(fu => {
@@ -719,7 +701,7 @@ function buildLock(S, family) {
     ],
   };
 }
-async function main(ctx) {
+export default async function (ctx) {
   const S = await getState(ctx);
   const family = ctx.widgetFamily || 'systemMedium';
   if (!S.state) return errorWidget(S, family);
@@ -728,14 +710,3 @@ async function main(ctx) {
   if (family === 'systemLarge' || family === 'systemExtraLarge') return buildLarge(S);
   return buildMedium(S);
 }
-
-export async function history(ctx) {
-  if (String((ctx.env || {}).SHOW_HISTORY ?? '1') === '0') return { type: 'widget', children: [T('历史油价已关闭', 11, PAL.dim, 'medium', { minScale: 1 })] };
-  const S = await getState(ctx);
-  if (!S.state) return errorWidget(S, 'systemLarge');
-  const fam = ctx.widgetFamily || 'systemMedium';
-  const sec = historySection(S, fam === 'systemSmall' ? 4 : fam === 'systemMedium' ? 6 : 12);
-  return root(S, [header(S, 14), ...(sec ? [sec] : []), { type: 'spacer' }], 14, 8, 'large');
-}
-
-export default async function (ctx) { return String((ctx.env||{}).MODE||'')==='history' ? history(ctx) : main(ctx); }
