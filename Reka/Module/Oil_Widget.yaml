@@ -8,7 +8,7 @@ env_schema:
     name: 省份
     description: 省份编码或名称，如 44 或 广东
     default_value: '44'
-  CITY:
+  CITY_NAME:
     name: 城市
     description: 显示用城市名，多区域省份也用来匹配地区
     default_value: ''

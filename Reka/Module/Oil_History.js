@@ -388,11 +388,11 @@ async function getState(ctx) {
     ? { shadowColor: { light: 'rgba(0, 0, 0, 0.14)', dark: 'rgba(0, 0, 0, 0.35)' }, shadowRadius: 3, shadowOffset: { x: 0, y: 1 } }
     : {};
   const provinceCode = normalizeProvince(getEnv(env, ['PROVINCE', 'PROVINCE_ID', 'province'], '广东'));
-  const cityName = getEnv(env, ['CITY', 'city'], PROVINCES[provinceCode] || '台州');
+  const cityName = getEnv(env, ['CITY_NAME'], PROVINCES[provinceCode] || '台州');
   const rawArea = getEnv(env, ['AREA', 'AREA_INDEX', 'area'], '');
   const explicitArea = rawArea === '' ? null : toNumber(rawArea, null);
   const offsetScale = toNumber(getEnv(env, ['OFFSET_SCALE', 'offset_scale'], '1'), 1);
-  const cacheKey = `gas.hark.v1.${provinceCode}.${cityName}`;
+  const cacheKey = `gas.gd.v2.${provinceCode}.${cityName}`;
   const now = new Date();
   let win = adjustWindow(now);
   let state = null, error = null;
