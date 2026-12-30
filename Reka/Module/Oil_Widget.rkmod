@@ -62,6 +62,11 @@ arguments:
     label: 组件大小
     description: 面板版式大小
     options: [small, medium, large]
+  SHOW_HISTORY:
+    type: bool
+    default: true
+    label: 显示历史油价面板
+    description: 关闭后首页不显示历史油价卡片
 dns:
   nameserver-policy:
     +.sinopecsales.com:
@@ -75,9 +80,16 @@ rules:
   - DOMAIN-SUFFIX, qiyoujiage.com, direct
 script-sources:
   oil:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget-v10.js
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget-v11.js
     interval: 86400
 scripts:
+  - id: oil-history
+    name: 历史油价
+    on: panel
+    api: reka/1
+    source: oil
+    entry: history
+    timeout: 30
   - id: oil-panel
     name: 今日油价
     on: panel
@@ -90,3 +102,9 @@ panels:
     content: 点按刷新
     script: oil-panel
     interval: 3600
+  - id: oil-history
+    title: 历史油价
+    content: 点按刷新
+    script: oil-history
+    interval: 3600
+    enabled: $arg.SHOW_HISTORY

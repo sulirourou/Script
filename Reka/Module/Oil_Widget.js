@@ -752,3 +752,19 @@ export default async function (ctx) {
   if (family === 'systemLarge' || family === 'systemExtraLarge') { const r = buildLarge(S); if (typeof reka !== 'undefined') r.content = historyText(S); r.htmlMessage = '<pre>' + historyText(S) + '</pre>'; return r; }
   return buildMedium(S);
 }
+
+export async function history(ctx) {
+  if (typeof reka !== 'undefined' && !ctx.http) {
+    ctx.env = { ...(ctx.args || {}) };
+    ctx.storage = reka.store;
+    const adapt = async (method, url, opt = {}) => {
+      const r = await reka.fetch(url, { method, headers: opt.headers, json: opt.body, policy: 'direct', timeout: opt.timeout ? opt.timeout / 1000 : 15 });
+      return { status: r.status, headers: r.headers, text: () => r.text() };
+    };
+    ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
+  }
+  const S = await getState(ctx);
+  if (!S.state) return errorWidget(S, 'systemLarge');
+  const sec = historySection(S);
+  return root(S, [header(S, 14), ...(sec ? [sec] : []), { type: 'spacer' }], 14, 8, 'large');
+}
