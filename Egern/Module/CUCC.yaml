@@ -1,0 +1,62 @@
+name: "中国联通"
+description: "净化与签到：App 去广告净化 + 每日多账号自动签到，每天 08:15 自动运行；打开中国联通 App 获取 CK"
+author: "Tag36"
+homepage: "https://github.com/Tag36/Surge"
+icon: "https://iili.io/nEuB6Jt.png"
+
+rules:
+  - domain:
+      match: "smartad.10010.com"
+      policy: REJECT
+  - domain:
+      match: "playback.newbuy.chinaunicom.cn"
+      policy: REJECT
+
+url_rewrites:
+  - match: "^https://img\\.client\\.10010\\.com/homepopup/index\\.html"
+    location: "https://reject/"
+    status_code: 307
+
+scriptings:
+  - http_response:
+      name: "中国联通净化"
+      match: "^https://(img\\.client\\.10010\\.com/(homejingxuan12|myinfo12)/index\\.html(\\?|$)|m\\.client\\.10010\\.com/(mobileService/customer/(accountListData|getclientconfig)\\.htm(\\?|$)|mobileService/activity/homePopUpActivityNew\\.htm(\\?|$)|clientIndex/api/v1/index/(queryIndexCfig|queryIndexExclusiveOffers|queryOMO|queryIndexWaterfall)/|clientIndex/homefusion/fuInter(\\?|$)|clientIndex/v1/api/(navHome|query517Active|serviceReminder)(\\?|$)|mobileserviceNine/api/v1/(index/queryCfig|homeService/getServiceHomeMarketingBits)(\\?|$)|mobileserviceimportant/customer/querySmartServicekhd\\.htm(\\?|$)|getDataFromService\\?.*methodType=topAdGet|search_service/search/searchScrollWord(\\?|$)|clientMyPage/v1/api/(getMyUnicomDate|newUserInfo|precisionKeyAndActivity|myPoints|aggregateFloorConfig|getDeviceInfo|myColorfulRingtone|myRecommend|copywritingAdvertisement|myWallet)(\\?|$))|activity\\.10010\\.com/activityRecharge2026/pop/queryPopInfo(\\?|$))"
+      script_url: "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom-ad-clean.js?v=1.3.2"
+      timeout: 30
+      env:
+        argument: "WithSign=true&EnableSign=true&SignCapture=true&HideNearbyTab=true&HideHomeTabs=true&HideHomeFeed=true&HideReminder=false&HideMyDevice=true&HideMyPoints=true&HideMyWallet=true&HideMyGrid=true"
+  - http_request:
+      name: "中国联通净化设置"
+      match: "^https://img\\.client\\.10010\\.com/unicompure/(save|reset|clear_sign)(\\?|$)"
+      script_url: "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom-ad-clean.js?v=1.3.2"
+      timeout: 10
+      env:
+        argument: "WithSign=true&EnableSign=true&SignCapture=true&HideNearbyTab=true&HideHomeTabs=true&HideHomeFeed=true&HideReminder=false&HideMyDevice=true&HideMyPoints=true&HideMyWallet=true&HideMyGrid=true"
+  - http_request:
+      name: "中国联通获取CK"
+      match: "^https://(loginxx\\.10010\\.com/mobileService/onLine\\.htm|act\\.10010\\.com/SigninApp/convert/getTelephone|activity\\.10010\\.com/sixPalaceGridTurntableLottery/signin/(getIntegral|getContinuous))(\\?|$)"
+      script_url: "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom_sign.js?v=1.0.6"
+      timeout: 15
+      env:
+        argument: "EnableSign=true&SignCapture=true"
+  - schedule:
+      name: "中国联通签到"
+      cron: "15 8 * * *"
+      script_url: "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom_sign.js?v=1.0.6"
+      timeout: 120
+      env:
+        argument: "EnableSign=true&SignCapture=true"
+  - generic:
+      name: "中国联通手动签到"
+      script_url: "https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/unicom_sign.js?v=1.0.6"
+      timeout: 120
+      env:
+        argument: "EnableSign=true&SignCapture=true"
+
+mitm:
+  hostnames:
+    - "m.client.10010.com"
+    - "img.client.10010.com"
+    - "activity.10010.com"
+    - "act.10010.com"
+    - "loginxx.10010.com"
