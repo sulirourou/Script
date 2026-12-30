@@ -440,7 +440,9 @@ async function getState(ctx) {
   const isDiesel = myId === '0' || myId.includes('柴');
   const tank = Math.max(1, toNumber(getEnv(env, isDiesel ? ['DIESEL_TANK_L', 'TANK_L'] : ['GAS_TANK_L', 'TANK_L'], isDiesel ? '150' : '50'), isDiesel ? 150 : 50));
   const title = getEnv(env, ['TITLE'], `${cityName || '全国'}油价`);
-  return { state, error, win, trend, my, tank, title, now, cityName, style };
+  const gasTank = Math.max(1, toNumber(getEnv(env, ['GAS_TANK_L'], '50'), 50));
+  const dieselTank = Math.max(1, toNumber(getEnv(env, ['DIESEL_TANK_L'], '150'), 150));
+  return { state, error, win, trend, my, tank, gasTank, dieselTank, title, now, cityName, style };
 }
 function tankInfo(S) {
   const f = S.state && S.state.fuels[S.my.key];
@@ -652,7 +654,7 @@ function buildLarge(S) {
   const o = { label: 11, price: 21, delta: 10, spark: true, sparkW: 80, sparkH: 16, pad: [5, 6], gap: 2, height: 88, radius: 14 };
   const tk = FUELS.map(fu => {
     const f = S.state.fuels[fu.key];
-    return { type: 'stack', direction: 'column', alignItems: 'center', gap: 1, flex: 1, children: [T(fu.label, 9, fu.hex, 'semibold', { minScale: 1 }), T(f && Number.isFinite(f.price) ? `¥${(f.price * S.tank).toFixed(0)}` : '--', 12, PAL.text, 'bold', { minScale: 0.8 })] };
+    return { type: 'stack', direction: 'column', alignItems: 'center', gap: 1, flex: 1, children: [T(fu.label, 9, fu.hex, 'semibold', { minScale: 1 }), T(f && Number.isFinite(f.price) ? `¥${(f.price * (fu.key === 'diesel' ? S.dieselTank : S.gasTank)).toFixed(0)}` : '--', 12, PAL.text, 'bold', { minScale: 0.8 })] };
   });
   const t = tankInfo(S), pr = S.state.pred;
   const parts = [];
@@ -668,7 +670,7 @@ function buildLarge(S) {
     row(FUELS.slice(2).map(f => priceCard(S, f, o)), { gap: 8 }),
     glass([
       row([countdownRow(S, 90), { type: 'spacer' }]),
-      row([trendRow(S), { type: 'spacer' }, icon('drop.fill', S.my.hex, 9), T(`加满 ${S.tank}L`, 10, PAL.dim, 'medium', { minScale: 1 })]),
+      row([trendRow(S), { type: 'spacer' }, icon('drop.fill', S.my.hex, 9), T(`汽油加满 ${S.gasTank}L · 柴油加满 ${S.dieselTank}L`, 10, PAL.dim, 'medium', { minScale: 1 })]),
       row(tk, { gap: 4 }),
       row([icon('drop.fill', S.my.hex, 9), T(`${S.my.label}`, 10, PAL.text, 'medium', { minScale: 1 }), ...parts, { type: 'spacer' }], { gap: 3 }),
     ], { gap: 5, padding: [8, 12], borderRadius: 14 }),
