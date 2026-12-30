@@ -59,12 +59,18 @@ dns:
     +.qiyoujiage.com:
       - https://dns.alidns.com/dns-query
       - https://doh.pub/dns-query
+  SIZE:
+    type: select
+    default: large
+    label: 组件大小
+    description: 面板版式大小
+    options: [small, medium, large]
 rules:
   - DOMAIN-SUFFIX, sinopecsales.com, direct
   - DOMAIN-SUFFIX, qiyoujiage.com, direct
 script-sources:
   oil:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget-v4.js
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget-v5.js
     interval: 86400
 scripts:
   - id: oil-panel
