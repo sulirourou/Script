@@ -660,10 +660,10 @@ function historySection(S, maxRows = 12) {
   const past = dates.filter(d => d <= S.now).slice(-n).reverse();
   const cell = (text, size, color, weight, flex) => ({ type: 'stack', direction: 'column', alignItems: 'center', flex, children: [T(text, size, color, weight, { minScale: 1 })] });
   const rows = [row([T('历史油价（近一年）', 11, PAL.text, 'semibold', { minScale: 1 }), { type: 'spacer' }, T('元/升', 9, PAL.dim, 'medium', { minScale: 1 })]),
-    row([cell('调价日期', 9, PAL.dim, 'semibold', 1.6), ...FUELS.map(fu => cell(fu.label, 9, fu.hex, 'semibold', 1))], { gap: 4 })];
+    row([cell(maxRows <= 4 ? '日期' : '调价日期', 9, PAL.dim, 'semibold', 1.6), ...FUELS.map(fu => cell(maxRows <= 4 ? fu.label.replace('号','').replace('柴油','0') : fu.label, 9, fu.hex, 'semibold', 1))], { gap: 4 })];
   for (let i = 0; i < Math.min(n, maxRows); i++) {
     const idx = n - 1 - i;
-    const dt = past[i] ? `${past[i].getFullYear()}-${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}` : '--';
+    const dt = past[i] ? (maxRows <= 4 ? `${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}` : `${past[i].getFullYear()}-${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}`) : '--';
     rows.push(row([cell(dt, 9, PAL.dim, 'medium', 1.6), ...series.map(a => cell(Number.isFinite(a[idx]) ? a[idx].toFixed(2) : '--', 10, PAL.text, 'medium', 1))], { gap: 4 }));
   }
   return glass(rows, { gap: 4, padding: [8, 12], borderRadius: 14 });
@@ -731,7 +731,7 @@ function historyText(S) {
   const lines = ['历史油价（近一年） 元/升', '调价日期      92号   95号   98号   柴油'];
   for (let i = 0; i < Math.min(n, 24); i++) {
     const idx = n - 1 - i;
-    const dt = past[i] ? `${past[i].getFullYear()}-${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}` : '--';
+    const dt = past[i] ? (maxRows <= 4 ? `${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}` : `${past[i].getFullYear()}-${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}`) : '--';
     lines.push(dt + '  ' + series.map(a => Number.isFinite(a[idx]) ? a[idx].toFixed(2).padStart(5) : '   --').join('  '));
   }
   return lines.join('\n');
@@ -766,6 +766,7 @@ export async function history(ctx) {
     };
     ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
   }
+  if (String((ctx.env || ctx.args || {}).SHOW_HISTORY ?? '1') === '0') return { type: 'widget', children: [T('历史油价已关闭', 11, PAL.dim, 'medium', { minScale: 1 })] };
   const S = await getState(ctx);
   if (!S.state) return errorWidget(S, 'systemLarge');
   const fam = ctx.widgetFamily || 'systemLarge'; const sec = historySection(S, fam === 'systemSmall' ? 4 : fam === 'systemMedium' ? 6 : 12);
