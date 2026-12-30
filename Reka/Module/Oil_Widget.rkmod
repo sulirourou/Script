@@ -80,7 +80,7 @@ rules:
   - DOMAIN-SUFFIX, qiyoujiage.com, direct
 script-sources:
   oil:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget-v12.js
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget-v13.js
     interval: 86400
 scripts:
   - id: oil-history

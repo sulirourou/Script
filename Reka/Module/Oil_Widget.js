@@ -442,7 +442,7 @@ async function getState(ctx) {
   const title = getEnv(env, ['TITLE'], `${cityName || '全国'}油价`);
   const gasTank = Math.max(1, toNumber(getEnv(env, ['GAS_TANK_L'], '50'), 50));
   const dieselTank = Math.max(1, toNumber(getEnv(env, ['DIESEL_TANK_L'], '150'), 150));
-  return { state, error, win, trend, my, tank, gasTank, dieselTank, title, now, cityName, style };
+  return { state, error, win, trend, my, tank, gasTank, dieselTank, title, now, cityName, style, env };
 }
 function tankInfo(S) {
   const f = S.state && S.state.fuels[S.my.key];
@@ -681,6 +681,7 @@ function buildLarge(S) {
     const lo = (pr.minV * S.tank).toFixed(1), hi = (pr.maxV * S.tank).toFixed(1);
     parts.push(T('·', 10, PAL.dim), T(`下轮预计${pr.up ? '多花' : '省'} ¥${lo === hi ? lo : lo + '-' + hi}`, 10, pr.up ? C.up : C.down, 'medium', { minScale: 1 }));
   }
+  const showHist = typeof reka === 'undefined' && String(getEnv(S.env || {}, ['SHOW_HISTORY'], '1')) !== '0';
   const children = [
     header(S, 14),
     ...(LIQUID ? [specular] : []),
@@ -692,6 +693,7 @@ function buildLarge(S) {
       row(tk, { gap: 4 }),
       row([icon('drop.fill', S.my.hex, 9), T(`${S.my.label}`, 10, PAL.text, 'medium', { minScale: 1 }), ...parts, { type: 'spacer' }], { gap: 3 }),
     ], { gap: 5, padding: [8, 12], borderRadius: 14 }),
+    ...(showHist && historySection(S) ? [historySection(S)] : []),
     { type: 'spacer' },
   ];
   return root(S, children, 14, 8, 'large');
