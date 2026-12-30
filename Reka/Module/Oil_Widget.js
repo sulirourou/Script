@@ -749,6 +749,6 @@ export default async function (ctx) {
   if (!S.state) return errorWidget(S, family);
   if (family.startsWith('accessory')) return buildLock(S, family);
   if (family === 'systemSmall') return buildSmall(S);
-  if (family === 'systemLarge' || family === 'systemExtraLarge') { const r = buildLarge(S); if (typeof reka !== 'undefined') r.content = historyText(S); return r; }
+  if (family === 'systemLarge' || family === 'systemExtraLarge') { const r = buildLarge(S); if (typeof reka !== 'undefined') r.content = historyText(S); r.htmlMessage = '<pre>' + historyText(S) + '</pre>'; return r; }
   return buildMedium(S);
 }
