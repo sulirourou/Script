@@ -669,7 +669,7 @@ function historySection(S, maxRows = 12) {
   return glass(rows, { gap: 4, padding: [8, 12], borderRadius: 14 });
 }
 function buildLarge(S) {
-  const o = { label: 11, price: 21, delta: 10, spark: true, sparkW: 80, sparkH: 16, pad: [5, 6], gap: 2, height: 120, radius: 14 };
+  const o = { label: 11, price: 21, delta: 10, spark: true, sparkW: 80, sparkH: 16, pad: [5, 6], gap: 2, height: 88, radius: 14 };
   const tk = FUELS.map(fu => {
     const f = S.state.fuels[fu.key];
     return { type: 'stack', direction: 'column', alignItems: 'center', gap: 1, flex: 1, children: [T(fu.label, 9, fu.hex, 'semibold', { minScale: 1 }), T(f && Number.isFinite(f.price) ? `¥${(f.price * (fu.key === 'diesel' ? S.dieselTank : S.gasTank)).toFixed(0)}` : '--', 12, PAL.text, 'bold', { minScale: 0.8 })] };
@@ -694,6 +694,7 @@ function buildLarge(S) {
       row([icon('drop.fill', S.my.hex, 9), T(`${S.my.label}`, 10, PAL.text, 'medium', { minScale: 1 }), ...parts, { type: 'spacer' }], { gap: 3 }),
     ], { gap: 5, padding: [8, 12], borderRadius: 14 }),
     ...(showHist && historySection(S) ? [historySection(S)] : []),
+    { type: 'spacer' },
   ];
   return root(S, children, 14, 8, 'large');
 }
