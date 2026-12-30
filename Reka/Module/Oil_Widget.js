@@ -733,7 +733,7 @@ export async function history(ctx) {
   if (String((ctx.env || {}).SHOW_HISTORY ?? '1') === '0') return { type: 'widget', children: [T('历史油价已关闭', 11, PAL.dim, 'medium', { minScale: 1 })] };
   const S = await getState(ctx);
   if (!S.state) return errorWidget(S, 'systemLarge');
-  const fam = ctx.widgetFamily || 'systemLarge';
+  const fam = ctx.widgetFamily || 'systemMedium';
   const sec = historySection(S, fam === 'systemSmall' ? 4 : fam === 'systemMedium' ? 6 : 12);
   return root(S, [header(S, 14), ...(sec ? [sec] : []), { type: 'spacer' }], 14, 8, 'large');
 }
