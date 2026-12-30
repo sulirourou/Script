@@ -50,11 +50,11 @@ env_schema:
 scriptings:
 - generic:
     name: 广东油价
-    script_url: https://raw.githubusercontent.com/sulirourou/Script/10a4b392ff074ae24e03a5f913da5dd949781850/Reka/Module/Oil_Widget.js
+    script_url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget.js
     timeout: 30
 - generic:
     name: 历史油价
-    script_url: https://raw.githubusercontent.com/sulirourou/Script/10a4b392ff074ae24e03a5f913da5dd949781850/Reka/Module/Oil_History.js
+    script_url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_History.js
     timeout: 30
 widgets:
 - name: 广东油价
