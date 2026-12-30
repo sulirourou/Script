@@ -27,11 +27,16 @@ arguments:
     label: 常加油号
     description: 用于高亮和计算加满花费
     options: ["92", "95", "98", "0"]
-  TANK_L:
+  GAS_TANK_L:
+    type: number
+    default: 50
+    label: 汽油油箱容量（升）
+    description: 常加油号为汽油时，计算加满一箱的花费
+  DIESEL_TANK_L:
     type: number
     default: 150
-    label: 油箱容量（升）
-    description: 用来计算加满一箱的花费
+    label: 柴油油箱容量（升）
+    description: 常加油号为柴油（0）时，计算加满一箱的花费
   TITLE:
     type: string
     default: ""
@@ -70,7 +75,7 @@ rules:
   - DOMAIN-SUFFIX, qiyoujiage.com, direct
 script-sources:
   oil:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget-v5.js
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget-v6.js
     interval: 86400
 scripts:
   - id: oil-panel

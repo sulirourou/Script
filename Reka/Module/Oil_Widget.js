@@ -437,7 +437,8 @@ async function getState(ctx) {
   }
   const myId = getEnv(env, ['MY_FUEL'], '92').replace(/号|#/g, '');
   const my = FUELS.find(x => x.id === myId || ((myId === '0' || myId.includes('柴')) && x.id === '柴油')) || FUELS[0];
-  const tank = Math.max(1, toNumber(getEnv(env, ['TANK_L'], '50'), 50));
+  const isDiesel = myId === '0' || myId.includes('柴');
+  const tank = Math.max(1, toNumber(getEnv(env, isDiesel ? ['DIESEL_TANK_L', 'TANK_L'] : ['GAS_TANK_L', 'TANK_L'], isDiesel ? '150' : '50'), isDiesel ? 150 : 50));
   const title = getEnv(env, ['TITLE'], `${cityName || '全国'}油价`);
   return { state, error, win, trend, my, tank, title, now, cityName, style };
 }
