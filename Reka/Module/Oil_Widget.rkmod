@@ -51,6 +51,12 @@ arguments:
     default: liquid
     label: 显示风格
     options: [liquid, glass, classic]
+  SIZE:
+    type: select
+    default: large
+    label: 组件大小
+    description: 面板版式大小
+    options: [small, medium, large]
 dns:
   nameserver-policy:
     +.sinopecsales.com:
@@ -59,12 +65,6 @@ dns:
     +.qiyoujiage.com:
       - https://dns.alidns.com/dns-query
       - https://doh.pub/dns-query
-  SIZE:
-    type: select
-    default: large
-    label: 组件大小
-    description: 面板版式大小
-    options: [small, medium, large]
 rules:
   - DOMAIN-SUFFIX, sinopecsales.com, direct
   - DOMAIN-SUFFIX, qiyoujiage.com, direct
