@@ -748,7 +748,7 @@ async function main(ctx) {
     ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
   }
   const S = await getState(ctx);
-  const sizeEnv = String((ctx.env || {}).SIZE || '').toLowerCase(); const family = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge' })[sizeEnv] || ctx.widgetFamily || 'systemMedium';
+  const sizeEnv = String((ctx.env || {}).SIZE || '').toLowerCase(); const family = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge' })[sizeEnv] || ctx.widgetFamily || 'systemLarge';
   if (!S.state) return errorWidget(S, family);
   if (family.startsWith('accessory')) return buildLock(S, family);
   if (family === 'systemSmall') return buildSmall(S);
