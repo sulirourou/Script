@@ -703,7 +703,7 @@ export default async function (ctx) {
     ctx.env = { ...(ctx.args || {}) };
     ctx.storage = reka.store;
     const adapt = async (method, url, opt = {}) => {
-      const r = await reka.fetch(url, { method, headers: opt.headers, json: opt.body, timeout: opt.timeout ? opt.timeout / 1000 : 15 });
+      const r = await reka.fetch(url, { method, headers: opt.headers, json: opt.body, policy: 'direct', timeout: opt.timeout ? opt.timeout / 1000 : 15 });
       return { status: r.status, headers: r.headers, text: () => r.text() };
     };
     ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
