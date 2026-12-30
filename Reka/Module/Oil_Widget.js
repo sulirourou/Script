@@ -701,6 +701,7 @@ function buildLock(S, family) {
 export default async function (ctx) {
   if (typeof reka !== 'undefined' && !ctx.http) {
     ctx.env = { ...(ctx.args || {}) };
+    ctx.widgetFamily = 'systemLarge';
     ctx.storage = reka.store;
     const adapt = async (method, url, opt = {}) => {
       const r = await reka.fetch(url, { method, headers: opt.headers, json: opt.body, policy: 'direct', timeout: opt.timeout ? opt.timeout / 1000 : 15 });
