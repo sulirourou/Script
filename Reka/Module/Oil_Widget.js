@@ -387,7 +387,7 @@ async function getState(ctx) {
   TXT_SHADOW = LIQUID
     ? { shadowColor: { light: 'rgba(0, 0, 0, 0.14)', dark: 'rgba(0, 0, 0, 0.35)' }, shadowRadius: 3, shadowOffset: { x: 0, y: 1 } }
     : {};
-  const provinceCode = normalizeProvince(getEnv(env, ['PROVINCE', 'PROVINCE_ID', 'province'], '广东'));
+  const provinceCode = normalizeProvince(getEnv(env, ['PROVINCE_GD'], '广东'));
   const cityName = getEnv(env, ['CITY_NAME'], PROVINCES[provinceCode] || '台州');
   const rawArea = getEnv(env, ['AREA', 'AREA_INDEX', 'area'], '');
   const explicitArea = rawArea === '' ? null : toNumber(rawArea, null);

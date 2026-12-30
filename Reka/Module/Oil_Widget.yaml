@@ -4,7 +4,7 @@ author: "@pangmf"
 homepage: "https://github.com/pangmf/Rules"
 icon: "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/PharosPro.png"
 env_schema:
-  PROVINCE:
+  PROVINCE_GD:
     name: 省份
     description: 省份编码或名称，如 44 或 广东
     default_value: '44'
