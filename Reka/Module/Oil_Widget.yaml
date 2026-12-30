@@ -50,7 +50,7 @@ env_schema:
 scriptings:
 - generic:
     name: 今日油价
-    script_url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget.js
+    script_url: https://raw.githubusercontent.com/sulirourou/Script/d5240ba21971d708c068aa7f5bb001241be835f4/Reka/Module/Oil_Widget.js
     timeout: 30
 - generic:
     name: 历史油价
