@@ -21,18 +21,7 @@
     setValueForKey: function (v, k) { return $persistentStore.write(v, mapKey(k)); },
     removeValueForKey: function (k) { return $persistentStore.write(null, mapKey(k)); }
   };
-  globalThis.$notify = function (t, s, b) {
-    // 通知节流：每天早中晚各弹一次（8 点、13 点、20 点后第一次运行）
-    try {
-      var now = new Date();
-      var slot = now.getHours() >= 20 ? "20" : now.getHours() >= 13 ? "13" : now.getHours() >= 8 ? "8" : "";
-      if (!slot) return;
-      var key = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate() + "-" + slot;
-      if ($persistentStore.read("qqmusic_last_notify") === key) return;
-      $persistentStore.write(key, "qqmusic_last_notify");
-    } catch (e) {}
-    $notification.post(t, s, b || "");
-  };
+  globalThis.$notify = function (t, s, b) { $notification.post(t, s, b || ""); };
   globalThis.$task = {
     fetch: function (opts) {
       return new Promise(function (resolve, reject) {
