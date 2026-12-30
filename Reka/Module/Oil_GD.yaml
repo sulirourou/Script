@@ -43,7 +43,7 @@ env_schema:
 scriptings:
 - generic:
     name: 广东今日油价
-    script_url: https://raw.githubusercontent.com/sulirourou/Script/b94594ae1cf941e6cf3d9bcfa403813d34bc722f/Reka/Module/Oil_GD.js
+    script_url: https://raw.githubusercontent.com/sulirourou/Script/cbbf9b7e144574154e1754d97843242db24713e3/Reka/Module/Oil_GD.js
     timeout: 30
 widgets:
 - name: 广东今日油价
