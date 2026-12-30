@@ -47,10 +47,3 @@ scriptings:
 widgets:
 - name: 今日油价
   script_name: 今日油价
-rules:
-- domain_suffix:
-    match: sinopecsales.com
-    policy: DIRECT
-- domain_suffix:
-    match: qiyoujiage.com
-    policy: DIRECT
