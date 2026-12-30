@@ -51,6 +51,14 @@ arguments:
     default: liquid
     label: 显示风格
     options: [liquid, glass, classic]
+dns:
+  nameserver-policy:
+    +.sinopecsales.com:
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    +.qiyoujiage.com:
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
 rules:
   - DOMAIN-SUFFIX, sinopecsales.com, direct
   - DOMAIN-SUFFIX, qiyoujiage.com, direct
