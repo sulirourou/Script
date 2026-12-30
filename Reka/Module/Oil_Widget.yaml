@@ -54,7 +54,7 @@ scriptings:
     timeout: 30
 - generic:
     name: 历史油价
-    script_url: https://raw.githubusercontent.com/sulirourou/Script/5f5f9f78fdba10ab66604b6c3250e7b2af580d25/Reka/Module/Oil_History.js
+    script_url: https://raw.githubusercontent.com/sulirourou/Script/2476febe32f60425d2e77ad5248378b99e736ec9/Reka/Module/Oil_History.js
     timeout: 30
 widgets:
 - name: 今日油价
