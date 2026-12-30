@@ -439,15 +439,15 @@ async function getState(ctx) {
   const my = FUELS.find(x => x.id === myId || ((myId === '0' || myId.includes('柴')) && x.id === '柴油')) || FUELS[0];
   const isDiesel = myId === '0' || myId.includes('柴');
   const tank = Math.max(1, toNumber(getEnv(env, isDiesel ? ['DIESEL_TANK_L', 'TANK_L'] : ['GAS_TANK_L', 'TANK_L'], isDiesel ? '150' : '50'), isDiesel ? 150 : 50));
-  const title = getEnv(env, ['TITLE'], `${cityName || '全国'}油价`);
   const gasTank = Math.max(1, toNumber(getEnv(env, ['GAS_TANK_L'], '50'), 50));
   const dieselTank = Math.max(1, toNumber(getEnv(env, ['DIESEL_TANK_L'], '150'), 150));
+  const title = getEnv(env, ['TITLE'], `${cityName || '全国'}油价`);
   return { state, error, win, trend, my, tank, gasTank, dieselTank, title, now, cityName, style, env };
 }
 function tankInfo(S) {
   const f = S.state && S.state.fuels[S.my.key];
   if (!f || !Number.isFinite(f.price)) return null;
-  return { full: f.price * S.tank, diff: (f.offset || 0) * S.tank };
+  return { full: f.price * (fu.key === 'diesel' ? S.dieselTank : S.gasTank), diff: (f.offset || 0) * S.tank };
 }
 // ---------------------------------------------------------------------------
 // 组件
@@ -650,7 +650,6 @@ function buildMedium(S) {
   ];
   return root(S, children, [10, 11], 6, 'medium');
 }
-
 function historySection(S, maxRows = 12) {
   const series = FUELS.map(fu => (S.state.fuels[fu.key]?.series || []));
   const n = Math.min(...series.map(a => a.length));
@@ -668,6 +667,7 @@ function historySection(S, maxRows = 12) {
   }
   return glass(rows, { gap: 4, padding: [8, 12], borderRadius: 14 });
 }
+
 function buildLarge(S) {
   const o = { label: 11, price: 21, delta: 10, spark: true, sparkW: 80, sparkH: 16, pad: [5, 6], gap: 2, height: 88, radius: 14 };
   const tk = FUELS.map(fu => {
@@ -681,7 +681,6 @@ function buildLarge(S) {
     const lo = (pr.minV * S.tank).toFixed(1), hi = (pr.maxV * S.tank).toFixed(1);
     parts.push(T('·', 10, PAL.dim), T(`下轮预计${pr.up ? '多花' : '省'} ¥${lo === hi ? lo : lo + '-' + hi}`, 10, pr.up ? C.up : C.down, 'medium', { minScale: 1 }));
   }
-  const showHist = false;
   const children = [
     header(S, 14),
     ...(LIQUID ? [specular] : []),
@@ -693,7 +692,6 @@ function buildLarge(S) {
       row(tk, { gap: 4 }),
       row([icon('drop.fill', S.my.hex, 9), T(`${S.my.label}`, 10, PAL.text, 'medium', { minScale: 1 }), ...parts, { type: 'spacer' }], { gap: 3 }),
     ], { gap: 5, padding: [8, 12], borderRadius: 14 }),
-    ...(showHist && historySection(S) ? [historySection(S)] : []),
     { type: 'spacer' },
   ];
   return root(S, children, 14, 8, 'large');
@@ -721,54 +719,21 @@ function buildLock(S, family) {
     ],
   };
 }
-function historyText(S) {
-  const series = FUELS.map(fu => (S.state.fuels[fu.key]?.series || []));
-  const n = Math.min(...series.map(a => a.length));
-  if (!n) return '';
-  const dates = [];
-  Object.keys(CALENDAR).forEach(y => CALENDAR[y].forEach(([m, d]) => dates.push(new Date(Number(y), m - 1, d))));
-  const past = dates.filter(d => d <= S.now).slice(-n).reverse();
-  const lines = ['历史油价（近一年） 元/升', '调价日期      92号   95号   98号   柴油'];
-  for (let i = 0; i < Math.min(n, 24); i++) {
-    const idx = n - 1 - i;
-    const dt = past[i] ? (maxRows <= 4 ? `${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}` : `${past[i].getFullYear()}-${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}`) : '--';
-    lines.push(dt + '  ' + series.map(a => Number.isFinite(a[idx]) ? a[idx].toFixed(2).padStart(5) : '   --').join('  '));
-  }
-  return lines.join('\n');
-}
 export default async function (ctx) {
-  if (typeof reka !== 'undefined' && !ctx.http) {
-    ctx.env = { ...(ctx.args || {}) };
-    ctx.widgetFamily = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge' })[String(ctx.args?.SIZE || 'large').toLowerCase()] || 'systemLarge';
-    ctx.storage = reka.store;
-    const adapt = async (method, url, opt = {}) => {
-      const r = await reka.fetch(url, { method, headers: opt.headers, json: opt.body, policy: 'direct', timeout: opt.timeout ? opt.timeout / 1000 : 15 });
-      return { status: r.status, headers: r.headers, text: () => r.text() };
-    };
-    ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
-  }
   const S = await getState(ctx);
-  const sizeEnv = String((ctx.env || {}).SIZE || '').toLowerCase(); const family = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge' })[sizeEnv] || ctx.widgetFamily || 'systemLarge';
+  const family = ctx.widgetFamily || 'systemMedium';
   if (!S.state) return errorWidget(S, family);
   if (family.startsWith('accessory')) return buildLock(S, family);
   if (family === 'systemSmall') return buildSmall(S);
-  if (family === 'systemLarge' || family === 'systemExtraLarge') { const r = buildLarge(S); if (typeof reka !== 'undefined') r.content = historyText(S); r.htmlMessage = '<pre>' + historyText(S) + '</pre>'; return r; }
+  if (family === 'systemLarge' || family === 'systemExtraLarge') return buildLarge(S);
   return buildMedium(S);
 }
 
 export async function history(ctx) {
-  if (typeof reka !== 'undefined' && !ctx.http) {
-    ctx.env = { ...(ctx.args || {}) };
-    ctx.storage = reka.store;
-    const adapt = async (method, url, opt = {}) => {
-      const r = await reka.fetch(url, { method, headers: opt.headers, json: opt.body, policy: 'direct', timeout: opt.timeout ? opt.timeout / 1000 : 15 });
-      return { status: r.status, headers: r.headers, text: () => r.text() };
-    };
-    ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
-  }
-  if (String((ctx.env || ctx.args || {}).SHOW_HISTORY ?? '1') === '0') return { type: 'widget', children: [T('历史油价已关闭', 11, PAL.dim, 'medium', { minScale: 1 })] };
+  if (String((ctx.env || {}).SHOW_HISTORY ?? '1') === '0') return { type: 'widget', children: [T('历史油价已关闭', 11, PAL.dim, 'medium', { minScale: 1 })] };
   const S = await getState(ctx);
   if (!S.state) return errorWidget(S, 'systemLarge');
-  const fam = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge' })[String((ctx.env || {}).SIZE || '').toLowerCase()] || ctx.widgetFamily || 'systemLarge'; const sec = historySection(S, fam === 'systemSmall' ? 4 : fam === 'systemMedium' ? 6 : 12);
+  const fam = ctx.widgetFamily || 'systemLarge';
+  const sec = historySection(S, fam === 'systemSmall' ? 4 : fam === 'systemMedium' ? 6 : 12);
   return root(S, [header(S, 14), ...(sec ? [sec] : []), { type: 'spacer' }], 14, 8, 'large');
 }
