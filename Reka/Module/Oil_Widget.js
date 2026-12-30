@@ -691,7 +691,6 @@ function buildLarge(S) {
       row(tk, { gap: 4 }),
       row([icon('drop.fill', S.my.hex, 9), T(`${S.my.label}`, 10, PAL.text, 'medium', { minScale: 1 }), ...parts, { type: 'spacer' }], { gap: 3 }),
     ], { gap: 5, padding: [8, 12], borderRadius: 14 }),
-    ...(historySection(S) ? [historySection(S)] : []),
     { type: 'spacer' },
   ];
   return root(S, children, 14, 8, 'large');
@@ -719,6 +718,21 @@ function buildLock(S, family) {
     ],
   };
 }
+function historyText(S) {
+  const series = FUELS.map(fu => (S.state.fuels[fu.key]?.series || []));
+  const n = Math.min(...series.map(a => a.length));
+  if (!n) return '';
+  const dates = [];
+  Object.keys(CALENDAR).forEach(y => CALENDAR[y].forEach(([m, d]) => dates.push(new Date(Number(y), m - 1, d))));
+  const past = dates.filter(d => d <= S.now).slice(-n).reverse();
+  const lines = ['历史油价（近一年） 元/升', '调价日期      92号   95号   98号   柴油'];
+  for (let i = 0; i < Math.min(n, 24); i++) {
+    const idx = n - 1 - i;
+    const dt = past[i] ? `${past[i].getFullYear()}-${pad(past[i].getMonth() + 1)}-${pad(past[i].getDate())}` : '--';
+    lines.push(dt + '  ' + series.map(a => Number.isFinite(a[idx]) ? a[idx].toFixed(2).padStart(5) : '   --').join('  '));
+  }
+  return lines.join('\n');
+}
 export default async function (ctx) {
   if (typeof reka !== 'undefined' && !ctx.http) {
     ctx.env = { ...(ctx.args || {}) };
@@ -735,6 +749,6 @@ export default async function (ctx) {
   if (!S.state) return errorWidget(S, family);
   if (family.startsWith('accessory')) return buildLock(S, family);
   if (family === 'systemSmall') return buildSmall(S);
-  if (family === 'systemLarge' || family === 'systemExtraLarge') return buildLarge(S);
+  if (family === 'systemLarge' || family === 'systemExtraLarge') { const r = buildLarge(S); if (typeof reka !== 'undefined') r.content = historyText(S); return r; }
   return buildMedium(S);
 }
