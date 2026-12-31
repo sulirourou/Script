@@ -51,7 +51,7 @@ function __adaptReka(ctx) {
 // Reka 面板不解析 {light,dark} 自适应色（会取深色值画在浅底上，分割线变黑粗线），
 // 返回前统一解析成浅色值
 function __resolveLight(node) {
-  if (Array.isArray(node)) return node.map(__resolveLight);
+  if (Array.isArray(node)) return node.filter(n => !(n && n.type === 'stack' && !n.children && n.height <= 2)).map(__resolveLight);
   if (node && typeof node === 'object') {
     if ('light' in node && 'dark' in node && Object.keys(node).length === 2) return node.light;
     const out = {};
