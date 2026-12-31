@@ -860,6 +860,9 @@ async function __render(ctx) {
 function __adaptReka(ctx) {
   if (typeof reka === 'undefined' || ctx.http) return;
   ctx.env = { ...(ctx.args || {}) };
+  // Reka 策略 ID 是小写 direct/reject，显示时还原成原作者的大写
+  if (String(ctx.env.GROUP).toLowerCase() === 'direct') ctx.env.GROUP = 'DIRECT';
+  if (String(ctx.env.GROUP).toLowerCase() === 'reject') ctx.env.GROUP = 'REJECT';
   ctx.widgetFamily = 'systemLarge';
   ctx.storage = reka.store;
   const adapt = async (method, url, opt = {}) => {
