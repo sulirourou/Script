@@ -1,5 +1,6 @@
 #!name = 拼多多
 #!desc = 签到：百亿补贴会员打卡 + 消费券点亮，每天 08:16 自动运行；打开拼多多 App 进百亿补贴会员打卡页获取 CK，再进消费券页抓点亮参数。获取CK 保持开启自动刷新，每 6 小时保活。原脚本 ZenMoFiShi pdddk.js，Egern 适配 iBL3ND
+#!openUrl = https://apps.apple.com/app/id1044283059
 #!author = ZenMoFiShi（Egern 适配 iBL3ND）
 #!homepage = https://github.com/IBL3ND/module
 #!icon = https://iili.io/o52Mdge.png

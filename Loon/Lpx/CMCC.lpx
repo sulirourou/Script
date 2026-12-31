@@ -1,5 +1,6 @@
 #!name = 中国移动
 #!desc = 净化与签到：App 去广告净化（Tag36）+ 每日签到，每天 08:02 自动运行；打开中国移动 App 获取 CK
+#!openUrl = https://apps.apple.com/app/id583700738
 #!author = 怎么肥事
 #!homepage = https://github.com/ZenmoFeiShi/Qx
 #!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChinaMobile.png
