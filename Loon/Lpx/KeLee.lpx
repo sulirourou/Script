@@ -11,8 +11,8 @@
 #!type = normal
 
 [Script]
-request if ${url} ~= /^https:\/\/([a-z0-9-]+\.)?kelee\.one/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/KeLee.js?v=20261231b") with tag="可莉资源浏览器请求", timeout=10
-response if ${url} ~= /^https:\/\/([a-z0-9-]+\.)?kelee\.one/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/KeLee.js?v=20261231b") with tag="可莉资源浏览器响应", timeout=10, requires_body=false
+request if ${url} ~= /^https:\/\/([a-z0-9-]+\.)?kelee\.one/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/KeLee.js?v=20261231c") with tag="可莉资源浏览器请求", timeout=10
+response if ${url} ~= /^https:\/\/([a-z0-9-]+\.)?kelee\.one/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/KeLee.js?v=20261231c") with tag="可莉资源浏览器响应", timeout=10, requires_body=false
 
 [Mitm]
 hostname = kelee.one, *.kelee.one
