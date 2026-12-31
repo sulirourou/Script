@@ -6,13 +6,13 @@
 #!icon = https://hub.kelee.one/IMG/Web/favicon_32px.ico
 #!source = da9988784486c41cbdabe9de4c5698cdfc1b649cb5e7a16965e73157a91e987a
 #!system = iOS,iPadOS,tvOS,macOS
-#!date = 2026-12-25
+#!date = 2026-12-31
 #!tag = 可莉资源浏览器
 #!type = normal
 
-[Rewrite]
-request if ${url} ~= /^https:\/\/(hub\.)?kelee\.one/ then request.header.set("User-Agent", "StashCore/2.7.1 Stash/2.7.1 Clash/1.11.0")
-response if ${url} ~= /^https:\/\/kelee\.one/ then response.header.add("Content-Disposition", "inline") | response.header.set("Content-Type", "text/plain;charset=utf-8")
+[Script]
+request if ${url} ~= /^https:\/\/(hub\.)?kelee\.one/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/KeLee.js?v=20261231a") with tag="可莉资源浏览器请求", timeout=10
+response if ${url} ~= /^https:\/\/kelee\.one/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/KeLee.js?v=20261231a") with tag="可莉资源浏览器响应", timeout=10, requires_body=false
 
 [Mitm]
 hostname = kelee.one, hub.kelee.one
