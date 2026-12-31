@@ -741,9 +741,18 @@ export default async function (ctx) {
   const family = ctx.widgetFamily || 'systemMedium';
   if (!S.state) return errorWidget(S, family);
   if (family.startsWith('accessory')) return buildLock(S, family);
-  if (family === 'systemSmall') return buildSmall(S);
-  if (family === 'systemLarge' || family === 'systemExtraLarge') return buildLarge(S);
-  return buildMedium(S);
+  let view;
+  if (family === 'systemSmall') view = buildSmall(S);
+  else if (family === 'systemLarge' || family === 'systemExtraLarge') view = buildLarge(S);
+  else view = buildMedium(S);
+  // 桌面小组件走结构化卡片（官方文档：view 在 App 内优先，cards 供桌面预览）
+  view.cards = FUELS.map(fu => {
+    const f = S.state.fuels[fu.key];
+    const d = fmtDelta(f && f.offset);
+    return { label: fu.label, value: f && Number.isFinite(f.price) ? f.price.toFixed(2) : '--', subtitle: d.text, icon: 'fuelpump.fill' };
+  });
+  view.layout = 'grid';
+  return view;
 }
 
 export async function history(ctx) {
