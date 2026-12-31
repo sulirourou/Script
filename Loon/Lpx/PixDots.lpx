@@ -6,7 +6,7 @@
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ae/87/bc/ae87bc5d-5a4f-5309-1988-6c8f0d3e19f2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg
 #!source = 25e7693a3e71d663e006f8cb5795d6798a0fb258d606c9f72d19f132aaa84106
 #!system = iOS,iPadOS,tvOS,macOS
-#!date = 2026-12-24
+#!date = 2026-12-31
 #!tag = 签到,颂拼豆
 #!type = normal
 
@@ -16,11 +16,11 @@ autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
 signTime = input,"0 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:00
 
 [Script]
-request if ${url} ~= /^https:\/\/api\.pixdots\.com:1127\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261226f") with tag="颂拼豆获取CK", timeout=20, enable=${getCK}
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261226f") with tag="颂拼豆签到", timeout=300, enable=${autoSign}
+request if ${url} ~= /^https:\/\/api\.pixdots\.com:1127\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261231a") with tag="颂拼豆获取CK", timeout=20, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PixDots.js?v=20261231a") with tag="颂拼豆签到", timeout=300, enable=${autoSign}
 
 [Rule]
 DOMAIN-SUFFIX,pixdots.com,DIRECT
 
 [Mitm]
-hostname = api.pixdots.com
+hostname = api.pixdots.com:1127
