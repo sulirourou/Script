@@ -41,6 +41,17 @@
       });
     };
   });
+  function errText(e) {
+    if (e && e.message) return e.message;
+    try { var j = JSON.stringify(e); if (j && j !== "{}") return j; } catch (_) {}
+    return String(e) + " keys=" + (e ? Object.keys(e).join(",") : "");
+  }
+  function notifyError(msg) {
+    var last = Number($persistentStore.read("pdd_err_notify_ts") || 0);
+    if (Date.now() - last < 3600000) return;
+    $persistentStore.write(String(Date.now()), "pdd_err_notify_ts");
+    $notification.post("拼多多打卡", "原作者脚本执行失败", msg);
+  }
   var ctx = {
     env: env, storage: storage, http: http,
     notify: function (o) { $notification.post(o.title || "拼多多打卡", o.subtitle || "", o.body || ""); },
@@ -57,11 +68,11 @@
       Promise.resolve(fn(ctx)).then(function () {
         $done(typeof $request !== "undefined" ? {} : undefined);
       }).catch(function (e) {
-        $notification.post("拼多多打卡", "原作者脚本执行失败", (e && e.message) || String(e));
+        notifyError(errText(e));
         $done(typeof $request !== "undefined" ? {} : undefined);
       });
     } catch (e) {
-      $notification.post("拼多多打卡", "原作者脚本执行失败", (e && e.message) || String(e));
+      notifyError(errText(e));
       $done(typeof $request !== "undefined" ? {} : undefined);
     }
   });
