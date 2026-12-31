@@ -46,7 +46,7 @@
     try { var j = JSON.stringify(e); if (j && j !== "{}") return j; } catch (_) {}
     return String(e) + " keys=" + (e ? Object.keys(e).join(",") : "");
   }
-  function notifyError(msg) {
+  function notifyError(msg) { console.log("拼多多打卡 原作者脚本执行失败\n" + msg);
     var last = Number($persistentStore.read("pdd_err_notify_ts") || 0);
     if (Date.now() - last < 3600000) return;
     $persistentStore.write(String(Date.now()), "pdd_err_notify_ts");

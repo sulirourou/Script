@@ -21,7 +21,7 @@
     setValueForKey: function (v, k) { return $persistentStore.write(v, mapKey(k)); },
     removeValueForKey: function (k) { return $persistentStore.write(null, mapKey(k)); }
   };
-  globalThis.$notify = function (t, s, b) { $notification.post(t, s, b || ""); };
+  globalThis.$notify = function (t, s, b) { console.log(t + " " + (s || "") + "\n" + (b || "")); $notification.post(t, s, b || ""); };
   globalThis.$task = {
     fetch: function (opts) {
       return new Promise(function (resolve, reject) {
