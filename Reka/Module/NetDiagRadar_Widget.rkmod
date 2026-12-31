@@ -1,0 +1,62 @@
+schema-version: 1
+kind: module
+meta:
+  id: sulirourou.netdiagradar-widget
+  name: 网络诊断雷达
+  description: 全面网络状态检测：本地网络、当前代理、IPPure 风险、流媒体与 AI 解锁（基于仓库 NetDiagRadar 改版，策略组改为点选）
+  version: 1.0.0
+  author: "@sulirourou"
+  homepage: https://github.com/sulirourou/Script
+  icon: waveform.path.ecg
+  category: 小组件
+  platforms: [ios, macos]
+arguments:
+  POLICY:
+    type: policy
+    default: ""
+    label: 策略组
+    description: 最高优先级，指定后出口、延迟、UDP/QUIC、流媒体、AI 全部统一走它；留空按默认规则。
+  LMT:
+    type: policy
+    default: ""
+    label: 流媒体策略组
+    description: 策略组留空时生效，点选即可。
+  AI:
+    type: policy
+    default: ""
+    label: AI 策略组
+    description: 策略组留空时生效，点选即可。
+  YS:
+    type: select
+    default: "0"
+    label: IP 打码
+    description: 1 = IP 中段打码，0 = 原文显示。
+    options: ["0", "1"]
+  XY:
+    type: string
+    default: ""
+    label: 协议
+    description: 手动指定协议，如 VLESS / Trojan / HY2 / AnyTLS；留空自动识别。
+  SIZE:
+    type: select
+    default: large
+    label: 组件大小
+    description: 面板版式大小
+    options: [small, medium, large]
+script-sources:
+  netdiagradar:
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/NetDiagRadar_Widget.js
+    interval: 86400
+scripts:
+  - id: netdiagradar-panel
+    name: 网络诊断雷达
+    on: panel
+    api: reka/1
+    source: netdiagradar
+    timeout: 60
+panels:
+  - id: netdiagradar
+    title: 网络诊断雷达
+    content: 点按刷新
+    script: netdiagradar-panel
+    interval: 3600
