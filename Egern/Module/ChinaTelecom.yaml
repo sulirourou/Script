@@ -3,6 +3,7 @@ description: "小组件：中国电信话费/流量/语音小组件（App RSA �
 author: "iBL3ND（数据）+ Hark（布局）"
 homepage: "https://telecom.nufe.ccwu.cc"
 icon: "https://iili.io/nEufFXR.png"
+category: "小组件"
 
 compat_arguments:
   ctPhone: ''
