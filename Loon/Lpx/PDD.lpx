@@ -1,0 +1,23 @@
+#!name = 拼多多
+#!desc = 签到：百亿补贴会员打卡 + 消费券点亮，每天 08:16 自动运行；打开拼多多 App 进百亿补贴会员打卡页获取 CK，再进消费券页抓点亮参数。获取CK 保持开启自动刷新，每 6 小时保活。原脚本 ZenMoFiShi pdddk.js，Egern 适配 iBL3ND
+#!author = ZenMoFiShi（Egern 适配 iBL3ND）
+#!homepage = https://github.com/IBL3ND/module
+#!icon = https://iili.io/o52Mdge.png
+#!system = iOS,iPadOS,tvOS,macOS
+#!date = 2026-12-31
+#!tag = 签到,拼多多
+#!type = normal
+
+[Argument]
+getCK = switch,true,tag=获取CK,desc=打开拼多多时自动保存 CK，须保持开启自动刷新
+autoSign = switch,true,tag=自动签到,desc=每天定时自动打卡
+light = switch,true,tag=消费券点亮,desc=打卡后自动点亮百亿补贴消费券
+signTime = input,"16 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:16
+
+[Script]
+request if ${url} ~= /^https:\/\/(?:m\.pinduoduo\.net|api\.pinduoduo\.com\/api|mobile\.yangkeduo\.com)\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDD.js?v=20261231a") with tag="拼多多获取CK", timeout=20, requires_body=true, enable=${getCK}, argument="PDD_CAPTURE=true"
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDD.js?v=20261231a") with tag="拼多多签到", timeout=300, enable=${autoSign}, argument="PDD_SIGN=true&PDD_LIGHT=true"
+cron "7 */6 * * *" then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDD.js?v=20261231a") with tag="拼多多保活", timeout=60, argument="PDD_KEEPALIVE=true"
+
+[Mitm]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
