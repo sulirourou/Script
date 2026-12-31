@@ -25,7 +25,7 @@ function __adaptReka(ctx) {
     if (typeof opt.body === 'string') req.body = opt.body;
     else if (opt.body !== undefined) req.json = opt.body;
     const r = await reka.fetch(url, req);
-    return { status: r.status, headers: r.headers, text: () => r.text(), json: async () => (r.json ? r.json() : JSON.parse(await r.text())) };
+    return { status: r.status, headers: r.headers, text: () => r.text(), json: async () => (r.json ? r.json() : JSON.parse(await r.text())), arrayBuffer: async () => (r.arrayBuffer ? r.arrayBuffer() : new TextEncoder().encode(await r.text()).buffer) };
   };
   ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
 }
