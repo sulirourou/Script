@@ -3,6 +3,9 @@ const SRC = "https://raw.githubusercontent.com/moyuzaime/egern/main/ChinaUnicom/
 export default async function (ctx) {
   const env = {};
   for (const [k, v] of Object.entries(ctx.args || {})) env[k] = typeof v === "boolean" ? String(v) : v;
+  for (const k of ["cuCapture","cuMiniCapture","cuGeneralFlow","cuDirectionalFlow","cuCaptureNotice","cuPlanNotice"]) if (!env[k]) env[k] = "true";
+  if (!env.cuUiStyle) env.cuUiStyle = "classic";
+  if (!env.cuDebug) env.cuDebug = "false";
   const store = {
     get: (k) => { const v = reka.store.get(k); return v == null ? null : v; },
     set: (k, v) => reka.store.set(k, v),

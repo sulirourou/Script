@@ -3,6 +3,9 @@ const SRC = "https://raw.githubusercontent.com/sulirourou/Script/main/Egern/Modu
 export default async function (ctx) {
   const env = {};
   for (const [k, v] of Object.entries(ctx.args || {})) env[k] = typeof v === "boolean" ? String(v) : v;
+  if (!env.CM_CAPTURE) env.CM_CAPTURE = "true";
+  if (!env.CM_CAPTURE_NOTIFY) env.CM_CAPTURE_NOTIFY = "false";
+  if (!env.CM_KEEPALIVE) env.CM_KEEPALIVE = "false";
   const store = {
     get: (k) => { const v = reka.store.get(k); return v == null ? null : v; },
     set: (k, v) => reka.store.set(k, v),
