@@ -59,7 +59,7 @@
         return;
       }
       try { (0, eval)(data); } catch (e) {
-        $notification.post(APP_NAME, "原作者脚本执行失败", String((e && e.message) || e));
+        $notification.post(APP_NAME, "原作者脚本执行失败", (e && e.message) || (() => { try { return JSON.stringify(e); } catch (_) { return String(e); } })());
         globalThis.$done(typeof $request !== "undefined" || typeof $response !== "undefined" ? {} : undefined);
       }
     });
