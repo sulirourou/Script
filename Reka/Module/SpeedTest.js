@@ -38,7 +38,6 @@ function __resolveLight(node) {
     const out = {};
     for (const k of Object.keys(node)) out[k] = __resolveLight(node[k]);
     // Reka 面板比 Egern 大组件宽：曲线图固定 336 会在右边留空，拉宽到面板内宽
-    if (out.type === 'image' && out.width === 336) out.width = 368;
     if (out.type === 'stack' && out.direction === 'row' && Array.isArray(out.children) && out.children.some(c => c && c.flex)) out.width = 368;
     if (out.type === 'stack' && out.direction === 'row' && Array.isArray(out.children) && out.children.some(c => c && c.width === 148)) { out.width = 368; out.children.forEach(c => { if (c && c.width === 148) c.alignItems = 'end'; }); }
     return out;
@@ -503,7 +502,7 @@ if (isLarge) {
 // ---------- 大号: 仿 speed.cloudflare.com 版式 (v2.5) ----------
 // Download/Upload 大数字 + 全宽曲线; 底部三列指标按官网成组:
 // 标题 -> 空载大字 -> ↓ 下载负载 -> ↑ 上传负载 (Packet Loss 无负载行)。
-const CHART_W = 336;
+const CHART_W = typeof reka !== 'undefined' ? 368 : 336;
 const dlChart = sparkline(data.dlS, CONFIG.color.dlLine, CHART_W, 38);
 const ulChart = sparkline(data.ulS, CONFIG.color.ulLine, CHART_W, 30);
 padding = 14;
