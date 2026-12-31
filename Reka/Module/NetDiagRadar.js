@@ -5249,5 +5249,41 @@ function flag(value) {
 
 export default async function (ctx) {
   const r = await __main(ctx);
-  return typeof reka !== 'undefined' ? __resolveLight(r) : r;
+  return __withCards(typeof reka !== 'undefined' ? __resolveLight(r) : r);
+}
+
+// 桌面小组件结构化卡片：从面板视图文字中提取 标签/数值 对
+function __cardsFromView(view) {
+  const texts = [];
+  const walk = n => {
+    if (!n || typeof n !== 'object') return;
+    if (n.type === 'text' && n.text) texts.push(String(n.text).trim());
+    (n.children || []).forEach(walk);
+  };
+  walk(view);
+  const cards = [], used = new Set();
+  const isNum = t => /^[¥$]?-?[\d.,]+\s*(%|ms|Mbps|GB|MB|KB|元|天|分)?$/i.test(t) || /^\d+\.\d+\.\d+\.\d+$/.test(t);
+  for (let i = 0; i < texts.length && cards.length < 8; i++) {
+    const t = texts[i];
+    if (used.has(i) || !isNum(t)) continue;
+    let label = '';
+    for (let j = i - 1; j >= 0 && j >= i - 2; j--) {
+      if (!used.has(j) && !isNum(texts[j]) && texts[j].length <= 12 && !/更新|^\d{2}-\d{2}/.test(texts[j])) { label = texts[j]; used.add(j); break; }
+    }
+    if (!label) continue;
+    used.add(i);
+    let sub = '';
+    if (i + 1 < texts.length && /^[▲▼↑↓]/.test(texts[i + 1])) { sub = texts[i + 1]; used.add(i + 1); }
+    cards.push({ label, value: t, ...(sub ? { subtitle: sub } : {}) });
+  }
+  return cards;
+}
+function __withCards(view) {
+  try {
+    if (view && typeof view === 'object' && !view.cards) {
+      const cards = __cardsFromView(view);
+      if (cards.length) { view.cards = cards; view.layout = 'grid'; }
+    }
+  } catch (e) {}
+  return view;
 }

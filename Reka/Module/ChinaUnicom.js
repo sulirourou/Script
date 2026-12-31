@@ -3,9 +3,6 @@ const SRC = "https://raw.githubusercontent.com/moyuzaime/egern/main/ChinaUnicom/
 export default async function (ctx) {
   const env = {};
   for (const [k, v] of Object.entries(ctx.args || {})) env[k] = typeof v === "boolean" ? String(v) : v;
-  for (const k of ["cuCapture","cuMiniCapture","cuGeneralFlow","cuDirectionalFlow","cuCaptureNotice","cuPlanNotice"]) if (!env[k]) env[k] = "true";
-  if (!env.cuUiStyle) env.cuUiStyle = "classic";
-  if (!env.cuDebug) env.cuDebug = "false";
   const store = {
     get: (k) => { const v = reka.store.get(k); return v == null ? null : v; },
     set: (k, v) => reka.store.set(k, v),
@@ -28,11 +25,43 @@ export default async function (ctx) {
     request: ctx.request ? { url: ctx.request.url, method: ctx.request.method, headers: ctx.request.headers && ctx.request.headers.toObject ? ctx.request.headers.toObject() : (ctx.request.headers || {}), body: ctx.request.body } : undefined,
     response: ctx.response ? { status: ctx.response.status, headers: ctx.response.headers && ctx.response.headers.toObject ? ctx.response.headers.toObject() : (ctx.response.headers || {}), body: ctx.response.body } : undefined,
   };
-  let code = reka.store.get("cu_src_cache");
-  const ts = Number(reka.store.get("cu_src_cache_ts") || 0);
-  if (!code || Date.now() - ts > 86400000) {
-    try { code = await (await reka.fetch(SRC, { policy: "direct" })).text(); reka.store.set("cu_src_cache", code); reka.store.set("cu_src_cache_ts", String(Date.now())); } catch (_) {}
-  }
+  const code = await (await reka.fetch(SRC + "?t=" + Date.now(), { policy: "direct" })).text();
   const fn = new Function(code.replace(/export\s+default\s+/, "return ") )();
-  return await fn(ectx);
+  return __withCards(await fn(ectx));
+}
+
+// 桌面小组件结构化卡片：从面板视图文字中提取 标签/数值 对
+function __cardsFromView(view) {
+  const texts = [];
+  const walk = n => {
+    if (!n || typeof n !== 'object') return;
+    if (n.type === 'text' && n.text) texts.push(String(n.text).trim());
+    (n.children || []).forEach(walk);
+  };
+  walk(view);
+  const cards = [], used = new Set();
+  const isNum = t => /^[¥$]?-?[\d.,]+\s*(%|ms|Mbps|GB|MB|KB|元|天|分)?$/i.test(t) || /^\d+\.\d+\.\d+\.\d+$/.test(t);
+  for (let i = 0; i < texts.length && cards.length < 8; i++) {
+    const t = texts[i];
+    if (used.has(i) || !isNum(t)) continue;
+    let label = '';
+    for (let j = i - 1; j >= 0 && j >= i - 2; j--) {
+      if (!used.has(j) && !isNum(texts[j]) && texts[j].length <= 12 && !/更新|^\d{2}-\d{2}/.test(texts[j])) { label = texts[j]; used.add(j); break; }
+    }
+    if (!label) continue;
+    used.add(i);
+    let sub = '';
+    if (i + 1 < texts.length && /^[▲▼↑↓]/.test(texts[i + 1])) { sub = texts[i + 1]; used.add(i + 1); }
+    cards.push({ label, value: t, ...(sub ? { subtitle: sub } : {}) });
+  }
+  return cards;
+}
+function __withCards(view) {
+  try {
+    if (view && typeof view === 'object' && !view.cards) {
+      const cards = __cardsFromView(view);
+      if (cards.length) { view.cards = cards; view.layout = 'grid'; }
+    }
+  } catch (e) {}
+  return view;
 }
