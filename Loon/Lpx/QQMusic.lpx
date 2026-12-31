@@ -23,9 +23,9 @@ DOMAIN,u.y.qq.com,DIRECT
 
 [Script]
 # 获取/刷新 CK：原 QX script-request-body
-request if ${url} ~= /^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/QQMusic.js?v=20261225e") with tag="QQ音乐获取CK", timeout=20, requires_body=true, enable=${getCK}
+request if ${url} ~= /^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/QQMusic.js?v=20261231a") with tag="QQ音乐获取CK", timeout=20, requires_body=true, enable=${getCK}
 # 定时任务：原 QX task_local，每 5 分钟一轮
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/QQMusic.js?v=20261225e") with tag="QQ音乐全部任务", timeout=300, enable=${autoSign}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/QQMusic.js?v=20261231a") with tag="QQ音乐全部任务", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = u6.y.qq.com

@@ -28,9 +28,9 @@ request if ${url} ~= /^https?:\/\/(?:www\.)?googletagmanager\.com\/(?:gtag\/js|g
 request if ${url} ~= /^https?:\/\/(?:www\.)?google-analytics\.com\// then reject(404)
 
 [Script]
-response if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/HLWXX.js?v=loader-20261224") with tag="黑料不打烊净化", timeout=20, requires_body=true
-response if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/HLWXX.js?v=loader-20261224") with tag="黑料不打烊净化", timeout=20, requires_body=true
-response if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/HLWXX.js?v=loader-20261224") with tag="黑料不打烊净化", timeout=20, requires_body=true
+response if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/HLWXX.js?v=20261231a") with tag="黑料不打烊净化", timeout=20, requires_body=true
+response if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/HLWXX.js?v=20261231a") with tag="黑料不打烊净化", timeout=20, requires_body=true
+response if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/HLWXX.js?v=20261231a") with tag="黑料不打烊净化", timeout=20, requires_body=true
 
 [Mitm]
 hostname = *heiliao*, *hlwxx*, *hlwj*, *hlcx*, *97baoliao*, *.adsdk2.cc, *.adsdk3.cc, *.adsdk4.cc, api-dc-prod-001.cyou, api-dc-prod-002.cyou, api-dc2-prod-01.cyou, api-dc2-prod-02.cyou, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com, static.cloudflareinsights.com, *.googletagmanager.com, *.google-analytics.com
