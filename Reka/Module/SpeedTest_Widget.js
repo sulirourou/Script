@@ -29,7 +29,19 @@ function __adaptReka(ctx) {
   };
   ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
 }
-export default async function(ctx) {
+// Reka 面板不解析 {light,dark} 自适应色（会取深色值画在浅底上，分割线变黑粗线），
+// 返回前统一解析成浅色值
+function __resolveLight(node) {
+  if (Array.isArray(node)) return node.map(__resolveLight);
+  if (node && typeof node === 'object') {
+    if ('light' in node && 'dark' in node && Object.keys(node).length === 2) return node.light;
+    const out = {};
+    for (const k of Object.keys(node)) out[k] = __resolveLight(node[k]);
+    return out;
+  }
+  return node;
+}
+async function __main(ctx) {
   __adaptReka(ctx);
 const POLICY = ((ctx.env && ctx.env.POLICY) || "").toString().trim();
 // 填了 POLICY: 全部测速请求强制走该策略组; 不填: 原样走 Egern 规则路由
@@ -655,4 +667,9 @@ padding: padding,
 backgroundColor: C.bg,
 children: content
 };
+}
+
+export default async function (ctx) {
+  const r = await __main(ctx);
+  return typeof reka !== 'undefined' ? __resolveLight(r) : r;
 }
