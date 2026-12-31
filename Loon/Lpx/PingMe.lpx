@@ -7,7 +7,7 @@
 #!source = 92208245901f80e0f13a969638d23e16f2d82e96ccd495267441d80a180f5a5e
 #!system = iOS,iPadOS,tvOS,macOS
 #!date = 2026-12-24
-#!tag = PingMe,签到
+#!tag = 签到,PingMe
 #!type = normal
 
 [Argument]

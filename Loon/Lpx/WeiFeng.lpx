@@ -7,7 +7,7 @@
 #!source = 0b699377fe3a301229b96ec49a27afc81c317f2f76025e19a4f3076814371640
 #!system = iOS,iPadOS,tvOS,macOS
 #!date = 2026-12-26
-#!tag = 威锋,签到
+#!tag = 签到,威锋
 #!type = normal
 
 [Argument]

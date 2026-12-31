@@ -7,7 +7,7 @@
 #!source = fd3c812f03485b0db771a5e85e4ff6e80d80a0c02f3fb0412da654fa728001f6
 #!system = iOS,iPadOS,tvOS,macOS
 #!date = 2026-12-24
-#!tag = WeTalk,签到
+#!tag = 签到,WeTalk
 #!type = normal
 
 [Argument]

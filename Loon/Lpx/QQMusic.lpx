@@ -7,7 +7,7 @@
 #!source = b9f6a9bc5c2c5f28852d1ddbb6f96a6ee66d5cb9063276d22844e5b7f7d4a4f2
 #!system = iOS,iPadOS,tvOS,macOS
 #!date = 2026-12-26
-#!tag = QQ音乐,签到
+#!tag = 签到,QQ音乐
 #!type = normal
 
 [Argument]

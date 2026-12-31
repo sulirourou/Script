@@ -6,7 +6,7 @@
 #!source = 38f7af75fe9df71027e183564ff66529f2b2ad15310911e099847e0dbbd6fec6
 #!system = iOS,iPadOS,tvOS,macOS
 #!date = 2026-12-30
-#!tag = 中国移动,净化,签到
+#!tag = 签到,中国移动,净化
 #!type = normal
 
 [Argument]
