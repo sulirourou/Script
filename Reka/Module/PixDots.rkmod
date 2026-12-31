@@ -4,7 +4,7 @@ meta:
   id: sulirourou.pixdots
   name: 颂拼豆
   description: 签到：每日自动签到，每天 08:00 自动运行；打开颂拼豆 App 获取 CK
-  version: 1.0.0
+  version: 1.0.1
   author: "@sulirourou"
   homepage: https://github.com/sulirourou/Script
   icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ae/87/bc/ae87bc5d-5a4f-5309-1988-6c8f0d3e19f2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg
@@ -42,7 +42,7 @@ scripts:
     name: 颂拼豆获取CK
     on: http-request
     api: legacy
-    pattern: ^https://api\.pixdots\.com:1127/
+    pattern: ^https://api\.pixdots\.com(:1127)?/
     source: pixdots
     timeout: 20
     enabled: $arg.getCK
