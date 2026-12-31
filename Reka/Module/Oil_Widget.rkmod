@@ -1,0 +1,110 @@
+schema-version: 1
+kind: module
+meta:
+  id: sulirourou.oil-widget
+  name: 实时油价
+  description: 92/95/98/0 实时油价、调价倒计时进度条、加满一箱花费与本轮涨跌影响、临近调价预测（基于 pangmf Oil_Widget 改版）
+  version: 1.0.2
+  author: "@pangmf"
+  homepage: https://github.com/pangmf/Rules
+  icon: https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/PharosPro.png
+  category: 小组件
+  platforms: [ios, macos]
+arguments:
+  PROVINCE:
+    type: string
+    default: 广东
+    label: 省份
+    description: 省份编码或名称，如 44 或 广东
+  CITY:
+    type: string
+    default: ""
+    label: 城市
+    description: 显示用城市名，多区域省份也用来匹配地区
+  MY_FUEL:
+    type: select
+    default: "0"
+    label: 常加油号
+    description: 用于高亮和计算加满花费
+    options: ["92", "95", "98", "0"]
+  GAS_TANK_L:
+    type: number
+    default: 50
+    label: 汽油油箱容量（升）
+    description: 常加油号为汽油时，计算加满一箱的花费
+  DIESEL_TANK_L:
+    type: number
+    default: 150
+    label: 柴油油箱容量（升）
+    description: 常加油号为柴油（0）时，计算加满一箱的花费
+  TITLE:
+    type: string
+    default: ""
+    label: 标题
+    description: 留空显示「城市+油价」
+  AREA_INDEX:
+    type: string
+    default: ""
+    label: 地区索引
+    description: 可选，多区域省份手动指定
+  OFFSET_SCALE:
+    type: number
+    default: 1
+    label: 涨跌幅系数
+  STYLE:
+    type: select
+    default: liquid
+    label: 显示风格
+    options: [liquid, glass, classic]
+  SIZE:
+    type: select
+    default: large
+    label: 组件大小
+    description: 面板版式大小
+    options: [small, medium, large]
+  SHOW_HISTORY:
+    type: bool
+    default: true
+    label: 显示历史油价面板
+    description: 关闭后首页不显示历史油价卡片
+dns:
+  nameserver-policy:
+    +.sinopecsales.com:
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    +.qiyoujiage.com:
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+rules:
+  - DOMAIN-SUFFIX, sinopecsales.com, direct
+  - DOMAIN-SUFFIX, qiyoujiage.com, direct
+script-sources:
+  oil:
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil_Widget.js
+    interval: 86400
+scripts:
+  - id: oil-history
+    name: 历史油价
+    on: panel
+    api: reka/1
+    source: oil
+    entry: history
+    timeout: 30
+  - id: oil-panel
+    name: 今日油价
+    on: panel
+    api: reka/1
+    source: oil
+    timeout: 30
+panels:
+  - id: oil
+    title: 今日油价
+    content: 点按刷新
+    script: oil-panel
+    interval: 3600
+  - id: oil-history
+    title: 历史油价
+    content: 点按刷新
+    script: oil-history
+    interval: 3600
+    enabled: $arg.SHOW_HISTORY
