@@ -16,10 +16,10 @@ autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
 signTime = input,"8 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:08
 
 [Script]
-response if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=20261231c") with tag="美的服务获取CK", timeout=20, requires_body=true, enable=${getCK}
-request if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=20261231c") with tag="美的服务获取CK", timeout=20, requires_body=false, enable=${getCK}
-request if ${url} ~= /^https:\/\/mcsp-api\.midea\.com\/api\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=20261231c") with tag="美的服务获取CK", timeout=20, requires_body=false, enable=${getCK}
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=20261231c") with tag="美的服务签到", timeout=300, enable=${autoSign}
+response if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=20261231d") with tag="美的服务获取CK", timeout=20, requires_body=true, enable=${getCK}
+request if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=20261231d") with tag="美的服务获取CK", timeout=20, requires_body=false, enable=${getCK}
+request if ${url} ~= /^https:\/\/mcsp-api\.midea\.com\/api\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=20261231d") with tag="美的服务获取CK", timeout=20, requires_body=false, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=20261231d") with tag="美的服务签到", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = mcsp.midea.com, mcsp-api.midea.com

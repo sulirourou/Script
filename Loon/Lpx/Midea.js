@@ -64,5 +64,6 @@
       }
     });
   }
+  setTimeout(function () { if (!doneCalled) { console.log(APP_NAME + " 超时未结束，已强制结束"); globalThis.$done(typeof $request !== "undefined" || typeof $response !== "undefined" ? {} : undefined); } }, 90000); // watchdog
   tryLoad(0, null);
 })();

@@ -17,11 +17,11 @@ signTime = input,"6 8 * * *",tag=签到时间,desc=cron 表达式，默认每天
 
 [Script]
 # 获取 CK：原 QX script-request-header
-request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=20261231c") with tag="WeTalk获取CK", timeout=20, requires_body=true, enable=${getCK}
+request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=20261231d") with tag="WeTalk获取CK", timeout=20, requires_body=true, enable=${getCK}
 # 保存邀请码：原 QX script-response-body
-response if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=20261231c") with tag="WeTalk邀请码", timeout=20, requires_body=true, enable=${getCK}
+response if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=20261231d") with tag="WeTalk邀请码", timeout=20, requires_body=true, enable=${getCK}
 # 每日任务：原 QX task_local 55 8 * * *
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=20261231c") with tag="WeTalk签到与5次视频", timeout=300, enable=${autoSign}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeTalk.js?v=20261231d") with tag="WeTalk签到与5次视频", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = api.wetalkapp.com
