@@ -2,9 +2,9 @@ schema-version: 1
 kind: module
 meta:
   id: sulirourou.chinaunicom
-  name: 中国联通小组件
-  description: 小组件：打开中国联通 App 余量页或微信「余量查询」页查询一次即可自动读取（基于 iBL3ND 中国联通小组件改版）
-  version: 1.0.1
+  name: 中国联通
+  description: 打开中国联通 App 余量页或微信「余量查询」页查询一次即可自动读取（基于 iBL3ND 中国联通小组件改版）
+  version: 1.0.2
   author: "@sulirourou"
   homepage: https://github.com/moyuzaime/egern/tree/main/ChinaUnicom
   icon: https://iili.io/nEuB6Jt.png
@@ -83,7 +83,7 @@ scripts:
     body: text
     timeout: 10
   - id: cu-panel
-    name: 中国联通小组件
+    name: 中国联通
     on: panel
     api: reka/1
     source: cu

@@ -1,0 +1,84 @@
+schema-version: 1
+kind: module
+meta:
+  id: sulirourou.chinatelecom
+  name: 中国电信
+  description: 话费/流量/语音（App RSA 登录 + 自动重登），dash 仪表盘 / ios iOS 风格 × glass 透明 / classic 原版（基于 iBL3ND 数据 + Hark 布局改版）
+  version: 1.0.0
+  author: "@sulirourou"
+  homepage: https://telecom.nufe.ccwu.cc
+  icon: https://iili.io/nEufFXR.png
+  category: 小组件
+  platforms: [ios, macos]
+arguments:
+  ctPhone:
+    type: string
+    default: ""
+    label: 手机号
+    description: 中国电信手机号
+  ctPassword:
+    type: secret
+    label: 服务密码
+    description: 电信 App 设置-账户与安全里获取服务密码
+  ctDeviceId:
+    type: string
+    default: ""
+    label: 设备 ID
+    description: 短信登录授权设备后复制设备 ID 填写，获取方式 https://telecom.nufe.ccwu.cc
+  ctShowGeneralFlow:
+    type: bool
+    default: true
+    label: 显示通用流量
+  ctShowDirectionalFlow:
+    type: bool
+    default: true
+    label: 显示定向流量
+  ctShowUsedFlow:
+    type: bool
+    default: false
+    label: 显示已用流量
+    description: 开启显示已用流量，关闭显示剩余流量
+  ctShowUsedVoice:
+    type: bool
+    default: false
+    label: 显示已用语音
+  ctTitle:
+    type: string
+    default: ""
+    label: 小组件标题
+    description: 默认「中国电信」，可自定义
+  ctLayout:
+    type: select
+    default: dash
+    label: 显示版式
+    options:
+      - value: dash
+        label: dash 仪表盘版
+      - value: ios
+        label: ios iOS 风格版
+  ctWidgetStyle:
+    type: select
+    default: glass
+    label: 显示样式
+    options:
+      - value: glass
+        label: glass 透明
+      - value: classic
+        label: classic 原版渐变
+script-sources:
+  telecom:
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/ChinaTelecom.js
+    interval: 86400
+scripts:
+  - id: telecom-panel
+    name: 中国电信
+    on: panel
+    api: reka/1
+    source: telecom
+    timeout: 30
+panels:
+  - id: telecom
+    title: 中国电信
+    content: 点按刷新
+    script: telecom-panel
+    interval: 3600

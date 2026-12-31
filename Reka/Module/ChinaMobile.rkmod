@@ -2,9 +2,9 @@ schema-version: 1
 kind: module
 meta:
   id: sulirourou.chinamobile
-  name: 中国移动小组件
-  description: 小组件：剩余话费 + 流量/其他流量/语音半圆仪表 + 近 7 天流量柱状图。先在「中国移动」App 用短信验证码登录一次自动捕获参数
-  version: 1.0.1
+  name: 中国移动
+  description: 剩余话费 + 流量/其他流量/语音半圆仪表 + 近 7 天流量柱状图。先在「中国移动」App 用短信验证码登录一次自动捕获参数
+  version: 1.0.2
   author: "@sulirourou"
   homepage: https://github.com/sulirourou/Script
   category: 小组件
@@ -57,7 +57,7 @@ scripts:
     body: text
     timeout: 10
   - id: cm-panel
-    name: 中国移动小组件
+    name: 中国移动
     on: panel
     api: reka/1
     source: cm
