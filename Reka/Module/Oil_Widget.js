@@ -447,7 +447,7 @@ async function getState(ctx) {
 function tankInfo(S) {
   const f = S.state && S.state.fuels[S.my.key];
   if (!f || !Number.isFinite(f.price)) return null;
-  return { full: f.price * (fu.key === 'diesel' ? S.dieselTank : S.gasTank), diff: (f.offset || 0) * S.tank };
+  return { full: f.price * (S.my.key === 'diesel' ? S.dieselTank : S.gasTank), diff: (f.offset || 0) * S.tank };
 }
 // ---------------------------------------------------------------------------
 // 组件
@@ -719,7 +719,24 @@ function buildLock(S, family) {
     ],
   };
 }
+// Reka 原生 api: reka/1 适配层：把 ctx.args/reka.fetch/reka.store 映射成 Egern 的 env/http/storage
+function adaptReka(ctx) {
+  if (typeof reka === 'undefined' || ctx.http) return;
+  const args = ctx.args || {};
+  ctx.env = { ...args };
+  if (args.PROVINCE) ctx.env.PROVINCE_GD = args.PROVINCE;
+  if (args.CITY) ctx.env.CITY_NAME = args.CITY;
+  if (args.SHOW_HISTORY !== undefined) ctx.env.SHOW_HISTORY = args.SHOW_HISTORY ? '1' : '0';
+  ctx.widgetFamily = ({ small: 'systemSmall', medium: 'systemMedium', large: 'systemLarge' })[String(args.SIZE || 'large').toLowerCase()] || 'systemLarge';
+  ctx.storage = reka.store;
+  const adapt = async (method, url, opt = {}) => {
+    const r = await reka.fetch(url, { method, headers: opt.headers, json: opt.body, policy: 'direct', timeout: opt.timeout ? opt.timeout / 1000 : 15 });
+    return { status: r.status, headers: r.headers, text: () => r.text() };
+  };
+  ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
+}
 export default async function (ctx) {
+  adaptReka(ctx);
   const S = await getState(ctx);
   const family = ctx.widgetFamily || 'systemMedium';
   if (!S.state) return errorWidget(S, family);
@@ -730,6 +747,7 @@ export default async function (ctx) {
 }
 
 export async function history(ctx) {
+  adaptReka(ctx);
   if (String((ctx.env || {}).SHOW_HISTORY ?? '1') === '0') return { type: 'widget', children: [T('历史油价已关闭', 11, PAL.dim, 'medium', { minScale: 1 })] };
   const S = await getState(ctx);
   if (!S.state) return errorWidget(S, 'systemLarge');
