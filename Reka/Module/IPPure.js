@@ -907,7 +907,7 @@ function __withCards(view) {
   try {
     if (view && typeof view === 'object' && !view.cards) {
       const cards = __cardsFromView(view);
-      if (cards.length) return __shrinkView(view);
+      return view;
     }
   } catch (e) {}
   return view;
