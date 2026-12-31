@@ -3,6 +3,9 @@ const SRC = "https://raw.githubusercontent.com/moyuzaime/egern/main/ChinaUnicom/
 export default async function (ctx) {
   const env = {};
   for (const [k, v] of Object.entries(ctx.args || {})) env[k] = typeof v === "boolean" ? String(v) : v;
+  for (const k of ["cuCapture","cuMiniCapture","cuGeneralFlow","cuDirectionalFlow","cuCaptureNotice","cuPlanNotice"]) if (!env[k]) env[k] = "true";
+  if (!env.cuUiStyle) env.cuUiStyle = "classic";
+  if (!env.cuDebug) env.cuDebug = "false";
   const store = {
     get: (k) => { const v = reka.store.get(k); return v == null ? null : v; },
     set: (k, v) => reka.store.set(k, v),
@@ -25,7 +28,11 @@ export default async function (ctx) {
     request: ctx.request ? { url: ctx.request.url, method: ctx.request.method, headers: ctx.request.headers && ctx.request.headers.toObject ? ctx.request.headers.toObject() : (ctx.request.headers || {}), body: ctx.request.body } : undefined,
     response: ctx.response ? { status: ctx.response.status, headers: ctx.response.headers && ctx.response.headers.toObject ? ctx.response.headers.toObject() : (ctx.response.headers || {}), body: ctx.response.body } : undefined,
   };
-  const code = await (await reka.fetch(SRC + "?t=" + Date.now(), { policy: "direct" })).text();
+  let code = reka.store.get("cu_src_cache");
+  const ts = Number(reka.store.get("cu_src_cache_ts") || 0);
+  if (!code || Date.now() - ts > 86400000) {
+    try { code = await (await reka.fetch(SRC, { policy: "direct" })).text(); reka.store.set("cu_src_cache", code); reka.store.set("cu_src_cache_ts", String(Date.now())); } catch (_) {}
+  }
   const fn = new Function(code.replace(/export\s+default\s+/, "return ") )();
   return __withCards(await fn(ectx));
 }
