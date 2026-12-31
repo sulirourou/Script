@@ -1,0 +1,70 @@
+schema-version: 1
+kind: module
+meta:
+  id: sulirourou.chinamobile
+  name: 中国移动
+  description: 小组件：剩余话费 + 流量/其他流量/语音半圆仪表 + 近 7 天流量柱状图。先在「中国移动」App 用短信验证码登录一次自动捕获参数
+  version: 1.0.0
+  author: "@sulirourou"
+  homepage: https://github.com/sulirourou/Script
+  category: 小组件
+  platforms: [ios, macos]
+arguments:
+  CM_CAPTURE:
+    type: bool
+    default: true
+    label: 抓取登录信息
+    description: 打开「中国移动」App 时自动更新登录信息
+  CM_CAPTURE_NOTIFY:
+    type: bool
+    default: false
+    label: 每次抓取都通知
+  CM_PHONENUMBER:
+    type: string
+    default: ""
+    label: 手机号（选填）
+    description: 11 位移动手机号；不填则用已保存的号码
+  CM_KEEPALIVE:
+    type: bool
+    default: false
+    label: 会话保活
+mitm:
+  enabled: true
+  hostnames:
+    - client.app.coc.10086.cn
+    - 10086.online-cmcc.cn
+script-sources:
+  cm:
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/ChinaMobile.js
+    interval: 86400
+scripts:
+  - id: cm-capture-req
+    name: 中国移动登录捕获
+    on: http-request
+    api: reka/1
+    match:
+      url: ^https?://(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(:\d+)?/
+    source: cm
+    body: text
+    timeout: 10
+  - id: cm-capture-resp
+    name: 中国移动Cookie捕获
+    on: http-response
+    api: reka/1
+    match:
+      url: ^https?://(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(:\d+)?/
+    source: cm
+    body: text
+    timeout: 10
+  - id: cm-panel
+    name: 中国移动小组件
+    on: panel
+    api: reka/1
+    source: cm
+    timeout: 20
+panels:
+  - id: cm-panel
+    title: 中国移动
+    content: 话费/流量
+    script: cm-panel
+    interval: 3600
