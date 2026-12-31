@@ -751,8 +751,7 @@ export default async function (ctx) {
     const d = fmtDelta(f && f.offset);
     return { label: fu.label, value: f && Number.isFinite(f.price) ? f.price.toFixed(2) : '--', subtitle: d.text, icon: 'fuelpump.fill' };
   });
-  view.layout = 'grid';
-  return view;
+  return { view, cards: view.cards, layout: 'grid', content: view.cards.map(c => `${c.label} ${c.value}`).join(' · ') };
 }
 
 export async function history(ctx) {
