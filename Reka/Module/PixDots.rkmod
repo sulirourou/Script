@@ -1,0 +1,56 @@
+schema-version: 1
+kind: module
+meta:
+  id: sulirourou.pixdots
+  name: 颂拼豆
+  description: 签到：每日自动签到，每天 08:00 自动运行；打开颂拼豆 App 获取 CK
+  version: 1.0.7
+  author: "@sulirourou"
+  homepage: https://github.com/sulirourou/Script
+  icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ae/87/bc/ae87bc5d-5a4f-5309-1988-6c8f0d3e19f2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg
+  category: 签到
+  platforms: [ios, macos]
+arguments:
+  getCK:
+    type: bool
+    default: true
+    label: 获取CK
+    description: 打开颂拼豆 App 时自动保存 CK，获取后可关闭
+  autoSign:
+    type: bool
+    default: true
+    label: 自动签到
+    description: 每天定时自动签到
+  signTime:
+    type: string
+    default: "0 8 * * *"
+    label: 签到时间
+    description: cron 表达式，默认每天 08:00
+mitm:
+  enabled: true
+  hostnames:
+    - api.pixdots.com
+  tcp-connection: true
+rules:
+  - DOMAIN-SUFFIX, pixdots.com, direct
+script-sources:
+  pixdots:
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/PixDots.js
+    interval: 86400
+scripts:
+  - id: pixdots-getck
+    name: 颂拼豆获取CK
+    on: http-request
+    api: legacy
+    pattern: ^https://api\.pixdots\.com(:1127)?/
+    source: pixdots
+    timeout: 20
+    enabled: $arg.getCK
+  - id: pixdots-sign
+    name: 颂拼豆签到
+    on: cron
+    api: legacy
+    cronexp: $arg.signTime
+    source: pixdots
+    timeout: 300
+    enabled: $arg.autoSign
