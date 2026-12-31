@@ -1,12 +1,12 @@
 #!name = 中国移动
-#!desc = 净化与签到：App 去广告净化（Tag36）+ 每日签到，每天 08:02 自动运行；打开中国移动 App 获取 CK
+#!desc = 净化与签到：App 去广告净化（Tag36）+ 每日签到（MaYIHEI），每天 08:02 自动运行；划掉后台重新打开中国移动 App 获取 CK，不用进签到页
 #!openUrl = https://apps.apple.com/app/id583700738
-#!author = 怎么肥事
-#!homepage = https://github.com/ZenmoFeiShi/Qx
+#!author = MaYIHEI、Tag36
+#!homepage = https://github.com/MaYIHEI/paperclip/tree/main/app/cmcc
 #!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChinaMobile.png
 #!source = 38f7af75fe9df71027e183564ff66529f2b2ad15310911e099847e0dbbd6fec6
 #!system = iOS,iPadOS,tvOS,macOS
-#!date = 2026-12-30
+#!date = 2026-12-31
 #!tag = 签到,中国移动,净化
 #!type = normal
 
@@ -14,9 +14,9 @@
 getCK = switch,true,tag=获取CK,desc=打开中国移动 App时自动保存 CK，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
 signTime = input,"2 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:02
+debug = switch,false,tag=调试模式,desc=打印服务器返回
 
 [Rule]
-DOMAIN,wx.10086.cn,DIRECT
 DOMAIN,client.app.coc.10086.cn,DIRECT
 DOMAIN,h.app.coc.10086.cn,DIRECT
 DOMAIN,cfgc.zztfly.com,REJECT
@@ -24,15 +24,11 @@ DOMAIN,cfgc.flysleep.cn,REJECT
 DOMAIN,ad.mcloud.139.com,REJECT
 
 [Script]
-response if ${url} ~= /^https:\/\/(client|h)\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/startInit|DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/titleBar\/getIcon|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|DH\/MyPage\/getFamilyCube|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$)/ then script("https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc-ad-clean.js?v=20261231e.3.4") with tag="中国移动净化", timeout=60, requires_body=true, argument="capture=true&HideTopFamily=false&HideTopAge=false&HideTopPhone=false&HideTopNearby=false&HideTopAI=false&HideTopEnterprise=false&HideBottomAI=true&HideBottomVideo=false"
-request if ${url} ~= /^https:\/\/h\.app\.coc\.10086\.cn\/cmccpure\/(settings|save|reset|clear_sign)(\?|$)/ then script("https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc-ad-clean.js?v=20261231e.3.4") with tag="中国移动净化设置", timeout=10, requires_body=true, argument="capture=true&HideTopFamily=false&HideTopAge=false&HideTopPhone=false&HideTopNearby=false&HideTopAI=false&HideTopEnterprise=false&HideBottomAI=true&HideBottomVideo=false"
-request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=20261231e") with tag="中国移动获取CK", timeout=20, requires_body=false, enable=${getCK}
-response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=20261231e") with tag="中国移动获取CK", timeout=20, requires_body=false, enable=${getCK}
-request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=20261231e") with tag="中国移动获取CK", timeout=20, requires_body=true, enable=${getCK}
-response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=20261231e") with tag="中国移动获取CK", timeout=20, requires_body=true, enable=${getCK}
-request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=20261231e") with tag="中国移动获取CK", timeout=20, requires_body=true, enable=${getCK}
-response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=20261231e") with tag="中国移动获取CK", timeout=20, requires_body=true, enable=${getCK}
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/CMCC.js?v=20261231e") with tag="中国移动签到", timeout=300, enable=${autoSign}
+response if ${url} ~= /^https:\/\/(client|h)\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/startInit|DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/titleBar\/getIcon|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|DH\/MyPage\/getFamilyCube|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$)/ then script("https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc-ad-clean.js?v=1.3.4") with tag="中国移动净化", timeout=60, requires_body=true, argument="capture=true&HideTopFamily=false&HideTopAge=false&HideTopPhone=false&HideTopNearby=false&HideTopAI=false&HideTopEnterprise=false&HideBottomAI=true&HideBottomVideo=false"
+request if ${url} ~= /^https:\/\/h\.app\.coc\.10086\.cn\/cmccpure\/(settings|save|reset|clear_sign)(\?|$)/ then script("https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc-ad-clean.js?v=1.3.4") with tag="中国移动净化设置", timeout=10, requires_body=true, argument="capture=true&HideTopFamily=false&HideTopAge=false&HideTopPhone=false&HideTopNearby=false&HideTopAI=false&HideTopEnterprise=false&HideBottomAI=true&HideBottomVideo=false"
+request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/[LD]N\/uam(onekey|randcode)login\/autoLogin/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js") with tag="中国移动获取CK", timeout=20, requires_body=true, enable=${getCK}
+request if ${url} ~= /^https:\/\/clientaccess\.10086\.cn\/biz-orange\/BN\/scoreQueryService\/getScoreQuery/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js") with tag="中国移动获取CK", timeout=20, requires_body=true, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/cmcc/cmcc.js", {${debug}}) with tag="中国移动签到", timeout=300, enable=${autoSign}
 
 [Mitm]
-hostname = wx.10086.cn, client.app.coc.10086.cn, h.app.coc.10086.cn
+hostname = client.app.coc.10086.cn, h.app.coc.10086.cn, clientaccess.10086.cn
