@@ -28,10 +28,10 @@
         var method = String(opts.method || "GET").toLowerCase();
         var req = { url: opts.url, headers: opts.headers || {}, timeout: 15000 };
         if (opts.body !== undefined) req.body = opts.body;
-        if (opts.opts && opts.opts.policy === "direct") req.node = "DIRECT";
+        if ((opts.opts && opts.opts.policy === "direct") || /10086\.cn/.test(opts.url || "")) req.node = "DIRECT";
         if (opts.opts && opts.opts.redirection === false) req["auto-redirect"] = false;
         $httpClient[method](req, function (error, response, data) {
-          if (error) { reject({ error: String(error) }); return; }
+          if (error) { console.log(APP_NAME + " 请求失败 " + String(opts.url || "").split("?")[0] + " " + String(error)); reject({ error: String(error) }); return; }
           resolve({ statusCode: response && response.status, headers: (response && response.headers) || {}, body: data });
         });
       });
