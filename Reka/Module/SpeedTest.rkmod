@@ -4,7 +4,7 @@ meta:
   id: sulirourou.speedtest
   name: Speed Test
   description: Cloudflare 测速：下载/上传/延迟/抖动/丢包与出口 IP 信息（基于仓库 SpeedTest 改版，策略组改为点选）
-  version: 1.0.4
+  version: 1.0.5
   author: "@sulirourou"
   homepage: https://github.com/sulirourou/Script
   icon: gauge.with.dots.needle.33percent
@@ -24,7 +24,7 @@ arguments:
     options: [small, medium, large]
 script-sources:
   speedtest:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/SpeedTest.js?v=3
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/SpeedTest.js?v=4
     interval: 86400
 scripts:
   - id: speedtest-panel
