@@ -16,6 +16,9 @@ autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
 signTime = input,"2 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:02
 
 [Rule]
+DOMAIN,wx.10086.cn,DIRECT
+DOMAIN,client.app.coc.10086.cn,DIRECT
+DOMAIN,h.app.coc.10086.cn,DIRECT
 DOMAIN,cfgc.zztfly.com,REJECT
 DOMAIN,cfgc.flysleep.cn,REJECT
 DOMAIN,ad.mcloud.139.com,REJECT
