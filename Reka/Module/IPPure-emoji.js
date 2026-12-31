@@ -865,7 +865,7 @@ function __adaptReka(ctx) {
   const adapt = async (method, url, opt = {}) => {
     const policy = String(opt.policy || 'direct').toLowerCase() === 'direct' ? 'direct' : opt.policy;
     const r = await reka.fetch(url, { method, headers: opt.headers, json: opt.body, policy, timeout: opt.timeout ? opt.timeout / 1000 : 15 });
-    return { status: r.status, headers: r.headers, text: () => r.text() };
+    return { status: r.status, headers: r.headers, text: () => r.text(), json: async () => (r.json ? r.json() : JSON.parse(await r.text())) };
   };
   ctx.http = { get: (u, o) => adapt('GET', u, o), post: (u, o) => adapt('POST', u, o) };
 }
