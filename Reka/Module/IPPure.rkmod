@@ -4,7 +4,7 @@ meta:
   id: sulirourou.ippure
   name: IPPure
   description: 代理出口风险评分 + 机房/住宅与原生/广播判定，支持跟随深浅外观（基于 Bf0rest IPPure-emoji 改版，策略组改为点选）
-  version: 1.0.9
+  version: 1.0.10
   author: "@Bf0rest"
   homepage: https://github.com/Bf0rest/Egern
   icon: network
@@ -48,7 +48,7 @@ dns:
       - 172.67.139.58
 script-sources:
   ippure:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/IPPure.js?v=4
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/IPPure.js?v=5
     interval: 86400
 scripts:
   - id: ippure-panel

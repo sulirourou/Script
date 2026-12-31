@@ -68,7 +68,7 @@ function __withCards(view) {
   try {
     if (view && typeof view === 'object' && !view.cards) {
       const cards = __cardsFromView(view);
-      if (cards.length) return { view: __shrinkView(view), cards, layout: 'grid', content: cards.map(c => c.label + ' ' + c.value).join(' · ') };
+      if (cards.length) return __shrinkView(view);
     }
   } catch (e) {}
   return view;

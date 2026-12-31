@@ -4,7 +4,7 @@ meta:
   id: sulirourou.oil
   name: 实时油价
   description: 92/95/98/0 实时油价、调价倒计时进度条、加满一箱花费与本轮涨跌影响、临近调价预测（基于 pangmf Oil_Widget 改版）
-  version: 1.0.6
+  version: 1.0.7
   author: "@pangmf"
   homepage: https://github.com/pangmf/Rules
   icon: https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/PharosPro.png
@@ -80,7 +80,7 @@ rules:
   - DOMAIN-SUFFIX, qiyoujiage.com, direct
 script-sources:
   oil:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil.js?v=4
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Oil.js?v=5
     interval: 86400
 scripts:
   - id: oil-history
