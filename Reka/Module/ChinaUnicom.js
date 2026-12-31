@@ -67,8 +67,20 @@ function __withCards(view) {
   try {
     if (view && typeof view === 'object' && !view.cards) {
       const cards = __cardsFromView(view);
-      if (cards.length) return { view, cards, layout: 'grid', content: cards.map(c => c.label + ' ' + c.value).join(' · ') };
+      if (cards.length) return { view: __shrinkView(view), cards, layout: 'grid', content: cards.map(c => c.label + ' ' + c.value).join(' · ') };
     }
   } catch (e) {}
   return view;
+}
+
+// 桌面大组件高度有限：整体等比压缩视图，避免上下超出边界
+function __shrinkView(n) {
+  if (!n || typeof n !== 'object') return n;
+  if (Array.isArray(n.children)) n.children = n.children.filter(c => c && c.type !== 'spacer').map(__shrinkView);
+  if (n.font && n.font.size) n.font.size = Math.max(8, Math.round(n.font.size * 0.88));
+  for (const k of ['gap','spacing']) if (typeof n[k] === 'number') n[k] = Math.round(n[k] * 0.75);
+  if (typeof n.padding === 'number') n.padding = Math.round(n.padding * 0.7);
+  if (Array.isArray(n.padding)) n.padding = n.padding.map(v => Math.round(v * 0.7));
+  if (typeof n.height === 'number' && n.height > 24) n.height = Math.round(n.height * 0.82);
+  return n;
 }

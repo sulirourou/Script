@@ -4,7 +4,7 @@ meta:
   id: sulirourou.netdiagradar
   name: 网络诊断雷达
   description: 全面网络状态检测：本地网络、当前代理、IPPure 风险、流媒体与 AI 解锁（基于仓库 NetDiagRadar 改版，策略组改为点选）
-  version: 1.0.5
+  version: 1.0.6
   author: "@sulirourou"
   homepage: https://github.com/sulirourou/Script
   icon: waveform.path.ecg
@@ -45,7 +45,7 @@ arguments:
     options: [small, medium, large]
 script-sources:
   netdiagradar:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/NetDiagRadar.js?v=4
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/NetDiagRadar.js?v=5
     interval: 86400
 scripts:
   - id: netdiagradar-panel
