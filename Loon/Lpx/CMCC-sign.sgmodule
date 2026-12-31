@@ -1,0 +1,17 @@
+#!name=中国移动
+#!desc=签到：每日多账号自动签到（Tag36 原版去除去广告净化部分，仅保留签到；打开 App → 我的 → 签到有礼 获取 CK）
+#!category=签到
+#!arguments=capture:true
+#!arguments-desc=capture: 签到 CK 抓包开关（true 开启，false 禁用；抓完所有账号后可关闭）
+
+[Script]
+CMCC-Sign-Task = type=cron,cronexp="2 8 * * *",wake-system=true,timeout=180,script-path=https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc_sign.js?v=1.1.0
+CMCC-Mark-Req = type=http-request,pattern="^https://wx\.10086\.cn/qwhdhub/api/mark/",requires-body=false,timeout=60,script-path=https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc_sign.js?v=1.1.0,argument="capture={{{capture}}}"
+CMCC-Mark-Res = type=http-response,pattern="^https://wx\.10086\.cn/qwhdhub/qwhdmark/",requires-body=false,full-header-mode=true,timeout=60,script-path=https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc_sign.js?v=1.1.0,argument="capture={{{capture}}}"
+CMCC-TokenLogin-Req = type=http-request,pattern="^https://wx\.10086\.cn/qwhdsso/appTokenLogin",requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc_sign.js?v=1.1.0,argument="capture={{{capture}}}"
+CMCC-TokenLogin-Res = type=http-response,pattern="^https://wx\.10086\.cn/qwhdsso/appTokenLogin",requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc_sign.js?v=1.1.0,argument="capture={{{capture}}}"
+CMCC-AutoLogin-Req = type=http-request,pattern="^https://client\.app\.coc\.10086\.cn/biz-orange/LN/.+autoLogin",requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc_sign.js?v=1.1.0,argument="capture={{{capture}}}"
+CMCC-AutoLogin-Res = type=http-response,pattern="^https://client\.app\.coc\.10086\.cn/biz-orange/LN/.+autoLogin",requires-body=true,max-size=-1,full-header-mode=true,timeout=60,script-path=https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc_sign.js?v=1.1.0,argument="capture={{{capture}}}"
+
+[MITM]
+hostname = %APPEND% client.app.coc.10086.cn, wx.10086.cn
