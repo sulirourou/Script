@@ -28,6 +28,19 @@ export default async function (ctx) {
   for (const [k, v] of Object.entries(ctx.args || {})) {
     if (v !== "" && v !== null && v !== undefined) args[k] = v;
   }
+  // 设置接口直接改写伪装 VIP，不依赖原作者脚本在真机的判定
+  if (ctx.response && args.fakeVipEnabled && /\/users\/settings/.test(ctx.request.url)) {
+    try {
+      const raw = typeof ctx.response.body === "string" ? ctx.response.body : new TextDecoder().decode(ctx.response.body);
+      const j = JSON.parse(raw);
+      if (j.user) j.user.vip = true;
+      if (j.account) j.account.display_ads = false;
+      const fav = ["us-forward", "us-infuse", "us-rex"];
+      if (j.browsing && j.browsing.watchnow) j.browsing.watchnow.favorites = fav;
+      if (j.account && j.account.watchnow) j.account.watchnow.favorites = fav;
+      return { body: JSON.stringify(j) };
+    } catch (e) {}
+  }
   const store = {};
   for (const k of STORE_KEYS) {
     try {
