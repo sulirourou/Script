@@ -97,17 +97,26 @@ export default async function (ctx) {
   globalThis.$httpClient = { get: http("GET"), post: http("POST") };
   globalThis.$done = (result) => doneResolve(result || {});
 
+  const keepAlive = setInterval(() => {}, 200);
   try {
-    const resp = await reka.fetch(AUTHOR_URL, { policy: "final", timeout: 30 });
-    const code = await resp.text();
+    let code = null;
+    try {
+      const cached = await reka.store.get("trakt_author_js");
+      if (cached && cached.t && Date.now() - cached.t < 86400000 && cached.code) code = cached.code;
+    } catch (e) {}
+    if (!code) {
+      const resp = await reka.fetch(AUTHOR_URL, { policy: "final", timeout: 30 });
+      code = await resp.text();
+      try { await reka.store.set("trakt_author_js", { t: Date.now(), code }); } catch (e) {}
+    }
     (function (module, exports, require) {
       eval(code);
     })(undefined, undefined, undefined);
   } catch (e) {
     console.log("[Trakt] 原作者脚本加载失败: " + (e && e.message ? e.message : e));
+    clearInterval(keepAlive);
     return null;
   }
-  const keepAlive = setInterval(() => {}, 200);
   const result = await Promise.race([
     donePromise,
     new Promise((r) => setTimeout(() => r(null), 55000)),
