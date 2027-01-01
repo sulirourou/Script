@@ -24,6 +24,7 @@ const DEFAULTS = {
         if (arg[k] !== undefined && arg[k] !== null && String(arg[k]) !== "") merged[k] = String(arg[k]);
       }
     }
+    if (typeof $loon === "undefined") globalThis.$loon = {};
     globalThis.$argument = Object.keys(merged)
       .map((k) => k + "=" + encodeURIComponent(merged[k]))
       .join("&");
