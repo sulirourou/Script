@@ -1,0 +1,76 @@
+schema-version: 1
+kind: module
+meta:
+  id: sulirourou.subtraffic
+  name: 订阅流量
+  description: 小组件：最多 4 个订阅的流量、剩余百分比、到期与重置日提醒（基于 Hark 改版，订阅地址在参数里填写）
+  version: 1.0.0
+  author: "@sulirourou"
+  homepage: https://github.com/sulirourou/Script
+  icon: chart.pie.fill
+  category: 小组件
+  platforms: [ios, macos]
+arguments:
+  SUB1_URL:
+    type: string
+    default: ""
+    label: 订阅1地址
+    description: 第一个订阅链接
+  SUB1_NAME:
+    type: string
+    default: ""
+    label: 订阅1名称
+    description: 显示名，可空
+  SUB2_URL:
+    type: string
+    default: ""
+    label: 订阅2地址
+    description: 第二个订阅链接，可空
+  SUB2_NAME:
+    type: string
+    default: ""
+    label: 订阅2名称
+    description: 显示名，可空
+  SUB3_URL:
+    type: string
+    default: ""
+    label: 订阅3地址
+    description: 第三个订阅链接，可空
+  SUB3_NAME:
+    type: string
+    default: ""
+    label: 订阅3名称
+    description: 显示名，可空
+  SUB4_URL:
+    type: string
+    default: ""
+    label: 订阅4地址
+    description: 第四个订阅链接，可空
+  SUB4_NAME:
+    type: string
+    default: ""
+    label: 订阅4名称
+    description: 显示名，可空
+  SIZE:
+    type: select
+    default: large
+    label: 组件大小
+    description: 面板版式大小
+    options: [small, medium, large]
+script-sources:
+  subtraffic:
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/SubTraffic.js?v=1
+    interval: 86400
+scripts:
+  - id: subtraffic-panel
+    name: 订阅流量
+    on: panel
+    api: reka/1
+    source: subtraffic
+    timeout: 60
+panels:
+  - id: subtraffic
+    title: 订阅流量
+    content: 点按刷新订阅流量
+    script: subtraffic-panel
+    interval: 3600
