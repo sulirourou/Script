@@ -92,7 +92,7 @@ export default async function (ctx) {
         headers: hdrs,
         body: o.body,
         policy: "final",
-        timeout: 30,
+        timeout: 8,
       })
       .then(async (resp) => {
         const text = await resp.text();
@@ -107,13 +107,13 @@ export default async function (ctx) {
   try {
     let code = null;
     try {
-      const cached = await reka.store.get("trakt_author_js");
+      const cached = await reka.store.getJSON("trakt_author_js", null);
       if (cached && cached.t && Date.now() - cached.t < 86400000 && cached.code) code = cached.code;
     } catch (e) {}
     if (!code) {
-      const resp = await reka.fetch(AUTHOR_URL, { policy: "final", timeout: 30 });
+      const resp = await reka.fetch(AUTHOR_URL, { policy: "final", timeout: 8 });
       code = await resp.text();
-      try { await reka.store.set("trakt_author_js", { t: Date.now(), code }); } catch (e) {}
+      try { await reka.store.setJSON("trakt_author_js", { t: Date.now(), code }); } catch (e) {}
     }
     (function (module, exports, require) {
       eval(code);
@@ -125,7 +125,7 @@ export default async function (ctx) {
   }
   const result = await Promise.race([
     donePromise,
-    new Promise((r) => setTimeout(() => r(null), 55000)),
+    new Promise((r) => setTimeout(() => r(null), 10000)),
   ]);
   clearInterval(keepAlive);
   for (const k of dirty) {
