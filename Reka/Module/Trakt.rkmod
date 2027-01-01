@@ -4,7 +4,7 @@ meta:
   id: sulirourou.trakt
   name: Trakt 增强
   description: "汉化：Trakt App 各页面从英文改为简体中文或港台繁体，包括海报；历史页面剧集类别的已观看记录按电视剧合并；Trakt 的影片详情页添加 Forward、Infuse、Rex 跳转按钮；部分兼容其它使用了 Trakt API 的应用"
-  version: 1.0.10
+  version: 1.0.11
   author: DemoJameson
   homepage: https://github.com/DemoJameson/Proxy.Modules
   icon: https://raw.githubusercontent.com/DemoJameson/Proxy.Modules/main/trakt_simplified_chinese/images/trakt.webp
@@ -32,7 +32,7 @@ rules:
   - DOMAIN-SUFFIX, tmdb.org, america
   - DOMAIN, proxy-modules.demojameson.de5.net, america
 script-sources:
-  trakt:
+  trakt2:
     url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Trakt-v4.js?v=20270101j
     interval: 86400
 scripts:
@@ -42,7 +42,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/(?:apiz?\.trakt\.tv|auth\.trakt\.tv|trakt\.tv)\/oauth\/(?:device\/code|device\/token|token)(?:\?.*)?$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 30
   - id: trakt-1
@@ -51,7 +51,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/(?:auth\.)?trakt\.tv\/oauth\/authorize(?:\?.*)?$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 30
   - id: trakt-2
@@ -60,7 +60,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/(?:auth\.)?trakt\.tv\/api\/auth\/oauth2\/authorize(?:\?.*)?$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 30
   - id: trakt-3
@@ -69,7 +69,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/(?:auth\.trakt\.tv|trakt\.tv)\/oauth\/(?:device\/code|device\/token|token)(?:\?.*)?$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 30
   - id: trakt-4
@@ -78,7 +78,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/proxy-modules\.demojameson\.de5\.net\/api\/redirect\?.*$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 30
   - id: trakt-5
@@ -87,7 +87,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/image\.tmdb\.org\/t\/p\/w342\/[a-z0-9_-]+_logo\.webp(?:\?.*)?$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 30
   - id: trakt-6
@@ -96,7 +96,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/apiz?\.trakt\.tv\/sync\/history\/episodes\/?(\?.*)?$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 30
   - id: trakt-7
@@ -105,7 +105,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/apiz?\.trakt\.tv\/users\/[^\/]+?\/history\/episodes\/?(\?.*)?$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 30
   - id: trakt-8
@@ -114,7 +114,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/apiz?\.trakt\.tv\/shows\/[^\/]+\/seasons\/\d+(?:\/.*|\?.*)?$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 30
   - id: trakt-9
@@ -123,7 +123,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/apiz?\.trakt\.tv\/(?!oauth\/).*$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 30
   - id: trakt-10
@@ -132,7 +132,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/apiz?\.trakt\.tv\/.*$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 60
   - id: trakt-11
@@ -141,7 +141,7 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/api\.themoviedb\.org\/3\/watch\/providers\/(?:movie|tv)(\?.*)?$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 60
   - id: trakt-12
@@ -150,6 +150,6 @@ scripts:
     api: reka/1
     match:
       url: '^https:\/\/api\.themoviedb\.org\/3\/(?:tv|movie)\/\d+\?.*watch(?:%2F|\/)providers.*$'
-    source: trakt
+    source: trakt2
     body: text
     timeout: 60
