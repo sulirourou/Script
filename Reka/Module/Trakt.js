@@ -80,10 +80,16 @@ export default async function (ctx) {
   };
   const http = (method) => (opt, cb) => {
     const o = typeof opt === "string" ? { url: opt } : { ...opt };
+    const hdrs = {};
+    for (const [k, v] of Object.entries(o.headers || {})) {
+      const lk = k.toLowerCase();
+      if (lk === "host" || lk === "content-length" || lk === "accept-encoding" || lk === "connection") continue;
+      hdrs[k] = v;
+    }
     reka
       .fetch(o.url, {
         method,
-        headers: o.headers || {},
+        headers: hdrs,
         body: o.body,
         policy: "final",
         timeout: 30,
