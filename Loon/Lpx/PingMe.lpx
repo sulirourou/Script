@@ -1,5 +1,5 @@
 #!name = PingMe
-#!desc = 签到+视频奖励：每日签到+5次视频奖励。启用后打开 PingMe「我的」页获取 CK，每天 08:04 自动执行。原 QX 版脚本已适配 Loon API
+#!desc = 签到+视频奖励：每日签到+5次视频奖励。启用后打开 PingMe「我的」页获取 CK，每天 07:08 和 17:08 自动执行。原 QX 版脚本已适配 Loon API
 #!openUrl = https://apps.apple.com/app/id1444762648
 #!author = 怎么肥事
 #!homepage = https://github.com/ZenmoFeiShi/Qx

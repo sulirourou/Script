@@ -1,5 +1,5 @@
 #!name = 威锋
-#!desc = 签到：每日自动签到，每天 08:12 自动运行；打开威锋 App 获取 CK
+#!desc = 签到：每日自动签到，每天 07:14 和 17:14 自动运行；打开威锋 App 获取 CK
 #!openUrl = https://apps.apple.com/app/id1411932809
 #!author = Muse
 #!homepage = https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.lpx

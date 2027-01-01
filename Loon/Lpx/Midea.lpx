@@ -1,5 +1,5 @@
 #!name = 美的服务
-#!desc = 签到：每日签到，每天 08:08 自动运行；打开美的服务小程序获取 CK
+#!desc = 签到：每日签到，每天 07:04 和 17:04 自动运行；打开美的服务小程序获取 CK
 #!openUrl = https://apps.apple.com/app/id948600146
 #!author = 怎么肥事
 #!homepage = https://github.com/ZenmoFeiShi/Qx
