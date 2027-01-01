@@ -107,10 +107,12 @@ export default async function (ctx) {
     console.log("[Trakt] 原作者脚本加载失败: " + (e && e.message ? e.message : e));
     return null;
   }
+  const keepAlive = setInterval(() => {}, 200);
   const result = await Promise.race([
     donePromise,
     new Promise((r) => setTimeout(() => r(null), 55000)),
   ]);
+  clearInterval(keepAlive);
   for (const k of dirty) {
     try {
       await reka.store.set(k, store[k]);
