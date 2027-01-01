@@ -13,7 +13,7 @@
 getCK = switch,true,tag=获取CK,desc=打开拼多多时自动保存 CK，须保持开启自动刷新
 autoSign = switch,true,tag=自动签到,desc=每天定时自动打卡
 light = switch,true,tag=消费券点亮,desc=打卡后自动点亮百亿补贴消费券
-signTime = input,"16 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:16
+signTime = input,"6 7,17 * * *",tag=签到时间,desc=cron 表达式，默认每天 07:06 和 17:06 各签一次
 
 [Script]
 request if ${url} ~= /^https:\/\/(?:m\.pinduoduo\.net|api\.pinduoduo\.com\/api|mobile\.yangkeduo\.com)\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PDD.js?v=20261231c") with tag="拼多多获取CK", timeout=20, requires_body=true, enable=${getCK}, argument="PDD_CAPTURE=true"

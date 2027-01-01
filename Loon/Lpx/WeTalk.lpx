@@ -13,7 +13,7 @@
 [Argument]
 getCK = switch,true,tag=获取CK,desc=打开WeTalk「我」页时自动保存 CK，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到与视频奖励
-signTime = input,"6 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:06
+signTime = input,"12 7,17 * * *",tag=签到时间,desc=cron 表达式，默认每天 07:12 和 17:12 各签一次
 
 [Script]
 # 获取 CK：原 QX script-request-header

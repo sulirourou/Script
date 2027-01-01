@@ -13,7 +13,7 @@
 [Argument]
 getCK = switch,true,tag=获取CK,desc=打开威锋 App 时自动保存 CK，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
-signTime = input,"12 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:12
+signTime = input,"14 7,17 * * *",tag=签到时间,desc=cron 表达式，默认每天 07:14 和 17:14 各签一次
 username = input,"",tag=账号,desc=可选，CK 失效时自动重新登录；Egern 请在下方环境变量添加 WF_USERNAME 填账号
 password = input,"",tag=密码,desc=可选，只保存在本机；Egern 请在下方环境变量添加 WF_PASSWORD 填密码
 

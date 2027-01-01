@@ -13,7 +13,7 @@
 [Argument]
 getCK = switch,true,tag=获取CK,desc=打开中国联通 App 时自动保存签到凭证，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
-signTime = input,"15 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:15
+signTime = input,"16 7,17 * * *",tag=签到时间,desc=cron 表达式，默认每天 07:16 和 17:16 各签一次
 
 [Rule]
 DOMAIN,smartad.10010.com,REJECT

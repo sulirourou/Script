@@ -13,7 +13,7 @@
 [Argument]
 getCK = switch,true,tag=获取CK,desc=打开贴吧 App 时自动保存 CK，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
-signTime = input,"14 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:14
+signTime = input,"0 7,17 * * *",tag=签到时间,desc=cron 表达式，默认每天 07:00 和 17:00 各签一次
 
 [Rule]
 DOMAIN-SUFFIX,tieba.baidu.com,DIRECT

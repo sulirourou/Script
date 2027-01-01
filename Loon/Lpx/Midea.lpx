@@ -13,7 +13,7 @@
 [Argument]
 getCK = switch,true,tag=获取CK,desc=打开美的服务小程序时自动保存 CK，获取后可关闭
 autoSign = switch,true,tag=自动签到,desc=每天定时自动签到
-signTime = input,"8 8 * * *",tag=签到时间,desc=cron 表达式，默认每天 08:08
+signTime = input,"4 7,17 * * *",tag=签到时间,desc=cron 表达式，默认每天 07:04 和 17:04 各签一次
 
 [Script]
 response if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Midea.js?v=20261231d") with tag="美的服务获取CK", timeout=20, requires_body=true, enable=${getCK}
