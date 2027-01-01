@@ -34,8 +34,11 @@ const DEFAULTS = {
       const url = typeof opt === "string" ? opt : (opt && opt.url) || "";
       const host = url.replace(/^https?:\/\//, "").split("/")[0];
       fn(opt, (err, resp, data) => {
-        if (!url.includes("trakt_simplified_chinese.js"))
-          console.log("[Trakt] " + name + " " + host + " err=" + (err ? String(err).slice(0, 120) : "无") + " status=" + (resp && (resp.status || resp.statusCode)) + " len=" + (data ? String(data).length : 0));
+        if (!url.includes("trakt_simplified_chinese.js")) {
+          const msg = name + " " + host + " err=" + (err ? String(err).slice(0, 120) : "无") + " status=" + (resp && (resp.status || resp.statusCode)) + " len=" + (data ? String(data).length : 0);
+          console.log("[Trakt] " + msg);
+          if (typeof $notification !== "undefined") $notification.post("Trakt 诊断", "", msg);
+        }
         cb(err, resp, data);
       });
     };
