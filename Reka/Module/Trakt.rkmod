@@ -1,0 +1,150 @@
+schema-version: 1
+kind: module
+meta:
+  id: sulirourou.trakt
+  name: Trakt 增强
+  description: "汉化：Trakt App 各页面从英文改为简体中文或港台繁体，包括海报；历史页面剧集类别的已观看记录按电视剧合并；Trakt 的影片详情页添加 Forward、Infuse、Rex 跳转按钮；部分兼容其它使用了 Trakt API 的应用"
+  version: 1.0.0
+  author: DemoJameson
+  homepage: https://github.com/DemoJameson/Proxy.Modules
+  icon: https://raw.githubusercontent.com/DemoJameson/Proxy.Modules/main/trakt_simplified_chinese/images/trakt.webp
+  category: 汉化
+  platforms: [ios, macos]
+arguments:
+  fakeVipEnabled: {type: bool, default: true, label: 伪装成 VIP}
+  chineseLocale: {type: select, default: "简体中文", options: ["简体中文", "繁體中文（台灣）", "繁體中文（香港）"], label: 目标语言}
+  posterImageMode: {type: select, default: "原片语言", options: ["原片语言", "简体中文", "繁體中文（台灣）", "繁體中文（香港）", "原图"], label: 海报语言}
+  translationEngine: {type: select, default: "谷歌翻译", options: ["谷歌翻译", "DeepLX", "关闭"], label: 翻译部分文本}
+  characterTranslationEnabled: {type: bool, default: true, label: 用豆瓣翻译角色名}
+  historyEpisodesMergedByShow: {type: bool, default: true, label: 历史剧集按电视剧合并}
+  forwardButtonOrder: {type: select, default: "1", options: ["1", "2", "3", "0"], label: Forward 跳转按钮}
+  infuseButtonOrder: {type: select, default: "2", options: ["1", "2", "3", "0"], label: Infuse 跳转按钮}
+  rexButtonOrder: {type: select, default: "3", options: ["1", "2", "3", "0"], label: Rex 跳转按钮}
+  backendBaseUrl: {type: string, default: "https://proxy-modules.demojameson.de5.net", label: 翻译缓存接口}
+  tamperAppAuthorizationEnabled: {type: bool, default: false, label: 篡改应用授权}
+  debugMode: {type: select, default: "关闭", options: ["关闭", "禁用本地缓存", "禁用远端缓存", "禁用所有缓存"], label: 调试模式}
+mitm:
+  enabled: true
+  hostnames: [apiz.trakt.tv, api.trakt.tv, auth.trakt.tv, trakt.tv, api.themoviedb.org, image.tmdb.org, proxy-modules.demojameson.de5.net]
+script-sources:
+  trakt:
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Trakt.js?v=20270101a
+    interval: 86400
+scripts:
+  - id: trakt-0
+    name: "Trakt OAuth Token Rewrite"
+    on: http-request
+    api: reka/1
+    match:
+      url: '^https:\/\/(?:apiz?\.trakt\.tv|auth\.trakt\.tv|trakt\.tv)\/oauth\/(?:device\/code|device\/token|token)(?:\?.*)?$'
+    source: trakt
+    body: text
+    timeout: 30
+  - id: trakt-1
+    name: "Trakt OAuth Authorize Rewrite"
+    on: http-request
+    api: reka/1
+    match:
+      url: '^https:\/\/(?:auth\.)?trakt\.tv\/oauth\/authorize(?:\?.*)?$'
+    source: trakt
+    body: text
+    timeout: 30
+  - id: trakt-2
+    name: "Trakt OAuth Callback Rewrite"
+    on: http-response
+    api: reka/1
+    match:
+      url: '^https:\/\/(?:auth\.)?trakt\.tv\/api\/auth\/oauth2\/authorize(?:\?.*)?$'
+    source: trakt
+    body: text
+    timeout: 30
+  - id: trakt-3
+    name: "Trakt OAuth Token Response Rewrite"
+    on: http-response
+    api: reka/1
+    match:
+      url: '^https:\/\/(?:auth\.trakt\.tv|trakt\.tv)\/oauth\/(?:device\/code|device\/token|token)(?:\?.*)?$'
+    source: trakt
+    body: text
+    timeout: 30
+  - id: trakt-4
+    name: "Direct Redirect"
+    on: http-request
+    api: reka/1
+    match:
+      url: '^https:\/\/proxy-modules\.demojameson\.de5\.net\/api\/redirect\?.*$'
+    source: trakt
+    body: text
+    timeout: 30
+  - id: trakt-5
+    name: "TMDB Logo Redirect"
+    on: http-request
+    api: reka/1
+    match:
+      url: '^https:\/\/image\.tmdb\.org\/t\/p\/w342\/[a-z0-9_-]+_logo\.webp(?:\?.*)?$'
+    source: trakt
+    body: text
+    timeout: 30
+  - id: trakt-6
+    name: "Trakt Sync History Episodes Request"
+    on: http-request
+    api: reka/1
+    match:
+      url: '^https:\/\/apiz?\.trakt\.tv\/sync\/history\/episodes\/?(\?.*)?$'
+    source: trakt
+    body: text
+    timeout: 30
+  - id: trakt-7
+    name: "Trakt History Episodes Request"
+    on: http-request
+    api: reka/1
+    match:
+      url: '^https:\/\/apiz?\.trakt\.tv\/users\/[^\/]+?\/history\/episodes\/?(\?.*)?$'
+    source: trakt
+    body: text
+    timeout: 30
+  - id: trakt-8
+    name: "Trakt Current Season Request"
+    on: http-request
+    api: reka/1
+    match:
+      url: '^https:\/\/apiz?\.trakt\.tv\/shows\/[^\/]+\/seasons\/\d+(?:\/.*|\?.*)?$'
+    source: trakt
+    body: text
+    timeout: 30
+  - id: trakt-9
+    name: "Trakt API Key Rewrite"
+    on: http-request
+    api: reka/1
+    match:
+      url: '^https:\/\/apiz?\.trakt\.tv\/(?!oauth\/).*$'
+    source: trakt
+    body: text
+    timeout: 30
+  - id: trakt-10
+    name: "Trakt Response Router"
+    on: http-response
+    api: reka/1
+    match:
+      url: '^https:\/\/apiz?\.trakt\.tv\/.*$'
+    source: trakt
+    body: text
+    timeout: 60
+  - id: trakt-11
+    name: "TMDB Provider Catalog"
+    on: http-response
+    api: reka/1
+    match:
+      url: '^https:\/\/api\.themoviedb\.org\/3\/watch\/providers\/(?:movie|tv)(\?.*)?$'
+    source: trakt
+    body: text
+    timeout: 60
+  - id: trakt-12
+    name: "TMDB Detail Watch Providers"
+    on: http-response
+    api: reka/1
+    match:
+      url: '^https:\/\/api\.themoviedb\.org\/3\/(?:tv|movie)\/\d+\?.*watch(?:%2F|\/)providers.*$'
+    source: trakt
+    body: text
+    timeout: 60
