@@ -33,7 +33,7 @@ const DEFAULTS = {
     const wrap = (fn, name) => (opt, cb) => {
       const url = typeof opt === "string" ? opt : (opt && opt.url) || "";
       const host = url.replace(/^https?:\/\//, "").split("/")[0];
-      if (opt && typeof opt === "object") opt.timeout = 30000; opt.policy = "DIRECT";
+      if (opt && typeof opt === "object") opt.timeout = 30000; opt.policy = "final";
       fn(opt, (err, resp, data) => {
         if (!url.includes("trakt_simplified_chinese.js")) {
           const msg = name + " " + host + " err=" + (err ? String(err).slice(0, 120) : "无") + " status=" + (resp && (resp.status || resp.statusCode)) + " len=" + (data ? String(data).length : 0);
