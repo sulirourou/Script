@@ -125,7 +125,7 @@ export default async function (ctx) {
   }
   const result = await Promise.race([
     donePromise,
-    new Promise((r) => setTimeout(() => r(null), 10000)),
+    new Promise((r) => setTimeout(() => r(null), ctx.response ? 10000 : 3000)),
   ]);
   clearInterval(keepAlive);
   for (const k of dirty) {
