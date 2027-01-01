@@ -1,155 +1,288 @@
 schema-version: 1
 kind: module
+
 meta:
-  id: sulirourou.trakt
+  id: demojameson.trakt-simplified-chinese
   name: Trakt 增强
-  description: "汉化：Trakt App 各页面从英文改为简体中文或港台繁体，包括海报；历史页面剧集类别的已观看记录按电视剧合并；Trakt 的影片详情页添加 Forward、Infuse、Rex 跳转按钮；部分兼容其它使用了 Trakt API 的应用"
-  version: 1.0.11
+  description: "汉化：Trakt App 各页面从英文改为简体中文或港台繁体，包括海报；历史页面剧集类别的已观看记录按电视剧合并；影片详情页添加 Forward、Infuse、Rex 跳转按钮；部分兼容其它使用了 Trakt API 的应用"
+  version: "2026.10.30"
   author: DemoJameson
   homepage: https://github.com/DemoJameson/Proxy.Modules
   icon: https://raw.githubusercontent.com/DemoJameson/Proxy.Modules/main/trakt_simplified_chinese/images/trakt.webp
   category: 汉化
+  tags: [trakt, media, localization]
   platforms: [ios, macos]
+
 arguments:
-  fakeVipEnabled: {type: bool, default: true, label: 伪装成 VIP}
-  chineseLocale: {type: select, default: "简体中文", options: ["简体中文", "繁體中文（台灣）", "繁體中文（香港）"], label: 目标语言}
-  posterImageMode: {type: select, default: "原片语言", options: ["原片语言", "简体中文", "繁體中文（台灣）", "繁體中文（香港）", "原图"], label: 海报语言}
-  translationEngine: {type: select, default: "谷歌翻译", options: ["谷歌翻译", "DeepLX", "关闭"], label: 翻译部分文本}
-  characterTranslationEnabled: {type: bool, default: true, label: 用豆瓣翻译角色名}
-  historyEpisodesMergedByShow: {type: bool, default: true, label: 历史剧集按电视剧合并}
-  forwardButtonOrder: {type: select, default: "1", options: ["1", "2", "3", "0"], label: Forward 跳转按钮}
-  infuseButtonOrder: {type: select, default: "2", options: ["1", "2", "3", "0"], label: Infuse 跳转按钮}
-  rexButtonOrder: {type: select, default: "3", options: ["1", "2", "3", "0"], label: Rex 跳转按钮}
-  backendBaseUrl: {type: string, default: "https://proxy-modules.demojameson.de5.net", label: 翻译缓存接口}
-  tamperAppAuthorizationEnabled: {type: bool, default: false, label: 篡改应用授权}
-  debugMode: {type: select, default: "关闭", options: ["关闭", "禁用本地缓存", "禁用远端缓存", "禁用所有缓存"], label: 调试模式}
+  fakeVipEnabled:
+    type: bool
+    default: true
+    label: 伪装成 VIP
+    description: 启用后伪装为 Trakt VIP 会员，移除 App 中的广告
+  chineseLocale:
+    type: select
+    default: 简体中文
+    label: 目标语言
+    description: 选择目标语言：简体中文、繁體中文（台灣）或繁體中文（香港）
+    options:
+      - 简体中文
+      - 繁體中文（台灣）
+      - 繁體中文（香港）
+  posterImageMode:
+    type: select
+    default: 原片语言
+    label: 海报语言
+    description: 原片语言使用 TMDb 影片原始语言图片；中文按所选语言优先匹配海报；原图保留 Trakt 原图
+    options:
+      - 原片语言
+      - 简体中文
+      - 繁體中文（台灣）
+      - 繁體中文（香港）
+      - 原图
+  translationEngine:
+    type: select
+    default: 谷歌翻译
+    label: 翻译部分文本
+    description: 选择翻译引擎：谷歌翻译（快，需走代理）、DeepLX（慢，可直连）、关闭
+    options:
+      - 谷歌翻译
+      - DeepLX
+      - 关闭
+  characterTranslationEnabled:
+    type: bool
+    default: true
+    label: 用豆瓣翻译角色名
+    description: 启用后会用豆瓣翻译角色名
+  historyEpisodesMergedByShow:
+    type: bool
+    default: true
+    label: 历史剧集按电视剧合并
+    description: 启用后会将历史页面电视剧类别的观看记录按电视剧合并
+  forwardButtonOrder:
+    type: select
+    default: "1"
+    label: Forward 跳转按钮
+    description: 序号代表在 Trakt 中的排序位置，0 不显示，默认 1
+    options: ["1", "2", "3", "0"]
+  infuseButtonOrder:
+    type: select
+    default: "2"
+    label: Infuse 跳转按钮
+    description: 序号代表在 Trakt 中的排序位置，0 不显示，默认 2
+    options: ["1", "2", "3", "0"]
+  rexButtonOrder:
+    type: select
+    default: "3"
+    label: Rex 跳转按钮
+    description: 序号代表在 Trakt 中的排序位置，0 不显示，默认 3
+    options: ["1", "2", "3", "0"]
+  backendBaseUrl:
+    type: string
+    default: https://proxy-modules.demojameson.de5.net
+    label: 翻译缓存接口
+    description: 用于批量获取 Trakt 的中文翻译，一般保持默认即可
+  tamperAppAuthorizationEnabled:
+    type: bool
+    default: false
+    label: 篡改应用授权
+    description: 启用后将第三方 App 的 Trakt 授权篡改成 Trakt 官方 App，规避应用连接数的限制，请仅在需要时开启
+  debugMode:
+    type: select
+    default: 关闭
+    label: 调试模式
+    description: 禁用本地缓存：不读写持久化存储；禁用远端缓存：不请求后端缓存接口；禁用所有缓存：两者皆禁用
+    options:
+      - 关闭
+      - 禁用本地缓存
+      - 禁用远端缓存
+      - 禁用所有缓存
+
 mitm:
   enabled: true
-  hostnames: [apiz.trakt.tv, api.trakt.tv, auth.trakt.tv, trakt.tv, api.themoviedb.org, image.tmdb.org, proxy-modules.demojameson.de5.net]
-rules:
-  - DOMAIN-SUFFIX, trakt.tv, america
-  - DOMAIN-SUFFIX, themoviedb.org, america
-  - DOMAIN-SUFFIX, tmdb.org, america
-  - DOMAIN, proxy-modules.demojameson.de5.net, america
+  h2: true
+  auto-quic-block: true
+  hostnames:
+    - apiz.trakt.tv
+    - api.trakt.tv
+    - auth.trakt.tv
+    - trakt.tv
+    - api.themoviedb.org
+    - image.tmdb.org
+    - proxy-modules.demojameson.de5.net
+
 script-sources:
-  trakt2:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/Trakt-v4.js?v=20270101j
+  trakt-zh:
+    url: https://raw.githubusercontent.com/DemoJameson/Proxy.Modules/main/trakt_simplified_chinese/trakt_simplified_chinese.js
     interval: 86400
+
 scripts:
-  - id: trakt-0
-    name: "Trakt OAuth Token Rewrite"
-    on: http-request
-    api: reka/1
-    match:
-      url: '^https:\/\/(?:apiz?\.trakt\.tv|auth\.trakt\.tv|trakt\.tv)\/oauth\/(?:device\/code|device\/token|token)(?:\?.*)?$'
-    source: trakt2
-    body: text
-    timeout: 30
-  - id: trakt-1
-    name: "Trakt OAuth Authorize Rewrite"
-    on: http-request
-    api: reka/1
-    match:
-      url: '^https:\/\/(?:auth\.)?trakt\.tv\/oauth\/authorize(?:\?.*)?$'
-    source: trakt2
-    body: text
-    timeout: 30
-  - id: trakt-2
-    name: "Trakt OAuth Callback Rewrite"
-    on: http-response
-    api: reka/1
-    match:
-      url: '^https:\/\/(?:auth\.)?trakt\.tv\/api\/auth\/oauth2\/authorize(?:\?.*)?$'
-    source: trakt2
-    body: text
-    timeout: 30
-  - id: trakt-3
-    name: "Trakt OAuth Token Response Rewrite"
-    on: http-response
-    api: reka/1
-    match:
-      url: '^https:\/\/(?:auth\.trakt\.tv|trakt\.tv)\/oauth\/(?:device\/code|device\/token|token)(?:\?.*)?$'
-    source: trakt2
-    body: text
-    timeout: 30
-  - id: trakt-4
-    name: "Direct Redirect"
-    on: http-request
-    api: reka/1
-    match:
-      url: '^https:\/\/proxy-modules\.demojameson\.de5\.net\/api\/redirect\?.*$'
-    source: trakt2
-    body: text
-    timeout: 30
-  - id: trakt-5
-    name: "TMDB Logo Redirect"
-    on: http-request
-    api: reka/1
-    match:
-      url: '^https:\/\/image\.tmdb\.org\/t\/p\/w342\/[a-z0-9_-]+_logo\.webp(?:\?.*)?$'
-    source: trakt2
-    body: text
-    timeout: 30
-  - id: trakt-6
-    name: "Trakt Sync History Episodes Request"
-    on: http-request
-    api: reka/1
-    match:
-      url: '^https:\/\/apiz?\.trakt\.tv\/sync\/history\/episodes\/?(\?.*)?$'
-    source: trakt2
-    body: text
-    timeout: 30
-  - id: trakt-7
-    name: "Trakt History Episodes Request"
-    on: http-request
-    api: reka/1
-    match:
-      url: '^https:\/\/apiz?\.trakt\.tv\/users\/[^\/]+?\/history\/episodes\/?(\?.*)?$'
-    source: trakt2
-    body: text
-    timeout: 30
-  - id: trakt-8
-    name: "Trakt Current Season Request"
-    on: http-request
-    api: reka/1
-    match:
-      url: '^https:\/\/apiz?\.trakt\.tv\/shows\/[^\/]+\/seasons\/\d+(?:\/.*|\?.*)?$'
-    source: trakt2
-    body: text
-    timeout: 30
-  - id: trakt-9
-    name: "Trakt API Key Rewrite"
-    on: http-request
-    api: reka/1
-    match:
-      url: '^https:\/\/apiz?\.trakt\.tv\/(?!oauth\/).*$'
-    source: trakt2
-    body: text
-    timeout: 30
-  - id: trakt-10
-    name: "Trakt Response Router"
-    on: http-response
-    api: reka/1
-    match:
-      url: '^https:\/\/apiz?\.trakt\.tv\/.*$'
-    source: trakt2
-    body: text
+  # 1. 篡改第三方 App 的 Trakt OAuth 设备码与 token 请求
+  - id: trakt-oauth-token-rewrite
+    name: Trakt OAuth Token Rewrite
+    type: http-request
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://(?:apiz?\.trakt\.tv|auth\.trakt\.tv|trakt\.tv)/oauth/(?:device/code|device/token|token)(?:\?.*)?$'
+    source: trakt-zh
+    requires-body: true
+    timeout: 10
+    enabled: $arg.tamperAppAuthorizationEnabled
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 2. 替换第三方 App 的 Trakt 授权地址
+  - id: trakt-oauth-authorize-rewrite
+    name: Trakt OAuth Authorize Rewrite
+    type: http-request
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://(?:auth\.)?trakt\.tv/oauth/authorize(?:\?.*)?$'
+    source: trakt-zh
+    timeout: 10
+    enabled: $arg.tamperAppAuthorizationEnabled
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 3. 将 Trakt 官方授权回调还原为第三方 App 回调
+  - id: trakt-oauth-callback-rewrite
+    name: Trakt OAuth Callback Rewrite
+    type: http-response
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://(?:auth\.)?trakt\.tv/api/auth/oauth2/authorize(?:\?.*)?$'
+    source: trakt-zh
+    timeout: 10
+    enabled: $arg.tamperAppAuthorizationEnabled
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 4. 记录篡改流程签发的设备码与 access/refresh token
+  - id: trakt-oauth-token-response-rewrite
+    name: Trakt OAuth Token Response Rewrite
+    type: http-response
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://(?:auth\.trakt\.tv|trakt\.tv)/oauth/(?:device/code|device/token|token)(?:\?.*)?$'
+    source: trakt-zh
+    requires-body: true
+    timeout: 10
+    enabled: $arg.tamperAppAuthorizationEnabled
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 5. 处理播放器 DeepLink 跳转
+  - id: trakt-direct-redirect
+    name: Direct Redirect
+    type: http-request
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://proxy-modules\.demojameson\.de5\.net/api/redirect\?.*$'
+    source: trakt-zh
+    timeout: 10
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 6. SofaTime 中自定义播放器 Logo
+  - id: tmdb-logo-redirect
+    name: TMDB Logo Redirect
+    type: http-request
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://image\.tmdb\.org/t/p/w342/[a-z0-9_-]+_logo\.webp(?:\?.*)?$'
+    source: trakt-zh
+    timeout: 10
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 7. 拦截 sync/history/episodes 请求，放大 limit
+  - id: trakt-sync-history-episodes-request
+    name: Trakt Sync History Episodes Request
+    type: http-request
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://apiz?\.trakt\.tv/sync/history/episodes/?(\?.*)?$'
+    source: trakt-zh
+    timeout: 10
+    enabled: $arg.historyEpisodesMergedByShow
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 8. 拦截 history/episodes 请求，放大 limit
+  - id: trakt-history-episodes-request
+    name: Trakt History Episodes Request
+    type: http-request
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://apiz?\.trakt\.tv/users/[^/]+?/history/episodes/?(\?.*)?$'
+    source: trakt-zh
+    timeout: 10
+    enabled: $arg.historyEpisodesMergedByShow
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 9. 拦截带季号的请求，记录当前浏览季
+  - id: trakt-current-season-request
+    name: Trakt Current Season Request
+    type: http-request
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://apiz?\.trakt\.tv/shows/[^/]+/seasons/\d+(?:/.*|\?.*)?$'
+    source: trakt-zh
+    timeout: 10
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 10. 按篡改流程签发的 access token 改写 trakt-api-key（已转为 RE2 兼容正则，排除 /oauth/）
+  - id: trakt-api-key-rewrite
+    name: Trakt API Key Rewrite
+    type: http-request
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://apiz?\.trakt\.tv/(?:$|[^o]|o(?:$|[^a])|oa(?:$|[^u])|oau(?:$|[^t])|oaut(?:$|[^h])|oauth(?:$|[^/])).*$'
+    source: trakt-zh
+    timeout: 10
+    enabled: $arg.tamperAppAuthorizationEnabled
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 11. 统一拦截 Trakt 响应，由脚本内部分流处理（解除 2 MiB 响应体上限）
+  - id: trakt-response-router
+    name: Trakt Response Router
+    type: http-response
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://apiz?\.trakt\.tv/.*$'
+    source: trakt-zh
+    requires-body: true
+    max-size: -1
     timeout: 60
-  - id: trakt-11
-    name: "TMDB Provider Catalog"
-    on: http-response
-    api: reka/1
-    match:
-      url: '^https:\/\/api\.themoviedb\.org\/3\/watch\/providers\/(?:movie|tv)(\?.*)?$'
-    source: trakt2
-    body: text
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 12. 拦截 SofaTime 的 TMDB provider 列表，注入播放器
+  - id: tmdb-provider-catalog
+    name: TMDB Provider Catalog
+    type: http-response
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://api\.themoviedb\.org/3/watch/providers/(?:movie|tv)(\?.*)?$'
+    source: trakt-zh
+    requires-body: true
+    max-size: -1
     timeout: 60
-  - id: trakt-12
-    name: "TMDB Detail Watch Providers"
-    on: http-response
-    api: reka/1
-    match:
-      url: '^https:\/\/api\.themoviedb\.org\/3\/(?:tv|movie)\/\d+\?.*watch(?:%2F|\/)providers.*$'
-    source: trakt2
-    body: text
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
+
+  # 13. 拦截 SofaTime 的 TMDB 详情请求，替换观看来源并注入排序 1 播放器
+  - id: tmdb-detail-watch-providers
+    name: TMDB Detail Watch Providers
+    type: http-response
+    api: legacy
+    format: surge
+    argument-type: string
+    pattern: '(?i)^https://api\.themoviedb\.org/3/(?:tv|movie)/\d+\?.*watch(?:%2F|/)providers.*$'
+    source: trakt-zh
+    requires-body: true
+    max-size: -1
     timeout: 60
+    argument: "fakeVipEnabled={{arg.fakeVipEnabled}}&chineseLocale={{arg.chineseLocale}}&posterImageMode={{arg.posterImageMode}}&translationEngine={{arg.translationEngine}}&characterTranslationEnabled={{arg.characterTranslationEnabled}}&historyEpisodesMergedByShow={{arg.historyEpisodesMergedByShow}}&forwardButtonOrder={{arg.forwardButtonOrder}}&infuseButtonOrder={{arg.infuseButtonOrder}}&rexButtonOrder={{arg.rexButtonOrder}}&backendBaseUrl={{arg.backendBaseUrl}}&tamperAppAuthorizationEnabled={{arg.tamperAppAuthorizationEnabled}}&debugMode={{arg.debugMode}}"
