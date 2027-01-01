@@ -28,6 +28,19 @@ const DEFAULTS = {
     globalThis.$argument = Object.keys(merged)
       .map((k) => k + "=" + encodeURIComponent(merged[k]))
       .join("&");
+    const _get = $httpClient.get.bind($httpClient);
+    const _post = $httpClient.post.bind($httpClient);
+    const wrap = (fn, name) => (opt, cb) => {
+      const url = typeof opt === "string" ? opt : (opt && opt.url) || "";
+      const host = url.replace(/^https?:\/\//, "").split("/")[0];
+      fn(opt, (err, resp, data) => {
+        if (!url.includes("trakt_simplified_chinese.js"))
+          console.log("[Trakt] " + name + " " + host + " err=" + (err ? String(err).slice(0, 120) : "无") + " status=" + (resp && (resp.status || resp.statusCode)) + " len=" + (data ? String(data).length : 0));
+        cb(err, resp, data);
+      });
+    };
+    $httpClient.get = wrap(_get, "GET");
+    $httpClient.post = wrap(_post, "POST");
     $httpClient.get(AUTHOR_URL, function (err, resp, data) {
       if (err || !data) {
         console.log("[Trakt] 拉取原作者脚本失败: " + (err || "空响应"));
