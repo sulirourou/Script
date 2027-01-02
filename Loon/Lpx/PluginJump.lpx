@@ -1,5 +1,5 @@
 #!name = 可莉插件跳转Reka
-#!desc = 跳转：可莉插件中心与 Surge 模块页的安装按钮跳转到 Reka，如不生效清理浏览器缓存即可（v1.0.1 · 2027-01-02 18:06）
+#!desc = 跳转：可莉插件中心与 Surge 模块页的安装按钮跳转到 Reka，如不生效清理浏览器缓存即可（v1.0.1）
 #!openUrl = https://hub.kelee.one
 #!author = IBL3ND
 #!homepage = https://github.com/IBL3ND/module

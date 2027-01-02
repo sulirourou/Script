@@ -1,5 +1,5 @@
 #!name = 中国联通
-#!desc = 净化与签到：App 去广告净化 + 每日多账号自动签到，每天 07:16 和 17:16 自动运行；打开中国联通 App 获取 CK（v1.0 · 2026-12-30）
+#!desc = 净化与签到：App 去广告净化 + 每日多账号自动签到，每天 07:16 和 17:16 自动运行；打开中国联通 App 获取 CK（v1.0）
 #!openUrl = https://apps.apple.com/app/id416457422
 #!author = Tag36
 #!homepage = https://github.com/Tag36/Surge
