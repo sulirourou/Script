@@ -34,7 +34,7 @@ export default async function (ctx) {
     try { code = await (await reka.fetch(SRC, { policy: "direct" })).text(); reka.store.set("cu_src_cache", code); reka.store.set("cu_src_cache_ts", String(Date.now())); } catch (_) {}
   }
   const fn = new Function(code.replace(/export\s+default\s+/, "return ") )();
-  return __withCards(await fn(ectx));
+  return __withCards(__recolorView(await fn(ectx)));
 }
 
 // 桌面小组件结构化卡片：从面板视图文字中提取 标签/数值 对
@@ -71,6 +71,28 @@ function __withCards(view) {
     }
   } catch (e) {}
   return view;
+}
+
+// 配色对齐电信小组件（ye 2027-01-02）：原作者 classic 整套蓝色系，
+// 正文深藏青 -> 黑字，标签灰蓝 -> 蓝色；话费橙/语音紫/流量蓝图标仪表不动
+const __RECOLOR = {
+  '#172b45': { light: '#000000', dark: '#FFFFFF' },
+  '#586d84': { light: '#1B7FA8', dark: '#5AC8FA' },
+};
+function __recolorValue(v) {
+  if (typeof v === 'string') return __RECOLOR[v.toLowerCase()] || v;
+  if (v && typeof v === 'object' && typeof v.light === 'string') {
+    return __RECOLOR[v.light.toLowerCase()] || v;
+  }
+  return v;
+}
+function __recolorView(n) {
+  if (!n || typeof n !== 'object') return n;
+  for (const k of ['textColor', 'color', 'backgroundColor', 'borderColor']) {
+    if (k in n) n[k] = __recolorValue(n[k]);
+  }
+  if (Array.isArray(n.children)) n.children.forEach(__recolorView);
+  return n;
 }
 
 // 桌面大组件高度有限：整体等比压缩视图，避免上下超出边界
