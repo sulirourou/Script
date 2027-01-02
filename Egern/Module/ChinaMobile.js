@@ -1037,7 +1037,7 @@ function insights(ctx, ds) {
     let snap = null;
     try { snap = ctx.storage.getJSON('cm_day_snap'); } catch (e) {}
     // 新的一天，或流量变多（加油包/月初重置）→ 重新记起点
-    if (!snap || snap.date !== dayKey || flowMB > snap.start + 1) {
+    if (!snap || snap.date !== dayKey || flowMB > snap.start + 100) {
       snap = { date: dayKey, start: flowMB };
       try { ctx.storage.setJSON('cm_day_snap', snap); } catch (e) {}
     }
@@ -1069,6 +1069,11 @@ function insights(ctx, ds) {
       forecast = days >= daysLeft
         ? { text: days > 999 ? '按近期速度 充足' : `预计够用 ${days} 天 ✓`, color: C_VOICE }
         : { text: `约 ${days} 天用完 · 早于月底`, color: C_FEE };
+    } else {
+      // 无用量记录（WiFi 为主/今日未用）：别一直停在「用量统计中…」
+      forecast = flowMB / daysLeft >= 512
+        ? { text: '暂无用量 · 流量充足 ✓', color: C_VOICE }
+        : { text: '暂无用量记录', color: SUB };
     }
   }
   return {
