@@ -1,3 +1,4 @@
+// Tieba v1.0 (2026-12-25)
 const KEY = "Tieba_CK";
 function notify(t, s) { console.log("贴吧签到 " + t + "\n" + (s || "")); $notification.post("贴吧签到", t, s || ""); }
 

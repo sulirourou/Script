@@ -1,4 +1,4 @@
-// KeLee 资源浏览器：请求改 UA 绕 WAF，响应改 Content-Type 以文本显示
+// KeLee 资源浏览器：请求改 UA 绕 WAF，响应改 Content-Type 以文本显示 v1.0 (2026-12-31)
 function setHeader(headers, name, value) {
   var lower = name.toLowerCase();
   Object.keys(headers).forEach(function (k) {

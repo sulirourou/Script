@@ -1,4 +1,4 @@
-// 拼多多打卡（Loon 加载器）
+// 拼多多打卡（Loon 加载器） v1.0 (2026-12-31)
 // 原脚本：ZenMoFiShi pdddk.js，Egern 适配 iBL3ND PDD_CheckIn.js
 // 本文件做 Egern->Loon API 兼容层，每次运行拉取 iBL3ND 最新脚本执行
 (function () {

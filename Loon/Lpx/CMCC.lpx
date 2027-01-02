@@ -1,5 +1,5 @@
 #!name = 中国移动
-#!desc = 净化与签到：App 去广告净化（Tag36）+ 每日签到（MaYIHEI），每天 07:18 和 17:18 自动运行；划掉后台重新打开中国移动 App 获取 CK，不用进签到页
+#!desc = 净化与签到：App 去广告净化（Tag36）+ 每日签到（MaYIHEI），每天 07:18 和 17:18 自动运行；划掉后台重新打开中国移动 App 获取 CK，不用进签到页（v1.0 · 2026-12-31）
 #!openUrl = https://apps.apple.com/app/id583700738
 #!author = MaYIHEI、Tag36
 #!homepage = https://github.com/MaYIHEI/paperclip/tree/main/app/cmcc

@@ -1,5 +1,5 @@
 #!name = 百度贴吧
-#!desc = 签到：每日自动签到关注的吧，每天 07:00 和 17:00 自动运行；打开贴吧 App 获取 CK
+#!desc = 签到：每日自动签到关注的吧，每天 07:00 和 17:00 自动运行；打开贴吧 App 获取 CK（v1.0 · 2026-12-25）
 #!openUrl = https://apps.apple.com/app/id477927812
 #!author = Muse
 #!homepage = https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/Tieba.lpx

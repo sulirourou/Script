@@ -1,12 +1,12 @@
 #!name = 萤石云
-#!desc = 签到：萤豆乐园逛一逛任务自动完成，每天 07:20 和 17:20 自动运行；打开萤石云 App 进入萤豆乐园获取 CK，每个任务手动做一次捕获 sign
+#!desc = 签到：萤豆乐园逛一逛任务自动完成，每天 07:20 和 17:20 自动运行；打开萤石云 App 进入萤豆乐园获取 CK，每个任务手动做一次捕获 sign（v1.0 · 2027-01-02 18:06）
 #!openUrl = https://apps.apple.com/app/id571195405
 #!author = Muse
 #!homepage = https://github.com/sulirourou/Script/blob/main/Loon/Lpx/EZVIZ.lpx
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/44/9a/da449a29-ca72-99c0-239f-c1512b8bc083/AppIcon-0-0-1x_U007emarketing-0-11-0-sRGB-85-220.png/512x512bb.jpg
 #!source = d389cbf3de3410407b35412f47ce5f38f14d2adab89fadce61a5ba057fbf5136
 #!system = iOS,iPadOS,tvOS,macOS
-#!date = 2027-01-02
+#!date = 2027-01-02 18:06
 #!tag = 签到,萤石云
 #!type = normal
 

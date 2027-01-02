@@ -1,4 +1,4 @@
-// QQ音乐（Loon 加载器）
+// QQ音乐（Loon 加载器） v1.0 (2026-12-26)
 // 原作者：TG@ZenMoFiShi（Quantumult X 版）
 // 本文件只做 QX->Loon API 兼容层，每次运行实时拉取原作者最新脚本执行，作者更新自动同步
 // 原脚本地址：https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/qqmusic.js

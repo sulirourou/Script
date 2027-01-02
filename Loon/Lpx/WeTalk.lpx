@@ -1,5 +1,5 @@
 #!name = WeTalk
-#!desc = 签到+视频奖励：每日签到+5次视频奖励。启用后打开 WeTalk「我」页获取 CK，每天 07:12 和 17:12 自动执行。原 QX 版脚本已适配 Loon API
+#!desc = 签到+视频奖励：每日签到+5次视频奖励。启用后打开 WeTalk「我」页获取 CK，每天 07:12 和 17:12 自动执行。原 QX 版脚本已适配 Loon API（v1.0 · 2026-12-24）
 #!openUrl = https://apps.apple.com/app/id455447012
 #!author = 怎么肥事
 #!homepage = https://github.com/ZenmoFeiShi/Qx

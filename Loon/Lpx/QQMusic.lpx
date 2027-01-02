@@ -1,5 +1,5 @@
 #!name = QQ音乐
-#!desc = 签到与金币领奖：自动金币签到、自动金币任务、自动获取并刷新 CK。进入 QQ 音乐金币签到页保存 CK，每 5 分钟自动运行。原 QX 版脚本已适配 Loon API
+#!desc = 签到与金币领奖：自动金币签到、自动金币任务、自动获取并刷新 CK。进入 QQ 音乐金币签到页保存 CK，每 5 分钟自动运行。原 QX 版脚本已适配 Loon API（v1.0 · 2026-12-26）
 #!openUrl = https://apps.apple.com/app/id414603431
 #!author = 怎么肥事
 #!homepage = https://github.com/ZenmoFeiShi/Qx
