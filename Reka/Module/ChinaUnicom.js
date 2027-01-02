@@ -28,10 +28,10 @@ export default async function (ctx) {
     request: ctx.request ? { url: ctx.request.url, method: ctx.request.method, headers: ctx.request.headers && ctx.request.headers.toObject ? ctx.request.headers.toObject() : (ctx.request.headers || {}), body: ctx.request.body } : undefined,
     response: ctx.response ? { status: ctx.response.status, headers: ctx.response.headers && ctx.response.headers.toObject ? ctx.response.headers.toObject() : (ctx.response.headers || {}), body: ctx.response.body } : undefined,
   };
-  let code = reka.store.get("cu_src_cache");
-  const ts = Number(reka.store.get("cu_src_cache_ts") || 0);
+  let code = reka.store.get("cu_src_cache_v2");
+  const ts = Number(reka.store.get("cu_src_cache_v2_ts") || 0);
   if (!code || Date.now() - ts > 21600000) {
-    try { code = await (await reka.fetch(SRC, { policy: "direct" })).text(); reka.store.set("cu_src_cache", code); reka.store.set("cu_src_cache_ts", String(Date.now())); } catch (_) {}
+    try { code = await (await reka.fetch(SRC, { policy: "direct" })).text(); reka.store.set("cu_src_cache_v2", code); reka.store.set("cu_src_cache_v2_ts", String(Date.now())); } catch (_) {}
   }
   code = code.split(" ✓").join(""); // 去勾（ye 2027-01-02）
   // 截取原脚本数据 ds，适配层按移动版式重建（ye 2027-01-02：联通没抄对）
@@ -155,6 +155,31 @@ function __fmtKB(kb) {
   if (n >= 1024) return { number: (n / 1024).toFixed(2), unit: 'MB' };
   return { number: n.toFixed(2), unit: 'KB' };
 }
+
+function __sparkSvg(values, color, w, h) {
+  const vals = values && values.length ? values : [null,null,null,null,null,null,null];
+  const n = vals.length, gap = 3, bw = (w - gap * (n - 1)) / n;
+  const max = Math.max(1, ...vals.map(v => v || 0));
+  let body = '';
+  vals.forEach((v, i) => {
+    const bh = v ? Math.max(2, (v / max) * h) : 2;
+    const op = v == null ? 0.15 : (i === n - 1 ? 1 : 0.55);
+    body += `<rect x='${(i * (bw + gap)).toFixed(1)}' y='${(h - bh).toFixed(1)}' width='${bw.toFixed(1)}' height='${bh.toFixed(1)}' rx='${Math.min(2, bw / 2).toFixed(1)}' fill='${color}' fill-opacity='${op}'/>`;
+  });
+  return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'>${body}</svg>`);
+}
+function __pad2(n) { return String(n).padStart(2, '0'); }
+function __header(title, ds) {
+  const d = ds.updatedAt ? new Date(Number(ds.updatedAt)) : new Date();
+  const meta = `更新 ${__pad2(d.getMonth() + 1)}-${__pad2(d.getDate())} ${__pad2(d.getHours())}:${__pad2(d.getMinutes())}` +
+    (ds.captureDuration ? ` · 凭据保持 ${ds.captureDuration}` : '');
+  return { type: 'stack', direction: 'row', alignItems: 'center', gap: 4, children: [
+    { type: 'image', src: 'sf-symbol:antenna.radiowaves.left.and.right', width: 12, height: 12, color: '#0A84FF' },
+    __t(title || '中国联通', 'footnote', 'semibold', __TXT),
+    { type: 'spacer' },
+    __t(meta, 10, 'regular', __SUB, { minScale: 1 }),
+  ]};
+}
 function __rebuildMobileLayout(view, ds, title) {
   try {
     if (!view || !ds || !ds.fee || !ds.plan) return null;
@@ -176,6 +201,19 @@ function __rebuildMobileLayout(view, ds, title) {
     const today = todayKB != null ? __fmtKB(todayKB) : null;
     const dailyKB = remainKB != null ? remainKB / daysLeft : null;
     const daily = dailyKB != null ? __fmtKB(dailyKB) : null;
+    // 近 7 天每日用量（同移动 sparkSvg 口径：当日首尾剩余差）
+    const dayUsage = [];
+    for (let i = 6; i >= 0; i--) {
+      const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i).getTime();
+      const d1 = d0 + 86400000;
+      const pts = hist.filter(x => Number(x.ts) >= d0 && Number(x.ts) < d1);
+      if (!pts.length) { dayUsage.push(i === 0 && todayKB != null ? todayKB / 1024 : null); continue; }
+      const prev = hist.filter(x => Number(x.ts) < d0);
+      const base = prev.length ? Number(prev[prev.length - 1].flowKB) : Number(pts[0].flowKB);
+      dayUsage.push(Math.max(0, base - Number(pts[pts.length - 1].flowKB)) / 1024);
+    }
+    const dayLabels = [];
+    for (let i = 6; i >= 0; i--) { const d = new Date(now.getTime() - i * 86400000); dayLabels.push(i === 0 ? '今' : `${d.getDate()}`); }
     let forecast;
     if (remainKB != null && todayKB > 0) {
       const days = Math.floor(remainKB / todayKB);
@@ -189,16 +227,11 @@ function __rebuildMobileLayout(view, ds, title) {
     const mid = ds.directional && ds.directional.remain
       ? __gaugeCard('globe.asia.australia.fill', '#64D2FF', '定向流量', ds.directional.remain.number, ds.directional.remain.unit, ds.directionalPct || 0)
       : __gaugeCard('chart.bar.fill', '#64D2FF', '今日流量', today ? today.number : '--', today ? today.unit : '', dailyKB && todayKB ? Math.min(1, todayKB / dailyKB) : 0);
-    // 原视图下半区柱状图图片复用，全宽
-    let bars = null;
-    const findImg = n => { if (!n || typeof n !== 'object' || bars) return; if (n.type === 'image' && n.width >= 200) { bars = n; return; } (n.children || []).forEach(findImg); };
-    findImg(view);
-    const header = view.children && view.children[0];
     return {
       type: 'widget', padding: 14, gap: 9, backgroundColor: '#00000000',
       refreshAfter: view.refreshAfter,
       children: [
-        header,
+        __header(title, ds),
         { type: 'stack', direction: 'row', alignItems: 'center', gap: 8, children: [
           __glass([
             { type: 'stack', direction: 'row', alignItems: 'center', gap: 3, children: [
@@ -227,11 +260,13 @@ function __rebuildMobileLayout(view, ds, title) {
         __glass([
           { type: 'stack', direction: 'row', alignItems: 'center', gap: 4, children: [
             { type: 'image', src: 'sf-symbol:chart.bar.fill', width: 10, height: 10, color: '#0A84FF' },
-            __t('今日流量使用', 10, 'semibold', __TXT, { minScale: 1 }),
+            __t('近 7 天流量', 10, 'semibold', __TXT, { minScale: 1 }),
             { type: 'spacer' },
             __t(`今日 ${today ? today.number + ' ' + today.unit : '--'} · 日均可用 ${daily ? daily.number + ' ' + daily.unit : '--'}`, 9, 'medium', __SUB, { minScale: 0.8 }),
           ]},
-          ...(bars ? [{ type: 'image', src: bars.src, width: 290, height: 40 }] : []),
+          { type: 'image', src: __sparkSvg(dayUsage, '#0A84FF', 290, 40), width: 290, height: 40 },
+          { type: 'stack', direction: 'row', alignItems: 'center', gap: 0,
+            children: dayLabels.map(l => ({ type: 'stack', direction: 'row', flex: 1, children: [{ type: 'spacer' }, __t(l, 8, 'medium', __SUB, { minScale: 1 }), { type: 'spacer' }] })) },
         ], { gap: 5, padding: [9, 12], borderRadius: 16 }),
       ],
     };

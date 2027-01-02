@@ -35,15 +35,15 @@ export default async function (ctx) {
     notify: (o) => reka.notify(o.title || "", o.body || o.subtitle || "") };
   // 原作者脚本缓存 6 小时（同移动/联通适配层）：每次刷新直连 GitHub 拉脚本，
   // 一慢就把面板 30 秒超时耗光；拉取失败用旧缓存兜底
-  let code = reka.store.get("ct_src_cache");
-  const srcTs = Number(reka.store.get("ct_src_cache_ts") || 0);
+  let code = reka.store.get("ct_src_cache_v2");
+  const srcTs = Number(reka.store.get("ct_src_cache_v2_ts") || 0);
   if (!code || Date.now() - srcTs > 21600000) {
     try {
       const fresh = await (await reka.fetch(SRC, { policy: "direct", timeout: 10 })).text();
       if (fresh && fresh.length > 1000 && fresh.includes("export default")) {
         code = fresh;
-        reka.store.set("ct_src_cache", code);
-        reka.store.set("ct_src_cache_ts", String(Date.now()));
+        reka.store.set("ct_src_cache_v2", code);
+        reka.store.set("ct_src_cache_v2_ts", String(Date.now()));
       }
     } catch (_) {}
   }

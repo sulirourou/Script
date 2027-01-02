@@ -4,7 +4,7 @@ meta:
   id: sulirourou.chinaunicom
   name: 中国联通
   description: 打开中国联通 App 余量页或微信「余量查询」页查询一次即可自动读取（基于 iBL3ND 中国联通小组件改版）
-  version: 1.0.11
+  version: 1.0.12
   author: "@sulirourou"
   homepage: https://github.com/moyuzaime/egern/tree/main/ChinaUnicom
   icon: https://iili.io/nEuB6Jt.png
@@ -52,7 +52,7 @@ mitm:
     - mxx.client.10010.com
 script-sources:
   cu:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/ChinaUnicom.js?v=10
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/ChinaUnicom.js?v=11
     interval: 21600
 scripts:
   - id: cu-capture

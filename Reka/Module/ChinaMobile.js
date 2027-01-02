@@ -29,11 +29,12 @@ export default async function (ctx) {
     request: ctx.request ? { url: ctx.request.url, method: ctx.request.method, headers: ctx.request.headers && ctx.request.headers.toObject ? ctx.request.headers.toObject() : (ctx.request.headers || {}), body: ctx.request.body } : undefined,
     response: ctx.response ? { status: ctx.response.status, headers: ctx.response.headers && ctx.response.headers.toObject ? ctx.response.headers.toObject() : (ctx.response.headers || {}), body: ctx.response.body } : undefined,
   };
-  let code = reka.store.get("cm_src_cache");
-  const ts = Number(reka.store.get("cm_src_cache_ts") || 0);
+  let code = reka.store.get("cm_src_cache_v2");
+  const ts = Number(reka.store.get("cm_src_cache_v2_ts") || 0);
   if (!code || Date.now() - ts > 21600000) {
-    try { code = await (await reka.fetch(SRC, { policy: "direct" })).text(); reka.store.set("cm_src_cache", code); reka.store.set("cm_src_cache_ts", String(Date.now())); } catch (_) {}
+    try { code = await (await reka.fetch(SRC, { policy: "direct" })).text(); reka.store.set("cm_src_cache_v2", code); reka.store.set("cm_src_cache_v2_ts", String(Date.now())); } catch (_) {}
   }
+  code = code.split(" \u2713").join(""); // 去勾兜底（ye 2027-01-02）
   const fn = new Function(code.replace(/export\s+default\s+/, "return ") )();
   return __withCards(await fn(ectx));
 }
