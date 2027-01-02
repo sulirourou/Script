@@ -1,4 +1,4 @@
-#!name = 插件模块跳转
+#!name = 可莉插件跳转Reka
 #!desc = 跳转：可莉插件中心与 Surge 模块页的安装按钮跳转到 Reka，如不生效清理浏览器缓存即可
 #!openUrl = https://hub.kelee.one
 #!author = IBL3ND
@@ -7,14 +7,14 @@
 #!source = e38d6c86ce3212124e30b4391ad2b889b14a481634c4f5558d49c5dc410cbd68
 #!system = iOS,iPadOS,tvOS,macOS
 #!date = 2027-01-02
-#!tag = 工具,插件模块跳转
+#!tag = 可莉资源,可莉插件跳转Reka
 #!type = normal
 
 [Script]
-request if ${url} ~= /^https:\/\/(pluginhub|hub)\.kelee\.one\/(?!.*\.(?:woff2?|ttf|otf|eot|css|js|mjs|png|jpe?g|gif|svg|ico|webp|avif)(?:\?.*)?$)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102b") with tag="插件模块跳转请求", timeout=10
-request if ${url} ~= /^https:\/\/surge\.qingr\.moe\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102b") with tag="插件模块跳转请求", timeout=10
-response if ${url} ~= /^https:\/\/(pluginhub|hub)\.kelee\.one\/(?!.*\.(?:woff2?|ttf|otf|eot|css|js|mjs|png|jpe?g|gif|svg|ico|webp|avif)(?:\?.*)?$)/ && ${response.status} == 200 then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102b") with tag="插件模块跳转", requires_body=true, timeout=10
-response if ${url} ~= /^https:\/\/surge\.qingr\.moe\// && ${response.status} == 200 then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102b") with tag="插件模块跳转", requires_body=true, timeout=10
+request if ${url} ~= /^https:\/\/(pluginhub|hub)\.kelee\.one\/(?!.*\.(?:woff2?|ttf|otf|eot|css|js|mjs|png|jpe?g|gif|svg|ico|webp|avif)(?:\?.*)?$)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102c") with tag="可莉插件跳转Reka请求", timeout=10
+request if ${url} ~= /^https:\/\/surge\.qingr\.moe\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102c") with tag="可莉插件跳转Reka请求", timeout=10
+response if ${url} ~= /^https:\/\/(pluginhub|hub)\.kelee\.one\/(?!.*\.(?:woff2?|ttf|otf|eot|css|js|mjs|png|jpe?g|gif|svg|ico|webp|avif)(?:\?.*)?$)/ && ${response.status} == 200 then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102c") with tag="可莉插件跳转Reka", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/surge\.qingr\.moe\// && ${response.status} == 200 then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102c") with tag="可莉插件跳转Reka", requires_body=true, timeout=10
 
 [Mitm]
 hostname = pluginhub.kelee.one, hub.kelee.one, surge.qingr.moe
