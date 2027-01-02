@@ -1,4 +1,5 @@
 /**
+ * 油价小组件 v1.0.9 (2027-01-02)：去压缩层与 cards，大组件空白均分，请求并行防刷新超时
  * 油价小组件（Hark 仪表盘版 · 透明液态玻璃）
  * 基于 jnlaoshu/MySelf GasPrice.js 改版：数据接口不变，界面与功能重做
  *
@@ -114,20 +115,22 @@ async function readJSONResponse(resp) {
   try { return JSON.parse(textBody); } catch (e) { throw new Error(`接口异常 HTTP ${resp.status || ''}`); }
 }
 async function loadData(ctx, province) {
-  const initResp = await ctx.http.get(`${BASE}/data/initMainData`, { headers: COMMON_HEADERS, credentials: 'include', timeout: 15000 });
+  const initResp = await ctx.http.get(`${BASE}/data/initMainData`, { headers: COMMON_HEADERS, credentials: 'include', timeout: 8000 });
   const initJSON = await readJSONResponse(initResp);
   const cookie = parseSetCookie(initResp.headers);
   let current = initJSON;
   const headers = { ...COMMON_HEADERS, 'Content-Type': 'application/json;charset=UTF-8' };
   if (cookie) headers.Cookie = cookie;
-  const resp = await ctx.http.post(`${BASE}/data/switchProvince`, {
-    headers, body: { provinceId: String(province) }, credentials: 'include', timeout: 15000
-  });
+  const [resp, histResp] = await Promise.all([
+    ctx.http.post(`${BASE}/data/switchProvince`, {
+      headers, body: { provinceId: String(province) }, credentials: 'include', timeout: 8000
+    }),
+    ctx.http.get(`${BASE}/data/initOilPrice`, {
+      headers: cookie ? { ...COMMON_HEADERS, Cookie: cookie } : COMMON_HEADERS, credentials: 'include', timeout: 8000
+    })
+  ]);
   const switched = await readJSONResponse(resp);
   if (switched?.data?.provinceCheck || switched?.data?.area?.length) current = switched;
-  const histResp = await ctx.http.get(`${BASE}/data/initOilPrice`, {
-    headers: cookie ? { ...COMMON_HEADERS, Cookie: cookie } : COMMON_HEADERS, credentials: 'include', timeout: 15000
-  });
   const history = await readJSONResponse(histResp);
   return { current, history };
 }
@@ -140,7 +143,7 @@ async function loadPrediction(ctx, provinceCode) {
       'Accept': 'text/html,application/xhtml+xml,*/*',
       'User-Agent': COMMON_HEADERS['User-Agent']
     },
-    timeout: 10000
+    timeout: 6000
   });
   const html = await resp.text();
   const dm = html.match(/下次油价(\d{1,2})月(\d{1,2})日24时调整/);
@@ -396,7 +399,9 @@ async function getState(ctx) {
   const now = new Date();
   let win = adjustWindow(now);
   let state = null, error = null;
+  try { const c = ctx.storage?.getJSON(cacheKey); if (c && c.updatedAt && Date.now() - c.updatedAt < 2 * 3600000) state = c; } catch (_) {}
   try {
+    if (state) throw new Error('__cache_fresh__');
     const { current, history } = await loadData(ctx, provinceCode);
     const areaIndex = resolveAreaIndex(current, cityName, explicitArea);
     const payload = extractItems(current, history, provinceCode, areaIndex, TARGET_FUELS, offsetScale);
@@ -408,8 +413,10 @@ async function getState(ctx) {
     state = { fuels, updatedAt: Date.now(), region: cityName || payload.provinceName };
     try { ctx.storage?.setJSON(cacheKey, state); } catch (_) {}
   } catch (e) {
-    error = e && e.message ? e.message : String(e);
-    try { state = ctx.storage?.getJSON(cacheKey) || null; } catch (_) {}
+    if (!state) {
+      error = e && e.message ? e.message : String(e);
+      try { state = ctx.storage?.getJSON(cacheKey) || null; } catch (_) {}
+    }
   }
   // 涨跌幅：临近调价时用汽油价格网的预测，否则用上次调整
   let trend = null;
@@ -685,7 +692,9 @@ function buildLarge(S) {
     header(S, 14),
     ...(LIQUID ? [specular] : []),
     row(FUELS.slice(0, 2).map(f => priceCard(S, f, o)), { gap: 8 }),
+    { type: 'spacer' },
     row(FUELS.slice(2).map(f => priceCard(S, f, o)), { gap: 8 }),
+    { type: 'spacer' },
     glass([
       row([countdownRow(S, 90), { type: 'spacer' }]),
       row([trendRow(S), { type: 'spacer' }, icon('drop.fill', S.my.hex, 9), T(`汽油加满 ${S.gasTank}L · 柴油加满 ${S.dieselTank}L`, 10, PAL.dim, 'medium', { minScale: 1 })]),
@@ -745,13 +754,7 @@ export default async function (ctx) {
   if (family === 'systemSmall') view = buildSmall(S);
   else if (family === 'systemLarge' || family === 'systemExtraLarge') view = buildLarge(S);
   else view = buildMedium(S);
-  // 桌面小组件走结构化卡片（官方文档：view 在 App 内优先，cards 供桌面预览）
-  view.cards = FUELS.map(fu => {
-    const f = S.state.fuels[fu.key];
-    const d = fmtDelta(f && f.offset);
-    return { label: fu.label, value: f && Number.isFinite(f.price) ? f.price.toFixed(2) : '--', subtitle: d.text, icon: 'fuelpump.fill' };
-  });
-  return __shrinkView(view);
+  return view;
 }
 
 export async function history(ctx) {
@@ -761,7 +764,7 @@ export async function history(ctx) {
   if (!S.state) return errorWidget(S, 'systemLarge');
   const fam = ctx.widgetFamily || 'systemMedium';
   const sec = historySection(S, fam === 'systemSmall' ? 4 : fam === 'systemMedium' ? 6 : 12);
-  return root(S, [header(S, 14), ...(sec ? [sec] : []), { type: 'spacer' }], 14, 8, 'large');
+  return root(S, [header(S, 14), { type: 'spacer' }, ...(sec ? [sec] : []), { type: 'spacer' }], 14, 8, 'large');
 }
 
 // 桌面大组件高度有限：整体等比压缩视图，避免上下超出边界

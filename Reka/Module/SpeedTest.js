@@ -1,6 +1,6 @@
 /**
  * 📌 Speedtest
- * 版本：v2.13 (2026-10-31)
+ * 版本：v2.13 (2026-10-31) / 模块 v1.0.14 (2027-01-02)：右列信息不再强制 368 宽，防桌面大组件截断
  * 极简官方复刻版
  * 环境变量 (可选):
  * 名称：POLICY
@@ -39,7 +39,7 @@ function __resolveLight(node) {
     for (const k of Object.keys(node)) out[k] = __resolveLight(node[k]);
     // Reka 面板比 Egern 大组件宽：曲线图固定 336 会在右边留空，拉宽到面板内宽
     if (out.type === 'stack' && out.direction === 'row' && Array.isArray(out.children) && out.children.some(c => c && c.flex)) out.width = 368;
-    if (out.type === 'stack' && out.direction === 'row' && Array.isArray(out.children) && out.children.some(c => c && c.width === 148)) { out.width = 368; out.children.forEach(c => { if (c && c.width === 148) c.alignItems = 'end'; }); }
+    if (out.type === 'stack' && out.direction === 'row' && Array.isArray(out.children) && out.children.some(c => c && c.width === 148)) { out.children.forEach(c => { if (c && c.width === 148) { c.alignItems = 'end'; c.width = 132; } }); }
     return out;
   }
   return node;
@@ -558,9 +558,9 @@ const infoKids = [
 { type: 'text', text: ii.ip, font: { size: 12.5, weight: 'bold' }, textColor: C.text, maxLines: 1, minScale: 0.55 }
 ];
 if (ii.org) infoKids.push({ type: 'text', text: ii.org, font: { size: 9.5, weight: 'medium' }, textColor: C.text, maxLines: 1, minScale: 0.65 });
-if (ii.asn) infoKids.push({ type: 'text', text: ii.asn, font: { size: 9, weight: 'medium' }, textColor: C.sub, maxLines: 1 });
+if (ii.asn) infoKids.push({ type: 'text', text: ii.asn, font: { size: 9, weight: 'medium' }, textColor: C.sub, maxLines: 1, minScale: 0.7, textAlign: 'right' });
 const srvLine = [ii.server, ii.proto].filter(Boolean).join(' · ');
-if (srvLine) infoKids.push({ type: 'text', text: srvLine, font: { size: 9, weight: 'medium' }, textColor: C.sub, maxLines: 1 });
+if (srvLine) infoKids.push({ type: 'text', text: srvLine, font: { size: 9, weight: 'medium' }, textColor: C.sub, maxLines: 1, minScale: 0.7, textAlign: 'right' });
 dlHeadNode = {
 type: 'stack', direction: 'row', alignItems: 'start', gap: 8,
 children: [

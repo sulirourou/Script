@@ -1,3 +1,4 @@
+// IPPure v1.0.12 (2027-01-02)：大组件空白均分到各段之间，不再堆底部
 // 环境变量（在小组件配置里按需填写，留空 = 默认档）：
 //
 //   GROUP     —— 策略组名称（留空 = DIRECT）
@@ -652,6 +653,7 @@ async function __render(ctx) {
           minScale: 0.65
         },
         netRow(),
+        { type: 'spacer' },
         {
           type: 'stack',
           direction: 'row',
@@ -704,6 +706,7 @@ async function __render(ctx) {
             { type: 'spacer' }
           ]
         },
+        { type: 'spacer' },
         row('运营商', ispFor('large'), metaDead ? gray : C.text),
         row('位置', tLoc, metaDead ? gray : C.text),
         { type: 'spacer' },
