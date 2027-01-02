@@ -10,12 +10,11 @@
 #!tag = 工具,插件模块跳转
 #!type = normal
 
-[Rewrite]
-request if ${url} ~= /^https:\/\/((pluginhub|hub)\.kelee\.one|surge\.qingr\.moe)\// then request.header.set("Accept-Encoding", "identity")
-request if ${url} ~= /^https:\/\/(pluginhub|hub)\.kelee\.one\/(?!.*\.(?:woff2?|ttf|otf|eot|css|js|mjs|png|jpe?g|gif|svg|ico|webp|avif)(?:\?.*)?$)/ then request.header.del(["If-None-Match", "If-Modified-Since"])
-request if ${url} ~= /^https:\/\/surge\.qingr\.moe\// then request.header.del(["If-None-Match", "If-Modified-Since"])
-response if ${url} ~= /^https:\/\/(pluginhub|hub)\.kelee\.one\/(?!.*\.(?:woff2?|ttf|otf|eot|css|js|mjs|png|jpe?g|gif|svg|ico|webp|avif)(?:\?.*)?$)/ then response.body.replace([/loon:\/\/import\?plugin=/, /egern:\/\/\/modules\/new\?url=/], ["reka://install-module?url=", "reka://install-module?url="])
-response if ${url} ~= /^https:\/\/surge\.qingr\.moe\// then response.body.replace([/surge:\/\/\/install-module\?url=/, /egern:\/\/\/modules\/new\?url=/], ["reka://install-module?url=", "reka://install-module?url="])
+[Script]
+request if ${url} ~= /^https:\/\/(pluginhub|hub)\.kelee\.one\/(?!.*\.(?:woff2?|ttf|otf|eot|css|js|mjs|png|jpe?g|gif|svg|ico|webp|avif)(?:\?.*)?$)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102b") with tag="插件模块跳转请求", timeout=10
+request if ${url} ~= /^https:\/\/surge\.qingr\.moe\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102b") with tag="插件模块跳转请求", timeout=10
+response if ${url} ~= /^https:\/\/(pluginhub|hub)\.kelee\.one\/(?!.*\.(?:woff2?|ttf|otf|eot|css|js|mjs|png|jpe?g|gif|svg|ico|webp|avif)(?:\?.*)?$)/ && ${response.status} == 200 then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102b") with tag="插件模块跳转", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/surge\.qingr\.moe\// && ${response.status} == 200 then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PluginJump.js?v=20270102b") with tag="插件模块跳转", requires_body=true, timeout=10
 
 [Mitm]
 hostname = pluginhub.kelee.one, hub.kelee.one, surge.qingr.moe
