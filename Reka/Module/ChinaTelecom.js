@@ -23,14 +23,31 @@ export default async function (ctx) {
   const http = {};
   for (const m of ["get", "post", "put", "delete", "patch", "head"]) {
     http[m] = async (url, opts = {}) => {
-      const r = await reka.fetch(url, { method: m.toUpperCase(), headers: opts.headers || {}, body: opts.body, policy: "direct" });
+      // 原作者 timeout 是毫秒（15000），reka.fetch 是秒，换算后透传；没给默认 15 秒
+      const t = Number(opts.timeout);
+      const timeout = t > 0 ? (t > 1000 ? Math.ceil(t / 1000) : t) : 15;
+      const r = await reka.fetch(url, { method: m.toUpperCase(), headers: opts.headers || {}, body: opts.body, policy: "direct", timeout });
       const text = await r.text();
       return { status: r.status, headers: r.headers || {}, body: text, text: async () => text, json: async () => JSON.parse(text), arrayBuffer: async () => new TextEncoder().encode(text).buffer };
     };
   }
   const ectx = { env, storage, http, widgetFamily: "systemLarge",
     notify: (o) => reka.notify(o.title || "", o.body || o.subtitle || "") };
-  const code = await (await reka.fetch(SRC + "?t=" + Date.now(), { policy: "direct" })).text();
+  // 原作者脚本缓存一天（同移动/联通适配层）：每次刷新直连 GitHub 拉脚本，
+  // 一慢就把面板 30 秒超时耗光；拉取失败用旧缓存兜底
+  let code = reka.store.get("ct_src_cache");
+  const srcTs = Number(reka.store.get("ct_src_cache_ts") || 0);
+  if (!code || Date.now() - srcTs > 86400000) {
+    try {
+      const fresh = await (await reka.fetch(SRC, { policy: "direct", timeout: 10 })).text();
+      if (fresh && fresh.length > 1000 && fresh.includes("export default")) {
+        code = fresh;
+        reka.store.set("ct_src_cache", code);
+        reka.store.set("ct_src_cache_ts", String(Date.now()));
+      }
+    } catch (_) {}
+  }
+  if (!code) throw new Error("原作者脚本拉取失败且无缓存");
   const fn = new Function(code.replace(/export\s+default\s+/, "return "))();
   return __withCards(await fn(ectx));
 }
