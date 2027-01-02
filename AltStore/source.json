@@ -121,6 +121,115 @@
       ]
     },
     {
+      "name": "iPak",
+      "bundleIdentifier": "app.ipak.ios",
+      "developerName": "Koschei",
+      "subtitle": "免 JIT App Store 下载与降级",
+      "localizedSubtitles": {
+        "base": "Zero-JIT App Store Downloader & Downgrader",
+        "en": "Zero-JIT App Store Downloader & Downgrader",
+        "zh-hans": "免 JIT App Store IPA 下载与历史版本降级",
+        "zh": "免 JIT App Store IPA 下载与历史版本降级"
+      },
+      "localizedDescription": "Zero JIT, no computer, and no jailbreak required — download, downgrade, and install official App Store apps directly on your iPhone or iPad.\n\nPowered by a native Rust core, SwiftUI interface, and built-in zero-JIT Unicorn-TCI engine, iPak puts a full multi-region App Store toolkit right in your pocket.\n\nKey Features:\n• Zero JIT Out of the Box — Built-in Unicorn-TCI engine runs completely on-device with no JIT activation, no StikDebug or pairing files, and no jailbreak required.\n• Multi-Account Switching — Save multiple regional Apple IDs (US, JP, CN, and more) with custom aliases and switch with one tap, without interrupting active downloads.\n• 5 Apple Platforms & 147 Storefronts — Search and download official iPhone, iPad, tvOS, visionOS (.ipa), and decrypted macOS (.pkg) packages from any App Store region.\n• Version History & Downgrades — Browse archived App Store build IDs, resolve version numbers and release dates, and download older releases without iTunes or a PC.\n• Purchased & Delisted Library — Sync your Apple ID's owned apps (including delisted titles) across mobile and Mac storefronts and redownload anytime.\n• Zero-CA On-Device Install — Install downloaded IPAs on-device in one tap without installing a root certificate, with automatic offline Local-CA fallback, TrollStore integration, and AirDrop/Share Sheet export.\n• Reliable Resumable Downloads — Concurrent streaming downloads with HTTP Range resume, automatic CDN link refresh, and persistent queues across app restarts.\n• Native iOS Experience — Adaptive iPhone & iPad UI, explicit App Store terms confirmation, built-in update checker, privacy-redacted diagnostic logs, and English / Simplified Chinese localization.\n\nGood to Know:\n• Privacy & Security — Your Apple ID credentials stay in the iOS Keychain and connect directly to Apple's servers. Open-source under the MIT License.\n• First Sign-In — Downloads ~35 MB of official Apple signing components once (verified by SHA-256) and caches them locally.\n• FairPlay DRM — All downloaded IPAs and PKGs are official App Store packages retaining standard FairPlay DRM tied to your own Apple ID.",
+      "localizedDescriptions": {
+        "base": "Zero JIT, no computer, and no jailbreak required — download, downgrade, and install official App Store apps directly on your iPhone or iPad.\n\nPowered by a native Rust core, SwiftUI interface, and built-in zero-JIT Unicorn-TCI engine, iPak puts a full multi-region App Store toolkit right in your pocket.\n\nKey Features:\n• Zero JIT Out of the Box — Built-in Unicorn-TCI engine runs completely on-device with no JIT activation, no StikDebug or pairing files, and no jailbreak required.\n• Multi-Account Switching — Save multiple regional Apple IDs (US, JP, CN, and more) with custom aliases and switch with one tap, without interrupting active downloads.\n• 5 Apple Platforms & 147 Storefronts — Search and download official iPhone, iPad, tvOS, visionOS (.ipa), and decrypted macOS (.pkg) packages from any App Store region.\n• Version History & Downgrades — Browse archived App Store build IDs, resolve version numbers and release dates, and download older releases without iTunes or a PC.\n• Purchased & Delisted Library — Sync your Apple ID's owned apps (including delisted titles) across mobile and Mac storefronts and redownload anytime.\n• Zero-CA On-Device Install — Install downloaded IPAs on-device in one tap without installing a root certificate, with automatic offline Local-CA fallback, TrollStore integration, and AirDrop/Share Sheet export.\n• Reliable Resumable Downloads — Concurrent streaming downloads with HTTP Range resume, automatic CDN link refresh, and persistent queues across app restarts.\n• Native iOS Experience — Adaptive iPhone & iPad UI, explicit App Store terms confirmation, built-in update checker, privacy-redacted diagnostic logs, and English / Simplified Chinese localization.\n\nGood to Know:\n• Privacy & Security — Your Apple ID credentials stay in the iOS Keychain and connect directly to Apple's servers. Open-source under the MIT License.\n• First Sign-In — Downloads ~35 MB of official Apple signing components once (verified by SHA-256) and caches them locally.\n• FairPlay DRM — All downloaded IPAs and PKGs are official App Store packages retaining standard FairPlay DRM tied to your own Apple ID.",
+        "en": "Zero JIT, no computer, and no jailbreak required — download, downgrade, and install official App Store apps directly on your iPhone or iPad.\n\nPowered by a native Rust core, SwiftUI interface, and built-in zero-JIT Unicorn-TCI engine, iPak puts a full multi-region App Store toolkit right in your pocket.\n\nKey Features:\n• Zero JIT Out of the Box — Built-in Unicorn-TCI engine runs completely on-device with no JIT activation, no StikDebug or pairing files, and no jailbreak required.\n• Multi-Account Switching — Save multiple regional Apple IDs (US, JP, CN, and more) with custom aliases and switch with one tap, without interrupting active downloads.\n• 5 Apple Platforms & 147 Storefronts — Search and download official iPhone, iPad, tvOS, visionOS (.ipa), and decrypted macOS (.pkg) packages from any App Store region.\n• Version History & Downgrades — Browse archived App Store build IDs, resolve version numbers and release dates, and download older releases without iTunes or a PC.\n• Purchased & Delisted Library — Sync your Apple ID's owned apps (including delisted titles) across mobile and Mac storefronts and redownload anytime.\n• Zero-CA On-Device Install — Install downloaded IPAs on-device in one tap without installing a root certificate, with automatic offline Local-CA fallback, TrollStore integration, and AirDrop/Share Sheet export.\n• Reliable Resumable Downloads — Concurrent streaming downloads with HTTP Range resume, automatic CDN link refresh, and persistent queues across app restarts.\n• Native iOS Experience — Adaptive iPhone & iPad UI, explicit App Store terms confirmation, built-in update checker, privacy-redacted diagnostic logs, and English / Simplified Chinese localization.\n\nGood to Know:\n• Privacy & Security — Your Apple ID credentials stay in the iOS Keychain and connect directly to Apple's servers. Open-source under the MIT License.\n• First Sign-In — Downloads ~35 MB of official Apple signing components once (verified by SHA-256) and caches them locally.\n• FairPlay DRM — All downloaded IPAs and PKGs are official App Store packages retaining standard FairPlay DRM tied to your own Apple ID.",
+        "zh-hans": "免 JIT、无需电脑、免越狱 — 直接在 iPhone 或 iPad 上搜索、降级并安装官方 App Store 应用。\n\niPak 采用原生 Rust 核心、SwiftUI 界面与内置免 JIT Unicorn-TCI 引擎，将跨区 App Store 下载、历史版本降级与原地安装装进口袋。\n\n核心功能：\n• 免 JIT 开箱即用 — 内置 Unicorn-TCI 引擎全本地运行，无需激活 JIT、无需 StikDebug 或配对文件，也无需越狱。\n• 多账号秒切 — 支持保存多个国家/地区的 Apple ID（如美区、日区、国区）并自定义别名，一键切换账号且不中断后台下载。\n• 5 大平台与 147 个地区 — 自由切换全球 App Store 商店区，下载 iPhone、iPad、tvOS、visionOS（.ipa）以及完整解密的 macOS（.pkg）官方安装包。\n• 历史版本与降级 — 无需 iTunes 或电脑，直接拉取应用历史 Build ID、解析版本号与发布日期并下载旧版本。\n• 已购与下架资料库 — 同步当前 Apple ID 名下全部已购应用（包含已下架应用），跨设备平台随时检索与重新下载。\n• 免证书原地安装 — 支持免装根证书一键 OTA 直装已下载的 IPA，断网自动回退本地 CA 离线安装，同时兼容 TrollStore 与隔空投送 / 系统分享导出。\n• 断点续传与持久队列 — 支持多任务流式并发下载、HTTP Range 断点续传、CDN 链接自动刷新及重启后断点恢复。\n• 原生 iOS 体验 — 自适应 iPhone 与 iPad 布局、App Store 条款确认、内置版本更新检测、隐私脱敏诊断日志与中英双语界面。\n\n使用说明：\n• 隐私与开源 — 账号凭据仅保存在本机 iOS 钥匙串并直连 Apple 服务器，项目基于 MIT 协议完全开源。\n• 首次登录缓存 — 首次登录会一次性下载约 35 MB Apple 签名组件（SHA-256 校验）并缓存于本地。\n• 官方 FairPlay DRM — 所有下载的 IPA / PKG 均为绑定您本人 Apple ID 的官方正版安装包，保留完整 FairPlay 签名保护。",
+        "zh": "免 JIT、无需电脑、免越狱 — 直接在 iPhone 或 iPad 上搜索、降级并安装官方 App Store 应用。\n\niPak 采用原生 Rust 核心、SwiftUI 界面与内置免 JIT Unicorn-TCI 引擎，将跨区 App Store 下载、历史版本降级与原地安装装进口袋。\n\n核心功能：\n• 免 JIT 开箱即用 — 内置 Unicorn-TCI 引擎全本地运行，无需激活 JIT、无需 StikDebug 或配对文件，也无需越狱。\n• 多账号秒切 — 支持保存多个国家/地区的 Apple ID（如美区、日区、国区）并自定义别名，一键切换账号且不中断后台下载。\n• 5 大平台与 147 个地区 — 自由切换全球 App Store 商店区，下载 iPhone、iPad、tvOS、visionOS（.ipa）以及完整解密的 macOS（.pkg）官方安装包。\n• 历史版本与降级 — 无需 iTunes 或电脑，直接拉取应用历史 Build ID、解析版本号与发布日期并下载旧版本。\n• 已购与下架资料库 — 同步当前 Apple ID 名下全部已购应用（包含已下架应用），跨设备平台随时检索与重新下载。\n• 免证书原地安装 — 支持免装根证书一键 OTA 直装已下载的 IPA，断网自动回退本地 CA 离线安装，同时兼容 TrollStore 与隔空投送 / 系统分享导出。\n• 断点续传与持久队列 — 支持多任务流式并发下载、HTTP Range 断点续传、CDN 链接自动刷新及重启后断点恢复。\n• 原生 iOS 体验 — 自适应 iPhone 与 iPad 布局、App Store 条款确认、内置版本更新检测、隐私脱敏诊断日志与中英双语界面。\n\n使用说明：\n• 隐私与开源 — 账号凭据仅保存在本机 iOS 钥匙串并直连 Apple 服务器，项目基于 MIT 协议完全开源。\n• 首次登录缓存 — 首次登录会一次性下载约 35 MB Apple 签名组件（SHA-256 校验）并缓存于本地。\n• 官方 FairPlay DRM — 所有下载的 IPA / PKG 均为绑定您本人 Apple ID 的官方正版安装包，保留完整 FairPlay 签名保护。"
+      },
+      "iconURL": "https://ipak.app/altstore/icon.png",
+      "tintColor": "1A73ED",
+      "category": "utilities",
+      "beta": false,
+      "screenshots": {
+        "iphone": [
+          {
+            "imageURL": "https://ipak.app/altstore/iphone/01-search.png",
+            "width": 1206,
+            "height": 2622
+          },
+          {
+            "imageURL": "https://ipak.app/altstore/iphone/02-version-history.png",
+            "width": 1206,
+            "height": 2622
+          },
+          {
+            "imageURL": "https://ipak.app/altstore/iphone/03-downloads-ota.png",
+            "width": 1206,
+            "height": 2622
+          },
+          {
+            "imageURL": "https://ipak.app/altstore/iphone/04-library.png",
+            "width": 1206,
+            "height": 2622
+          },
+          {
+            "imageURL": "https://ipak.app/altstore/iphone/05-accounts.png",
+            "width": 1206,
+            "height": 2622
+          }
+        ],
+        "ipad": [
+          {
+            "imageURL": "https://ipak.app/altstore/ipad/01-search.png",
+            "width": 2064,
+            "height": 2752
+          },
+          {
+            "imageURL": "https://ipak.app/altstore/ipad/02-version-history.png",
+            "width": 2064,
+            "height": 2752
+          },
+          {
+            "imageURL": "https://ipak.app/altstore/ipad/03-downloads-ota.png",
+            "width": 2064,
+            "height": 2752
+          },
+          {
+            "imageURL": "https://ipak.app/altstore/ipad/04-library.png",
+            "width": 2064,
+            "height": 2752
+          },
+          {
+            "imageURL": "https://ipak.app/altstore/ipad/05-accounts.png",
+            "width": 2064,
+            "height": 2752
+          }
+        ]
+      },
+      "screenshotURLs": [
+        "https://ipak.app/altstore/iphone/01-search.png",
+        "https://ipak.app/altstore/iphone/02-version-history.png",
+        "https://ipak.app/altstore/iphone/03-downloads-ota.png",
+        "https://ipak.app/altstore/iphone/04-library.png",
+        "https://ipak.app/altstore/iphone/05-accounts.png"
+      ],
+      "version": "0.5.2",
+      "versionDate": "2026-12-31T18:16:39Z",
+      "versionDescription": "iPak 0.5.2",
+      "downloadURL": "https://ipak.app/downloads/v0.5.2/ipak-ios.ipa",
+      "size": 5991787,
+      "versions": [
+        {
+          "version": "0.5.2",
+          "buildVersion": "1",
+          "date": "2026-12-31T18:16:39Z",
+          "localizedDescription": "iPak 0.5.2",
+          "downloadURL": "https://ipak.app/downloads/v0.5.2/ipak-ios.ipa",
+          "size": 5991787,
+          "minOSVersion": "15.0",
+          "sha256": "0b4b82cfb84c7299a534709f9cb96c31401f6ba70718174924e59383e28636ed"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Used only as an offline fallback on iOS 15–16 to resolve the on-device loopback OTA server."
+        }
+      }
+    },
+    {
       "name": "LiveContainer Ultimate-ThemeMod",
       "bundleIdentifier": "com.kdt.livecontainer",
       "developerName": "123huaiyy",
