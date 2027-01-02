@@ -1,4 +1,4 @@
-#!name = 可莉资源浏览器
+#!name = 可莉资源浏览
 #!desc = 访问：绕过浏览器访问 WAF 拦截，通过修改请求和响应头适配特定客户端需求
 #!openUrl = https://hub.kelee.one
 #!author = yaowuliu
@@ -11,8 +11,8 @@
 #!type = normal
 
 [Script]
-request if ${url} ~= /^https:\/\/([a-z0-9-]+\.)?kelee\.one/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/KeLee.js?v=20261231c") with tag="可莉资源浏览器请求", timeout=10
-response if ${url} ~= /^https:\/\/([a-z0-9-]+\.)?kelee\.one/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/KeLee.js?v=20261231c") with tag="可莉资源浏览器响应", timeout=10, requires_body=false
+request if ${url} ~= /^https:\/\/([a-z0-9-]+\.)?kelee\.one/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/KeLee.js?v=20261231c") with tag="可莉资源浏览请求", timeout=10
+response if ${url} ~= /^https:\/\/([a-z0-9-]+\.)?kelee\.one/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/KeLee.js?v=20261231c") with tag="可莉资源浏览响应", timeout=10, requires_body=false
 
 [Mitm]
 hostname = kelee.one, *.kelee.one
