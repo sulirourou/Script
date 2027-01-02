@@ -39,7 +39,8 @@ export default async function (ctx) {
     "globalThis.__cu_ds = ds; globalThis.__cu_title = title; return buildDash(family, title, ds);");
   const fn = new Function(code.replace(/export\s+default\s+/, "return ") )();
   const __view = await fn(ectx);
-  return __withCards(__rebuildMobileLayout(__view, globalThis.__cu_ds, globalThis.__cu_title) || __recolorView(__view));
+  const __mds = __feedMobileDs(globalThis.__cu_ds, ectx);
+  return __withCards(__mds ? __m_buildLarge(globalThis.__cu_title || '中国联通', __mds, false, ectx) : __recolorView(__view));
 }
 
 // 桌面小组件结构化卡片：从面板视图文字中提取 标签/数值 对
@@ -112,42 +113,6 @@ function __shrinkView(n) {
   return n;
 }
 
-// ===== 按中国移动 buildLarge 版式重建（尺寸/颜色照抄移动，ye 2027-01-02）=====
-const __TXT = { light: '#000000', dark: '#FFFFFF' };
-const __SUB = { light: '#1B7FA8', dark: '#5AC8FA' }; // 标签蓝，同移动/电信截图
-const __GLASS = { light: '#FFFFFFA6', dark: '#FFFFFF1A' };
-function __t(text, size, weight, color, extra) {
-  return Object.assign({ type: 'text', text: String(text), font: { size, weight: weight || 'regular' }, textColor: color || __TXT, maxLines: 1, minScale: 0.6 }, extra || {});
-}
-function __glass(children, extra) {
-  return Object.assign({ type: 'stack', direction: 'column', alignItems: 'start', gap: 6, padding: 12, borderRadius: 22, backgroundColor: __GLASS, children }, extra || {});
-}
-function __gaugeSvg(pct, color, w) {
-  const stroke = 12, r = (w - stroke) / 2, cx = w / 2, cy = w / 2, h = w / 2 + stroke / 2;
-  const p = Math.max(0, Math.min(1, Number(pct) || 0));
-  const pt = a => [(cx - r * Math.cos(a)).toFixed(2), (cy - r * Math.sin(a)).toFixed(2)];
-  const [x0, y0] = pt(0), [x1, y1] = pt(Math.PI), [xp, yp] = pt(Math.PI * p);
-  let body = `<path d='M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1}' fill='none' stroke='${color}' stroke-opacity='0.22' stroke-width='${stroke}' stroke-linecap='round'/>`;
-  if (p > 0.005) body += `<path d='M ${x0} ${y0} A ${r} ${r} 0 0 1 ${xp} ${yp}' fill='none' stroke='${color}' stroke-width='${stroke}' stroke-linecap='round'/>`;
-  return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'>${body}</svg>`);
-}
-function __gaugeCard(icon, color, title, number, unit, pct) {
-  const gw = 62;
-  return __glass([
-    { type: 'stack', direction: 'row', alignItems: 'center', gap: 3, children: [
-      { type: 'image', src: `sf-symbol:${icon}`, width: 10, height: 10, color },
-      __t(title, 9, 'medium', __SUB, { minScale: 1 }),
-    ]},
-    { type: 'stack', direction: 'column', alignItems: 'center', gap: -3, children: [
-      { type: 'image', src: __gaugeSvg(pct, color, 64), width: gw, height: Math.round(gw * 38 / 64) },
-      __t(`${Math.round((Number(pct) || 0) * 100)}%`, 9, 'bold', color, { minScale: 1 }),
-    ]},
-    { type: 'stack', direction: 'row', alignItems: 'end', gap: 2, children: [
-      __t(number, 18, 'bold', __TXT, { minScale: 0.7 }),
-      __t(unit || '', 9, 'semibold', __SUB, { minScale: 1 }),
-    ]},
-  ], { flex: 1, alignItems: 'center', gap: 2, padding: [7, 4], borderRadius: 16 });
-}
 function __fmtKB(kb) {
   const n = Number(kb);
   if (!Number.isFinite(n)) return { number: '--', unit: 'GB' };
@@ -155,9 +120,113 @@ function __fmtKB(kb) {
   if (n >= 1024) return { number: (n / 1024).toFixed(2), unit: 'MB' };
   return { number: n.toFixed(2), unit: 'KB' };
 }
+// ===== 中国移动 buildLarge 界面代码整段搬运（ye 2027-01-02：直接套移动/电信 UI，不手改）=====
+// 仅改动：存储键 cm_->cu_、第二卡标签/值由联通数据喂入、今日流量伪 otherFlow 不计入总量、标题 meta 附凭据保持。
+const __m_C_FEE = '#FF9F0A';
+const __m_C_FLOW = '#0A84FF';
+const __m_C_OTHER = '#64D2FF';
+const __m_C_VOICE = '#30D158';
+const __m_WARN = '#FF453A';
+const __m_TXT = { light: '#000000', dark: '#FFFFFF' };
+const __m_SUB = { light: '#3C3C4399', dark: '#EBEBF599' };
+const __m_GLASS = { light: '#FFFFFFA6', dark: '#FFFFFF1A' };
 
-function __sparkSvg(values, color, w, h) {
-  const vals = values && values.length ? values : [null,null,null,null,null,null,null];
+
+
+function __m_bg() {
+  return {
+    type: 'linear',
+    colors: [{ light: '#EAF3FF', dark: '#0B1A33' }, { light: '#F4F0FF', dark: '#120B24' }, { light: '#E9FBF3', dark: '#03140F' }],
+    stops: [0, 0.55, 1],
+    startPoint: { x: 0, y: 0 },
+    endPoint: { x: 1, y: 1 },
+  };
+}
+
+function __m_pad2(n) { return n < 10 ? `0${n}` : `${n}`; }
+
+function __m_fmtTime(ts) {
+  const d = new Date(ts);
+  return `${__m_pad2(d.getMonth() + 1)}-${__m_pad2(d.getDate())} ${__m_pad2(d.getHours())}:${__m_pad2(d.getMinutes())}`;
+}
+
+function __m_toMB(d) {
+  const n = parseFloat(d && d.number);
+  if (!Number.isFinite(n)) return null;
+  return d.unit === 'GB' ? n * 1024 : n;
+}
+
+function __m_fmtMB(mb) {
+  if (mb == null || !Number.isFinite(mb)) return '--';
+  return mb >= 1024 ? `${(mb / 1024).toFixed(2)} GB` : `${mb.toFixed(0)} MB`;
+}
+
+function __m_insights(ctx, ds) {
+  const now = new Date();
+  const dayKey = `${now.getFullYear()}-${__m_pad2(now.getMonth() + 1)}-${__m_pad2(now.getDate())}`;
+  const dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const daysLeft = dim - now.getDate() + 1;
+  // 按 通用 + 其他流量 合计剩余统计
+  const _g = __m_toMB(ds.flow), _o = ds.otherFlow && ds.otherFlow.countInTotal ? __m_toMB(ds.otherFlow) : null;
+  const flowMB = ctx.env.CM_SHOW_USED_FLOW === 'true' ? null
+    : (_g == null && _o == null ? null : (_g || 0) + (_o || 0));
+  let todayMB = null;
+  if (flowMB != null) {
+    let snap = null;
+    try { snap = ctx.storage.getJSON('cu_day_snap'); } catch (e) {}
+    // 新的一天，或流量变多（加油包/月初重置）→ 重新记起点
+    if (!snap || snap.date !== dayKey || flowMB > snap.start + 100) {
+      snap = { date: dayKey, start: flowMB };
+      try { ctx.storage.setJSON('cu_day_snap', snap); } catch (e) {}
+    }
+    todayMB = Math.max(0, snap.start - flowMB);
+  }
+  // 近 7 天每日用量历史（旧 → 今天）
+  const hist = [];
+  if (todayMB != null) {
+    let h = {};
+    try { h = ctx.storage.getJSON('cu_hist') || {}; } catch (e) {}
+    h[dayKey] = todayMB;
+    const keep = {};
+    for (let i = 7; i >= 0; i--) {
+      const d = new Date(now.getTime() - i * 86400000);
+      const k = `${d.getFullYear()}-${__m_pad2(d.getMonth() + 1)}-${__m_pad2(d.getDate())}`;
+      if (h[k] != null) keep[k] = h[k];
+      if (i <= 6) hist.push(h[k] == null ? null : h[k]);
+    }
+    try { ctx.storage.setJSON('cu_hist', keep); } catch (e) {}
+  }
+  // 按近 6 天（不含今天）平均用量预测
+  let forecast = { text: '用量统计中…', color: __m_SUB };
+  if (flowMB != null) {
+    const past = hist.slice(0, 6).filter(v => v != null && v > 0);
+    const vals = past.length ? past : (todayMB > 0 ? [todayMB] : []);
+    if (vals.length) {
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const days = Math.floor(flowMB / avg);
+      forecast = days >= daysLeft
+        ? { text: days > 999 ? '按近期速度 充足' : `预计够用 ${days} 天`, color: __m_C_VOICE }
+        : { text: `约 ${days} 天用完 · 早于月底`, color: __m_C_FEE };
+    } else {
+      // 无用量记录（WiFi 为主/今日未用）：别一直停在「用量统计中…」
+      forecast = flowMB / daysLeft >= 512
+        ? { text: '暂无用量 · 流量充足', color: __m_C_VOICE }
+        : { text: '暂无用量记录', color: __m_SUB };
+    }
+  }
+  return {
+    hist,
+    forecast,
+    daysLeft,
+    monthPct: (now.getDate() - 1 + now.getHours() / 24) / dim,
+    todayMB,
+    dailyMB: flowMB != null ? flowMB / daysLeft : null,
+    lowFee: (() => { const n = parseFloat(ds.fee.number); return Number.isFinite(n) && n < 10; })(),
+  };
+}
+
+function __m_sparkSvg(values, color, w, h) {
+  const vals = values && values.length ? values : [null, null, null, null, null, null, null];
   const n = vals.length, gap = 3, bw = (w - gap * (n - 1)) / n;
   const max = Math.max(1, ...vals.map(v => v || 0));
   let body = '';
@@ -168,107 +237,196 @@ function __sparkSvg(values, color, w, h) {
   });
   return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'>${body}</svg>`);
 }
-function __pad2(n) { return String(n).padStart(2, '0'); }
-function __header(title, ds) {
-  const d = ds.updatedAt ? new Date(Number(ds.updatedAt)) : new Date();
-  const meta = `更新 ${__pad2(d.getMonth() + 1)}-${__pad2(d.getDate())} ${__pad2(d.getHours())}:${__pad2(d.getMinutes())}` +
-    (ds.captureDuration ? ` · 凭据保持 ${ds.captureDuration}` : '');
-  return { type: 'stack', direction: 'row', alignItems: 'center', gap: 4, children: [
-    { type: 'image', src: 'sf-symbol:antenna.radiowaves.left.and.right', width: 12, height: 12, color: '#0A84FF' },
-    __t(title || '中国联通', 'footnote', 'semibold', __TXT),
-    { type: 'spacer' },
-    __t(meta, 10, 'regular', __SUB, { minScale: 1 }),
-  ]};
+
+function __m_gaugeSvg(pct, color, w) {
+  const stroke = 12, r = (w - stroke) / 2, cx = w / 2, cy = w / 2, h = w / 2 + stroke / 2;
+  const p = Math.max(0, Math.min(1, Number(pct) || 0));
+  const pt = a => [(cx - r * Math.cos(a)).toFixed(2), (cy - r * Math.sin(a)).toFixed(2)];
+  const [x0, y0] = pt(0), [x1, y1] = pt(Math.PI), [xp, yp] = pt(Math.PI * p);
+  let body = `<path d='M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1}' fill='none' stroke='${color}' stroke-opacity='0.22' stroke-width='${stroke}' stroke-linecap='round'/>`;
+  if (p > 0.005) body += `<path d='M ${x0} ${y0} A ${r} ${r} 0 0 1 ${xp} ${yp}' fill='none' stroke='${color}' stroke-width='${stroke}' stroke-linecap='round'/>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'>${body}</svg>`);
 }
-function __rebuildMobileLayout(view, ds, title) {
+
+function __m_t(text, size, weight, color, extra) {
+  return Object.assign({ type: 'text', text: String(text), font: { size, weight: weight || 'regular' }, textColor: color || __m_TXT, maxLines: 1, minScale: 0.6 }, extra || {});
+}
+
+function __m_header(title, ds, fromCache) {
+  return {
+    type: 'stack', direction: 'row', alignItems: 'center', gap: 4,
+    children: [
+      { type: 'image', src: 'sf-symbol:antenna.radiowaves.left.and.right', width: 12, height: 12, color: __m_C_FLOW },
+      __m_t(title, 'footnote', 'semibold'),
+      { type: 'spacer' },
+      __m_t(`${fromCache ? ((ds && ds.stale) || '缓存') + ' · ' : ''}更新 ${ds && ds.updatedAt ? __m_fmtTime(ds.updatedAt) : '--'}${ds && ds.captureDuration ? ' · 凭据保持 ' + ds.captureDuration : ''}`, 10, 'regular', __m_SUB, { minScale: 1 }),
+    ],
+  };
+}
+
+function __m_glass(children, extra) {
+  return Object.assign({ type: 'stack', direction: 'column', alignItems: 'start', gap: 6, padding: 12, borderRadius: 22, backgroundColor: __m_GLASS, children }, extra || {});
+}
+
+function __m_feeCard(ds, ins, size, extra) {
+  const low = ins.lowFee;
+  return __m_glass([
+    {
+      type: 'stack', direction: 'row', alignItems: 'center', gap: 3,
+      children: [
+        { type: 'image', src: 'sf-symbol:yensign.circle.fill', width: 10, height: 10, color: low ? __m_WARN : __m_C_FEE },
+        __m_t(low ? '话费不足' : '剩余话费', 9, 'medium', low ? __m_WARN : __m_SUB, { minScale: 1 }),
+      ],
+    },
+    { type: 'spacer' },
+    {
+      type: 'stack', direction: 'row', alignItems: 'end', gap: 1,
+      children: [__m_t('¥', 11, 'semibold', low ? __m_WARN : __m_SUB, { minScale: 1 }), __m_t(ds.fee.number, size || 22, 'bold', low ? __m_WARN : __m_TXT, { minScale: 0.6 })],
+    },
+    __m_t(`本月剩 ${ins.daysLeft} 天`, 9, 'medium', __m_SUB, { minScale: 1 }),
+    ...(extra && extra.alignItems === 'center' ? [{ type: 'spacer' }] : []),
+  ], Object.assign({ gap: 2, padding: [7, 9], borderRadius: 16 }, extra || {}));
+}
+
+function __m_gaugeCard(icon, color, d, fallbackTitle, opt) {
+  const o = opt || {};
+  const data = d || { title: fallbackTitle, number: '--', unit: '', percent: 0 };
+  const pct = data.percent > 0 ? Math.round(data.percent * 100) : 0;
+  const gw = o.gw || 46;
+  return __m_glass([
+    {
+      type: 'stack', direction: 'row', alignItems: 'center', gap: 3,
+      children: [
+        { type: 'image', src: `sf-symbol:${icon}`, width: 10, height: 10, color },
+        __m_t(o.title || data.title || fallbackTitle, 9, 'medium', __m_SUB, { minScale: 1 }),
+      ],
+    },
+    {
+      type: 'stack', direction: 'column', alignItems: 'center', gap: -3,
+      children: [
+        { type: 'image', src: __m_gaugeSvg(data.percent, color, 64), width: gw, height: Math.round(gw * 38 / 64) },
+        __m_t(`${pct}%`, 9, 'bold', color, { minScale: 1 }),
+      ],
+    },
+    {
+      type: 'stack', direction: 'row', alignItems: 'end', gap: 2,
+      children: [
+        __m_t(data.number, o.numSize || 15, 'bold', __m_TXT, { minScale: 0.7 }),
+        __m_t(data.unit || '', 9, 'semibold', __m_SUB, { minScale: 1 }),
+      ],
+    },
+  ], { flex: 1, alignItems: 'center', gap: 2, padding: [7, 4], borderRadius: 16, ...(o.height ? { height: o.height } : {}) });
+}
+
+function __m_refresh30() { return new Date(Date.now() + 30 * 60 * 1000).toISOString(); }
+
+function __m_buildLarge(title, ds, fromCache, ctx) {
+  const ins = __m_insights(ctx, ds);
+  const masked = ds.secondValue || '--';
+  const labels = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(Date.now() - i * 86400000); labels.push(i === 0 ? '今' : `${d.getDate()}`); }
+  return {
+    type: 'widget', padding: 14, gap: 9, backgroundGradient: __m_bg(), refreshAfter: __m_refresh30(),
+    children: [
+      __m_header(title, ds, fromCache),
+      {
+        type: 'stack', direction: 'row', alignItems: 'center', gap: 8,
+        children: [
+          __m_feeCard(ds, ins, 30, { flex: 1, height: 74, padding: [9, 12] }),
+          __m_glass([
+            __m_t(ds.secondLabel || '当前号码', 9, 'medium', __m_SUB, { minScale: 1 }),
+            __m_t(masked, 13, 'semibold', __m_TXT, { minScale: 0.7 }),
+            { type: 'spacer' },
+            __m_t(ins.forecast.text, 10, 'semibold', ins.forecast.color, { minScale: 0.7 }),
+          ], { flex: 1, height: 74, gap: 2, padding: [9, 12], borderRadius: 16 }),
+        ],
+      },
+      {
+        type: 'stack', direction: 'row', alignItems: 'center', gap: 8,
+        children: [
+          __m_gaugeCard('wifi', __m_C_FLOW, ds.flow, '剩余流量', { gw: 62, numSize: 18 }),
+          __m_gaugeCard('globe.asia.australia.fill', __m_C_OTHER, ds.otherFlow, '其他流量', { gw: 62, numSize: 18 }),
+          __m_gaugeCard('phone.fill', __m_C_VOICE, ds.voice, '剩余语音', { gw: 62, numSize: 18 }),
+        ],
+      },
+      __m_glass([
+        {
+          type: 'stack', direction: 'row', alignItems: 'center', gap: 4,
+          children: [
+            { type: 'image', src: 'sf-symbol:chart.bar.fill', width: 10, height: 10, color: __m_C_FLOW },
+            __m_t('近 7 天流量', 10, 'semibold', __m_TXT, { minScale: 1 }),
+            { type: 'spacer' },
+            __m_t(`今日 ${__m_fmtMB(ins.todayMB)} · 日均可用 ${__m_fmtMB(ins.dailyMB)}`, 9, 'medium', __m_SUB, { minScale: 0.8 }),
+          ],
+        },
+        { type: 'image', src: __m_sparkSvg(ins.hist, __m_C_FLOW, 290, 40), width: 290, height: 40 },
+        {
+          type: 'stack', direction: 'row', alignItems: 'center', gap: 0,
+          children: labels.map(l => ({ type: 'stack', direction: 'row', flex: 1, children: [{ type: 'spacer' }, __m_t(l, 8, 'medium', __m_SUB, { minScale: 1 }), { type: 'spacer' }] })),
+        },
+      ], { gap: 5, padding: [9, 12], borderRadius: 16 }),
+      { type: 'spacer' },
+      ...(ds.planDebug ? [__m_t(ds.planDebug, 'caption2', 'regular', __m_SUB, { maxLines: 3 })] : []),
+    ],
+  };
+}
+
+// 联通数据 -> 移动 ds 结构，界面走上面整段搬运的 buildLarge
+function __feedMobileDs(ds, ectx) {
   try {
-    if (!view || !ds || !ds.fee || !ds.plan) return null;
+    if (!ds || !ds.fee || !ds.plan) return null;
     const now = new Date();
-    const daysLeft = Math.max(1, new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1);
     const remainKB = ds.plan.remain != null ? Number(ds.plan.remain) : null;
     const remain = __fmtKB(remainKB);
     const flowPct = ds.plan.percent != null ? Math.max(0, Math.min(1, 1 - Number(ds.plan.percent))) : 0;
-    // 今日用量：历史采样今日首尾差
-    let todayKB = null;
     const hist = (ds.history || []).filter(x => Number.isFinite(Number(x.ts))).sort((a, b) => a.ts - b.ts);
     const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const before = hist.filter(x => Number(x.ts) < startOfDay);
     const todayPts = hist.filter(x => Number(x.ts) >= startOfDay);
+    let todayKB = null;
     if (todayPts.length) {
       const base = before.length ? Number(before[before.length - 1].flowKB) : Number(todayPts[0].flowKB);
       todayKB = Math.max(0, base - Number(todayPts[todayPts.length - 1].flowKB));
     }
-    const today = todayKB != null ? __fmtKB(todayKB) : null;
+    const daysLeft = Math.max(1, new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1);
     const dailyKB = remainKB != null ? remainKB / daysLeft : null;
-    const daily = dailyKB != null ? __fmtKB(dailyKB) : null;
-    // 近 7 天每日用量（同移动 sparkSvg 口径：当日首尾剩余差）
-    const dayUsage = [];
-    for (let i = 6; i >= 0; i--) {
-      const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i).getTime();
-      const d1 = d0 + 86400000;
-      const pts = hist.filter(x => Number(x.ts) >= d0 && Number(x.ts) < d1);
-      if (!pts.length) { dayUsage.push(i === 0 && todayKB != null ? todayKB / 1024 : null); continue; }
-      const prev = hist.filter(x => Number(x.ts) < d0);
-      const base = prev.length ? Number(prev[prev.length - 1].flowKB) : Number(pts[0].flowKB);
-      dayUsage.push(Math.max(0, base - Number(pts[pts.length - 1].flowKB)) / 1024);
-    }
-    const dayLabels = [];
-    for (let i = 6; i >= 0; i--) { const d = new Date(now.getTime() - i * 86400000); dayLabels.push(i === 0 ? '今' : `${d.getDate()}`); }
-    let forecast;
-    if (remainKB != null && todayKB > 0) {
-      const days = Math.floor(remainKB / todayKB);
-      forecast = days > 999 ? '按近期速度 充足' : `预计够用 ${days} 天`;
-    } else {
-      forecast = dailyKB != null && dailyKB >= 512 * 1024 ? '暂无用量 · 流量充足' : '暂无用量记录';
-    }
+    const today = todayKB != null ? __fmtKB(todayKB) : null;
+    const otherFlow = ds.directional && ds.directional.remain
+      ? { title: '定向流量', number: ds.directional.remain.number, unit: ds.directional.remain.unit, percent: ds.directionalPct || 0, countInTotal: false }
+      : { title: '今日流量', number: today ? today.number : '--', unit: today ? today.unit : '', percent: dailyKB && todayKB ? Math.min(1, todayKB / dailyKB) : 0, countInTotal: false };
     const voicePct = ds.plan.voiceTotal
       ? Math.max(0, Math.min(1, (Number(ds.plan.voiceTotal) - Number(ds.plan.voiceUsed || 0)) / Number(ds.plan.voiceTotal)))
       : (Number(ds.voice && ds.voice.number) > 0 ? 1 : 0);
-    const mid = ds.directional && ds.directional.remain
-      ? __gaugeCard('globe.asia.australia.fill', '#64D2FF', '定向流量', ds.directional.remain.number, ds.directional.remain.unit, ds.directionalPct || 0)
-      : __gaugeCard('chart.bar.fill', '#64D2FF', '今日流量', today ? today.number : '--', today ? today.unit : '', dailyKB && todayKB ? Math.min(1, todayKB / dailyKB) : 0);
+    // 用联通历史采样给移动 insights 的快照/近7天播种，今日用量才准
+    const flowMB = remainKB != null ? remainKB / 1024 : null;
+    if (flowMB != null && todayKB != null) {
+      const dayKey = `${now.getFullYear()}-${__m_pad2(now.getMonth() + 1)}-${__m_pad2(now.getDate())}`;
+      let snap = null;
+      try { snap = ectx.storage.getJSON('cu_day_snap'); } catch (e) {}
+      if (!snap || snap.date !== dayKey || snap.start < flowMB) {
+        try { ectx.storage.setJSON('cu_day_snap', { date: dayKey, start: flowMB + todayKB / 1024 }); } catch (e) {}
+      }
+      const h = {};
+      for (let i = 6; i >= 1; i--) {
+        const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i).getTime();
+        const pts = hist.filter(x => Number(x.ts) >= d0 && Number(x.ts) < d0 + 86400000);
+        if (!pts.length) continue;
+        const prev = hist.filter(x => Number(x.ts) < d0);
+        const base = prev.length ? Number(prev[prev.length - 1].flowKB) : Number(pts[0].flowKB);
+        const d = new Date(d0);
+        h[`${d.getFullYear()}-${__m_pad2(d.getMonth() + 1)}-${__m_pad2(d.getDate())}`] = Math.max(0, base - Number(pts[pts.length - 1].flowKB)) / 1024;
+      }
+      try { ectx.storage.setJSON('cu_hist', h); } catch (e) {}
+    }
     return {
-      type: 'widget', padding: 14, gap: 9, backgroundColor: '#00000000',
-      refreshAfter: view.refreshAfter,
-      children: [
-        __header(title, ds),
-        { type: 'stack', direction: 'row', alignItems: 'center', gap: 8, children: [
-          __glass([
-            { type: 'stack', direction: 'row', alignItems: 'center', gap: 3, children: [
-              { type: 'image', src: 'sf-symbol:yensign.circle.fill', width: 10, height: 10, color: '#FF9F0A' },
-              __t('剩余话费', 9, 'medium', __SUB, { minScale: 1 }),
-            ]},
-            { type: 'spacer' },
-            { type: 'stack', direction: 'row', alignItems: 'end', gap: 1, children: [
-              __t('¥', 11, 'semibold', __SUB, { minScale: 1 }),
-              __t(ds.fee.number, 30, 'bold', __TXT, { minScale: 0.6 }),
-            ]},
-            __t(`本月剩 ${daysLeft} 天`, 9, 'medium', __SUB, { minScale: 1 }),
-          ], { flex: 1, height: 74, gap: 2, padding: [9, 12], borderRadius: 16 }),
-          __glass([
-            __t('当前套餐', 9, 'medium', __SUB, { minScale: 1 }),
-            __t(ds.packageName || '中国联通', 13, 'semibold', __TXT, { minScale: 0.7 }),
-            { type: 'spacer' },
-            __t(forecast, 10, 'semibold', '#30D158', { minScale: 0.7 }),
-          ], { flex: 1, height: 74, gap: 2, padding: [9, 12], borderRadius: 16 }),
-        ]},
-        { type: 'stack', direction: 'row', alignItems: 'center', gap: 8, children: [
-          __gaugeCard('wifi', '#0A84FF', '剩余流量', remain.number, remain.unit, flowPct),
-          mid,
-          __gaugeCard('phone.fill', '#30D158', '剩余语音', ds.voice ? ds.voice.number : '--', ds.voice ? ds.voice.unit : '', voicePct),
-        ]},
-        __glass([
-          { type: 'stack', direction: 'row', alignItems: 'center', gap: 4, children: [
-            { type: 'image', src: 'sf-symbol:chart.bar.fill', width: 10, height: 10, color: '#0A84FF' },
-            __t('近 7 天流量', 10, 'semibold', __TXT, { minScale: 1 }),
-            { type: 'spacer' },
-            __t(`今日 ${today ? today.number + ' ' + today.unit : '--'} · 日均可用 ${daily ? daily.number + ' ' + daily.unit : '--'}`, 9, 'medium', __SUB, { minScale: 0.8 }),
-          ]},
-          { type: 'image', src: __sparkSvg(dayUsage, '#0A84FF', 290, 40), width: 290, height: 40 },
-          { type: 'stack', direction: 'row', alignItems: 'center', gap: 0,
-            children: dayLabels.map(l => ({ type: 'stack', direction: 'row', flex: 1, children: [{ type: 'spacer' }, __t(l, 8, 'medium', __SUB, { minScale: 1 }), { type: 'spacer' }] })) },
-        ], { gap: 5, padding: [9, 12], borderRadius: 16 }),
-      ],
+      fee: ds.fee,
+      flow: { title: '剩余流量', number: remain.number, unit: remain.unit, percent: flowPct },
+      otherFlow,
+      voice: { title: '剩余语音', number: ds.voice ? ds.voice.number : '--', unit: ds.voice ? ds.voice.unit : '', percent: voicePct },
+      updatedAt: ds.updatedAt || Date.now(),
+      captureDuration: ds.captureDuration,
+      secondLabel: '当前套餐',
+      secondValue: ds.packageName || '中国联通',
     };
   } catch (e) { return null; }
 }
