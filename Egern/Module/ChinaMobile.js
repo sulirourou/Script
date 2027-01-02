@@ -1067,12 +1067,12 @@ function insights(ctx, ds) {
       const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
       const days = Math.floor(flowMB / avg);
       forecast = days >= daysLeft
-        ? { text: days > 999 ? '按近期速度 充足' : `预计够用 ${days} 天 ✓`, color: C_VOICE }
+        ? { text: days > 999 ? '按近期速度 充足' : `预计够用 ${days} 天`, color: C_VOICE }
         : { text: `约 ${days} 天用完 · 早于月底`, color: C_FEE };
     } else {
       // 无用量记录（WiFi 为主/今日未用）：别一直停在「用量统计中…」
       forecast = flowMB / daysLeft >= 512
-        ? { text: '暂无用量 · 流量充足 ✓', color: C_VOICE }
+        ? { text: '暂无用量 · 流量充足', color: C_VOICE }
         : { text: '暂无用量记录', color: SUB };
     }
   }
