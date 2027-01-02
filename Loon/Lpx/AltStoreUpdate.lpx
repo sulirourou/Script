@@ -1,0 +1,18 @@
+#!name = AltStore源更新
+#!desc = 工具：手动运行触发 GitHub Actions 立即更新 AltStore 源，参数里填 GitHub Token（v1.0）
+#!openUrl = https://github.com/sulirourou/Script/actions
+#!author = Muse
+#!homepage = https://github.com/sulirourou/Script/blob/main/Loon/Lpx/AltStoreUpdate.lpx
+#!icon = https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
+#!source = ca7d385bb35a9d0704d3dfe980976ee65445ab44610d5363d7730c41f26a9c7b
+#!system = iOS,iPadOS,tvOS,macOS
+#!date = 2027-01-02 21:49
+#!tag = 工具,AltStore源更新
+#!type = normal
+
+[Argument]
+token = input,"",tag=GitHub Token,desc=只存本机；fine-grained token，仅 Script 仓库 Actions 读写权限
+runTime = input,"0 0 29 2 *",tag=定时（勿改）,desc=默认不自动运行，只手动运行触发
+
+[Script]
+cron ${runTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/AltStoreUpdate.js?v=20270102a") with tag="AltStore源更新", timeout=60, argument="${token}"
