@@ -1,0 +1,21 @@
+#!name = 插件模块跳转
+#!desc = 跳转：可莉插件中心与 Surge 模块页的安装按钮跳转到 Reka，如不生效清理浏览器缓存即可
+#!openUrl = https://hub.kelee.one
+#!author = IBL3ND
+#!homepage = https://github.com/IBL3ND/module
+#!icon = https://iili.io/BDPVJ1I.png
+#!source = e38d6c86ce3212124e30b4391ad2b889b14a481634c4f5558d49c5dc410cbd68
+#!system = iOS,iPadOS,tvOS,macOS
+#!date = 2027-01-02
+#!tag = 工具,插件模块跳转
+#!type = normal
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/((pluginhub|hub)\.kelee\.one|surge\.qingr\.moe)\// then request.header.set("Accept-Encoding", "identity")
+request if ${url} ~= /^https:\/\/(pluginhub|hub)\.kelee\.one\/(?!.*\.(?:woff2?|ttf|otf|eot|css|js|mjs|png|jpe?g|gif|svg|ico|webp|avif)(?:\?.*)?$)/ then request.header.del(["If-None-Match", "If-Modified-Since"])
+request if ${url} ~= /^https:\/\/surge\.qingr\.moe\// then request.header.del(["If-None-Match", "If-Modified-Since"])
+response if ${url} ~= /^https:\/\/(pluginhub|hub)\.kelee\.one\/(?!.*\.(?:woff2?|ttf|otf|eot|css|js|mjs|png|jpe?g|gif|svg|ico|webp|avif)(?:\?.*)?$)/ then response.body.replace([/loon:\/\/import\?plugin=/, /egern:\/\/\/modules\/new\?url=/], ["reka://install-module?url=", "reka://install-module?url="])
+response if ${url} ~= /^https:\/\/surge\.qingr\.moe\// then response.body.replace([/surge:\/\/\/install-module\?url=/, /egern:\/\/\/modules\/new\?url=/], ["reka://install-module?url=", "reka://install-module?url="])
+
+[Mitm]
+hostname = pluginhub.kelee.one, hub.kelee.one, surge.qingr.moe
