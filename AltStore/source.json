@@ -1,7 +1,7 @@
 {
-  "name": "sulirourou 源",
+  "name": "sulirourou",
   "identifier": "com.sulirourou.source",
-  "subtitle": "ye 常用的 App",
+  "subtitle": "App · 每日自动更新",
   "description": "ye 常用的侧载 App 合集，自动抓取各作者 GitHub 最新版 IPA。",
   "iconURL": "https://github.com/sulirourou.png",
   "website": "https://github.com/sulirourou/Script",
