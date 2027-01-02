@@ -1,4 +1,4 @@
-// 威锋签到 v1.1 (2027-01-02)：填了账号密码且 CK 超过 36 小时先主动登录刷新
+// 威锋签到 v1.2 (2027-01-02)：填了账号密码且 CK 超过 36 小时先主动登录刷新
 const KEY = "WeiFeng_CK";
 function notify(t, s) { console.log("威锋签到 " + t + " " + (s || "")); $notification.post("威锋签到", t, s || ""); }
 
@@ -21,7 +21,20 @@ if (typeof $request !== "undefined") {
   }
   $done({});
 } else {
-  let arg = (typeof $argument === "object" && $argument) || {}; if (typeof ctx !== "undefined" && ctx.env) { arg.username = arg.username || ctx.env.username || ctx.env.WF_USERNAME; arg.password = arg.password || ctx.env.password || ctx.env.WF_PASSWORD; } console.log("威锋ctx " + (typeof ctx) + " 账号参数 " + (arg.username ? "有" : "无")); if (typeof $argument === "string" && $argument.indexOf(",") !== -1) { const p = $argument.split(","); arg = { username: p[0], password: p.slice(1).join(",") }; }
+  // 参数解析兼容四种格式：对象 / JSON 字符串 / key=value&... / 逗号分隔（Reka legacy 传字符串，旧版只认对象读不到账号）
+  let arg = {};
+  if (typeof $argument === "object" && $argument) arg = $argument;
+  else if (typeof $argument === "string" && $argument) {
+    try { arg = JSON.parse($argument); } catch (_) {
+      if ($argument.indexOf("=") !== -1) {
+        $argument.split("&").forEach((kv) => { const i = kv.indexOf("="); if (i > 0) { try { arg[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); } catch (_) { arg[kv.slice(0, i)] = kv.slice(i + 1); } } });
+      } else if ($argument.indexOf(",") !== -1) {
+        const p = $argument.split(","); arg = { username: p[0], password: p.slice(1).join(",") };
+      }
+    }
+  }
+  if (typeof ctx !== "undefined" && ctx.env) { arg.username = arg.username || ctx.env.username || ctx.env.WF_USERNAME; arg.password = arg.password || ctx.env.password || ctx.env.WF_PASSWORD; }
+  console.log("威锋账号参数 " + (arg.username && arg.password ? "有" : "无"));
   let ck = null;
   try { ck = JSON.parse($persistentStore.read(KEY) || "null"); } catch (e) {}
   function headers() {
