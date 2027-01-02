@@ -1,0 +1,41 @@
+name: AltStore 源更新
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * *" # 每天 09:00 Asia/Shanghai
+  push:
+    paths:
+      - "AltStore/update.py"
+      - ".github/workflows/altstore-source.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: altstore-source
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓取各作耘最新版 IPA 年更新源
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 AltStore/update.py
+      - name: 有变化才提交
+        run: |
+          if git diff --quiet -- AltStore/source.json; then
+            echo "源无变化，不提交"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add AltStore/source.json
+            git commit -m "AltStore 源自动更新"
+            git push
+          fi
