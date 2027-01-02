@@ -1,3 +1,4 @@
+// 威锋签到 v1.1 (2027-01-02)：填了账号密码且 CK 超过 36 小时先主动登录刷新
 const KEY = "WeiFeng_CK";
 function notify(t, s) { console.log("威锋签到 " + t + " " + (s || "")); $notification.post("威锋签到", t, s || ""); }
 
@@ -43,19 +44,32 @@ if (typeof $request !== "undefined") {
       } else { notify("签到失败", (msg || ("code " + code)) + "，请打开威锋 App 刷新 CK"); $done(); }
     });
   }
-  function login() {
+  function login(onFail) {
     const body = "account=" + encodeURIComponent(arg.username) + "&password=" + encodeURIComponent(arg.password);
     $httpClient.post({ url: "https://api.wfdata.club/v1/auth/signin", headers: Object.assign(headers(), { "Content-Type": "application/x-www-form-urlencoded" }), body }, (err, resp, data) => {
-      let j; try { j = JSON.parse(data); } catch (e) { notify("签到失败", "重新登录失败"); $done(); return; }
-      if (j.status && j.status.code === 0 && j.data && j.data.accessToken) {
+      let j; try { j = JSON.parse(data); } catch (e) { j = null; }
+      if (j && j.status && j.status.code === 0 && j.data && j.data.accessToken) {
         ck = ck || {};
         ck.token = j.data.accessToken;
         $persistentStore.write(JSON.stringify(ck), KEY); $persistentStore.write(String(Date.now()), KEY + "_time");
+        console.log("威锋 CK 已用账号密码刷新");
         sign(true);
-      } else { notify("签到失败", "重新登录失败：" + ((j.status && j.status.message) || "")); $done(); }
+      } else {
+        console.log("威锋重新登录失败 status=" + (resp && resp.status) + " body=" + String(data || "").slice(0, 200));
+        if (onFail) { onFail(); return; }
+        notify("签到失败", "重新登录失败：" + ((j && j.status && j.status.message) || ""));
+        $done();
+      }
     });
   }
+  const ckTime = Number($persistentStore.read(KEY + "_time") || 0);
+  const ckStale = !ckTime || Date.now() - ckTime > 36 * 3600 * 1000;
   if (!ck && arg.username && arg.password) { ck = { token: "", env: "", rid: "" }; login(); }
   else if (!ck) { notify("签到失败", "未获取 CK，请打开威锋 App"); $done(); }
+  else if (ckStale && arg.username && arg.password) {
+    // 填了账号密码且 CK 超过 36 小时：先主动登录刷新 CK，失败回退旧 CK 签到
+    console.log("威锋 CK 已超过 36 小时，用账号密码主动刷新");
+    login(() => sign(true));
+  }
   else { console.log("威锋 CK 长度 token=" + (ck.token||"").length + " env=" + (ck.env||"").length + " rid=" + (ck.rid||"").length); sign(false); }
 }

@@ -1,12 +1,12 @@
 #!name = 威锋
-#!desc = 签到：每日自动签到，每天 07:14 和 17:14 自动运行；打开威锋 App 获取 CK
+#!desc = 签到：每日自动签到，每天 07:14 和 17:14 自动运行；打开威锋 App 获取 CK，填账号密码可自动刷新 CK
 #!openUrl = https://apps.apple.com/app/id1411932809
 #!author = Muse
 #!homepage = https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.lpx
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5d/a8/b5/5da8b5c1-7f0a-a519-5b8c-f4eee2bb0778/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
 #!source = 0b699377fe3a301229b96ec49a27afc81c317f2f76025e19a4f3076814371640
 #!system = iOS,iPadOS,tvOS,macOS
-#!date = 2026-12-26
+#!date = 2027-01-02
 #!tag = 签到,威锋
 #!type = normal
 
@@ -21,8 +21,8 @@ password = input,"",tag=密码,desc=可选，只保存在本机；Egern 请在�
 DOMAIN-SUFFIX,wfdata.club,DIRECT
 
 [Script]
-request if ${url} ~= /^https:\/\/api\.wfdata\.club\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.js?v=20261226f") with tag="威锋获取CK", timeout=20, enable=${getCK}
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.js?v=20261226f") with tag="威锋签到", timeout=300, enable=${autoSign}
+request if ${url} ~= /^https:\/\/api\.wfdata\.club\// then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.js?v=20270102a") with tag="威锋获取CK", timeout=20, enable=${getCK}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/WeiFeng.js?v=20270102a") with tag="威锋签到", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = api.wfdata.club
