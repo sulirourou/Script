@@ -31,8 +31,22 @@ export default async function (ctx) {
   let code = reka.store.get("cu_src_cache_v2");
   const ts = Number(reka.store.get("cu_src_cache_v2_ts") || 0);
   if (!code || Date.now() - ts > 21600000) {
-    try { code = await (await reka.fetch(SRC, { policy: "direct" })).text(); reka.store.set("cu_src_cache_v2", code); reka.store.set("cu_src_cache_v2_ts", String(Date.now())); } catch (_) {}
+    // 拉取兜底（2027-01-02 三家白屏教训）：先按规则走（GitHub 多半走代理），
+    // 再直连；都失败用旧缓存，绝不因一次拉取失败白屏
+    for (const opt of [{ timeout: 10 }, { policy: "direct", timeout: 10 }]) {
+      try {
+        const fresh = await (await reka.fetch(SRC, opt)).text();
+        if (fresh && fresh.length > 1000 && fresh.includes("export default")) {
+          code = fresh;
+          reka.store.set("cu_src_cache_v2", code);
+          reka.store.set("cu_src_cache_v2_ts", String(Date.now()));
+          break;
+        }
+      } catch (_) {}
+    }
+    if (!code) code = reka.store.get("cu_src_cache"); // v1 旧缓存兜底
   }
+  if (!code) throw new Error("原作者脚本拉取失败且无缓存，请稍后刷新");
   code = code.split(" ✓").join(""); // 去勾（ye 2027-01-02）
   // 截取原脚本数据 ds，适配层按移动版式重建（ye 2027-01-02：联通没抄对）
   code = code.replace("return uiStyle === 'dash' ? buildDash(family, title, ds) : buildIos(family, title, ds);",

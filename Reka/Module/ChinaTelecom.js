@@ -36,18 +36,24 @@ export default async function (ctx) {
   // 原作者脚本缓存 6 小时（同移动/联通适配层）：每次刷新直连 GitHub 拉脚本，
   // 一慢就把面板 30 秒超时耗光；拉取失败用旧缓存兜底
   let code = reka.store.get("ct_src_cache_v2");
-  const srcTs = Number(reka.store.get("ct_src_cache_v2_ts") || 0);
-  if (!code || Date.now() - srcTs > 21600000) {
-    try {
-      const fresh = await (await reka.fetch(SRC, { policy: "direct", timeout: 10 })).text();
-      if (fresh && fresh.length > 1000 && fresh.includes("export default")) {
-        code = fresh;
-        reka.store.set("ct_src_cache_v2", code);
-        reka.store.set("ct_src_cache_v2_ts", String(Date.now()));
-      }
-    } catch (_) {}
+  const ts = Number(reka.store.get("ct_src_cache_v2_ts") || 0);
+  if (!code || Date.now() - ts > 21600000) {
+    // 拉取兜底（2027-01-02 三家白屏教训）：先按规则走（GitHub 多半走代理），
+    // 再直连；都失败用旧缓存，绝不因一次拉取失败白屏
+    for (const opt of [{ timeout: 10 }, { policy: "direct", timeout: 10 }]) {
+      try {
+        const fresh = await (await reka.fetch(SRC, opt)).text();
+        if (fresh && fresh.length > 1000 && fresh.includes("export default")) {
+          code = fresh;
+          reka.store.set("ct_src_cache_v2", code);
+          reka.store.set("ct_src_cache_v2_ts", String(Date.now()));
+          break;
+        }
+      } catch (_) {}
+    }
+    if (!code) code = reka.store.get("ct_src_cache"); // v1 旧缓存兜底
   }
-  if (!code) throw new Error("原作者脚本拉取失败且无缓存");
+  if (!code) throw new Error("原作者脚本拉取失败且无缓存，请稍后刷新");
   // 统一移动版文案：无用量兜底、去勾、快照阈值放宽（原作者 insights 同移动旧版）
   code = code.replace("预计够用 ${days} 天 ✓", "预计够用 ${days} 天")
     .replace("flowMB > snap.start + 1", "flowMB > snap.start + 100")

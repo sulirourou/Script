@@ -4,7 +4,7 @@ meta:
   id: sulirourou.chinatelecom
   name: 中国电信
   description: 话费/流量/语音（App RSA 登录 + 自动重登），dash 仪表盘 / ios iOS 风格 × glass 透明 / classic 原版（基于 iBL3ND 数据 + Hark 布局改版）
-  version: 1.0.7
+  version: 1.0.8
   author: "@sulirourou"
   homepage: https://telecom.nufe.ccwu.cc
   icon: https://iili.io/nEufFXR.png
@@ -67,7 +67,7 @@ arguments:
         label: classic 原版渐变
 script-sources:
   telecom:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/ChinaTelecom.js?v=8
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/ChinaTelecom.js?v=9
     interval: 21600
 scripts:
   - id: telecom-panel
