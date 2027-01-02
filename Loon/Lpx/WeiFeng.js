@@ -1,11 +1,11 @@
-// 威锋签到 v1.2 (2027-01-02)：填了账号密码且 CK 超过 36 小时先主动登录刷新
+// 威锋签到 v1.3 (2027-01-02)：填了账号密码且 CK 超过 36 小时先主动登录刷新，且不再提示 CK 过期；没填才提示
 const KEY = "WeiFeng_CK";
 function notify(t, s) { console.log("威锋签到 " + t + " " + (s || "")); $notification.post("威锋签到", t, s || ""); }
 
 const _origNotify = notify;
 notify = function(t, s) {
   const ct = Number($persistentStore.read(KEY + "_time") || 0);
-  if (ct && Date.now() - ct > 36 * 3600 * 1000 && !/CK 已/.test(t)) s = (s ? s + "；" : "") + "CK 已超过 36 小时，若失败请打开 App 刷新";
+  if (!globalThis.__WF_HAS_CRED && ct && Date.now() - ct > 36 * 3600 * 1000 && !/CK 已/.test(t)) s = (s ? s + "；" : "") + "CK 已超过 36 小时，若失败请打开 App 刷新";
   $persistentStore.write(JSON.stringify({ time: new Date().toISOString(), title: t, detail: s || "" }), KEY + "_result");
   _origNotify(t, s);
 };
@@ -34,7 +34,8 @@ if (typeof $request !== "undefined") {
     }
   }
   if (typeof ctx !== "undefined" && ctx.env) { arg.username = arg.username || ctx.env.username || ctx.env.WF_USERNAME; arg.password = arg.password || ctx.env.password || ctx.env.WF_PASSWORD; }
-  console.log("威锋账号参数 " + (arg.username && arg.password ? "有" : "无"));
+  globalThis.__WF_HAS_CRED = !!(arg.username && arg.password);
+  console.log("威锋账号参数 " + (globalThis.__WF_HAS_CRED ? "有" : "无"));
   let ck = null;
   try { ck = JSON.parse($persistentStore.read(KEY) || "null"); } catch (e) {}
   function headers() {
