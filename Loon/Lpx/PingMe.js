@@ -64,6 +64,7 @@
       }
     });
   }
-  setTimeout(function () { if (!doneCalled) { console.log(APP_NAME + " 超时未结束，已强制结束"); globalThis.$done(typeof $request !== "undefined" || typeof $response !== "undefined" ? {} : undefined); } }, 90000); // watchdog
+  // watchdog：原作者 5 次视频间隔 30 秒，光等待 120 秒，看门狗须大于 150 秒（2027-01-02 实测 90 秒被掐断无通知）
+  setTimeout(function () { if (!doneCalled) { console.log(APP_NAME + " 超时未结束，已强制结束"); if (typeof $request === "undefined" && typeof $response === "undefined") $notification.post(APP_NAME, "执行超时", "脚本 240 秒未结束，已强制结束，请查看日志"); globalThis.$done(typeof $request !== "undefined" || typeof $response !== "undefined" ? {} : undefined); } }, 240000);
   tryLoad(0, null);
 })();

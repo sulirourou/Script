@@ -6,7 +6,7 @@
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a2/c5/9f/a2c59f3e-be77-cd0f-1f5c-533f933ff404/AppIcon-0-0-1x_U007emarketing-0-8-0-0-sRGB-85-220.png/512x512bb.jpg
 #!source = 92208245901f80e0f13a969638d23e16f2d82e96ccd495267441d80a180f5a5e
 #!system = iOS,iPadOS,tvOS,macOS
-#!date = 2026-12-24
+#!date = 2027-01-02
 #!tag = 签到,PingMe
 #!type = normal
 
@@ -17,11 +17,11 @@ signTime = input,"8 7,17 * * *",tag=签到时间,desc=cron 表达式，默认每
 
 [Script]
 # 获取 CK：原 QX script-request-header
-request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=20261231d") with tag="PingMe获取CK", timeout=20, requires_body=true, enable=${getCK}
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=20270102a") with tag="PingMe获取CK", timeout=20, requires_body=true, enable=${getCK}
 # 保存邀请码：原 QX script-response-body
-response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=20261231d") with tag="PingMe邀请码", timeout=20, requires_body=true, enable=${getCK}
+response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=20270102a") with tag="PingMe邀请码", timeout=20, requires_body=true, enable=${getCK}
 # 每日任务：原 QX task_local 25 8 * * *
-cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=20261231d") with tag="PingMe签到与5次视频", timeout=300, enable=${autoSign}
+cron ${signTime} then script("https://raw.githubusercontent.com/sulirourou/Script/main/Loon/Lpx/PingMe.js?v=20270102a") with tag="PingMe签到与5次视频", timeout=300, enable=${autoSign}
 
 [Mitm]
 hostname = api.pingmeapp.net
