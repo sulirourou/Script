@@ -234,17 +234,17 @@
       "bundleIdentifier": "com.kdt.livecontainer",
       "developerName": "123huaiyy",
       "localizedDescription": "Ultimate-ThemeMod · LiveContainer + SideStore + StikDebug",
-      "iconURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/raw/v3.8.19.11-ultimate/LiveContainer/screenshots/AppIcon1024.png",
+      "iconURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/raw/v3.8.19.13-ultimate/LiveContainer/screenshots/AppIcon1024.png",
       "versions": [
         {
           "version": "3.8.19",
-          "buildVersion": "3819.11",
+          "buildVersion": "3819.13",
           "date": "2027-01-02",
-          "localizedDescription": "Ultimate-ThemeMod · 3.8.19.11\n修复列表布局下美化不生效的问题，保留原有布局。尝试修复部分配对、证书获取和开发者门户 1100 报错。",
+          "localizedDescription": "Ultimate-ThemeMod · 3.8.19.13\n优化登录状态恢复，减少重启后续签的等待。尝试修复部分开发者门户 1100 报错。",
           "minOSVersion": "15.0",
-          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.19.11-ultimate/LiveContainer-SideStore-3.8.19-Ultimate-ThemeMod.ipa",
-          "size": 94075000,
-          "sha256": "800bde8bfbb1c5815700ceef99a7d7c68d8f791621e937e7794ad77bf3d14a0b"
+          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.19.13-ultimate/LiveContainer-SideStore-3.8.19-Ultimate-ThemeMod.ipa",
+          "size": 94095425,
+          "sha256": "e8b84675e5476bb123b299384b7250700829f5180642234f5c1bf8656505b80e"
         }
       ],
       "appPermissions": {
