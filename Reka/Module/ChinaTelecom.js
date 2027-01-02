@@ -6,12 +6,12 @@ export default async function (ctx) {
     CT_PHONE: a.ctPhone || "", CT_PASSWORD: a.ctPassword || "", CT_DEVICE_ID: a.ctDeviceId || "",
     CT_SHOW_GENERAL_FLOW: String(a.ctShowGeneralFlow !== false),
     CT_SHOW_DIRECTIONAL_FLOW: String(a.ctShowDirectionalFlow !== false),
-    CT_SHOW_USED_FLOW: String(!!a.ctShowUsedFlow),
-    CT_SHOW_USED_VOICE: String(!!a.ctShowUsedVoice),
+    CT_SHOW_USED_FLOW: "false", // 统一剩余流量（同移动）
+    CT_SHOW_USED_VOICE: "false", // 统一剩余语音
     CT_TITLE: a.ctTitle || "",
     CM_LAYOUT: a.ctLayout || "dash", CT_LAYOUT: a.ctLayout || "dash",
     CM_WIDGET_STYLE: a.ctWidgetStyle || "glass", CT_WIDGET_STYLE: a.ctWidgetStyle || "glass",
-    CM_PHONENUMBER: a.ctPhone || "", CM_SHOW_USED_FLOW: String(!!a.ctShowUsedFlow),
+    CM_PHONENUMBER: a.ctPhone || "", CM_SHOW_USED_FLOW: "false",
   };
   const storage = {
     get: (k) => { const v = reka.store.get(k); return v == null ? null : v; },
@@ -33,11 +33,11 @@ export default async function (ctx) {
   }
   const ectx = { env, storage, http, widgetFamily: "systemLarge",
     notify: (o) => reka.notify(o.title || "", o.body || o.subtitle || "") };
-  // 原作者脚本缓存一天（同移动/联通适配层）：每次刷新直连 GitHub 拉脚本，
+  // 原作者脚本缓存 6 小时（同移动/联通适配层）：每次刷新直连 GitHub 拉脚本，
   // 一慢就把面板 30 秒超时耗光；拉取失败用旧缓存兜底
   let code = reka.store.get("ct_src_cache");
   const srcTs = Number(reka.store.get("ct_src_cache_ts") || 0);
-  if (!code || Date.now() - srcTs > 86400000) {
+  if (!code || Date.now() - srcTs > 21600000) {
     try {
       const fresh = await (await reka.fetch(SRC, { policy: "direct", timeout: 10 })).text();
       if (fresh && fresh.length > 1000 && fresh.includes("export default")) {
@@ -48,6 +48,12 @@ export default async function (ctx) {
     } catch (_) {}
   }
   if (!code) throw new Error("原作者脚本拉取失败且无缓存");
+  // 统一移动版文案：无用量兜底、去勾、快照阈值放宽（原作者 insights 同移动旧版）
+  code = code.replace("预计够用 ${days} 天 ✓", "预计够用 ${days} 天")
+    .replace("flowMB > snap.start + 1", "flowMB > snap.start + 100")
+    .replace(`    if (vals.length) {`,
+      `    if (!vals.length) forecast = flowMB / daysLeft >= 512 ? { text: '暂无用量 · 流量充足', color: C_VOICE } : { text: '暂无用量记录', color: SUB };
+    if (vals.length) {`);
   const fn = new Function(code.replace(/export\s+default\s+/, "return "))();
   return __withCards(await fn(ectx));
 }

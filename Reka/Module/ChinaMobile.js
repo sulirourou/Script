@@ -31,7 +31,7 @@ export default async function (ctx) {
   };
   let code = reka.store.get("cm_src_cache");
   const ts = Number(reka.store.get("cm_src_cache_ts") || 0);
-  if (!code || Date.now() - ts > 86400000) {
+  if (!code || Date.now() - ts > 21600000) {
     try { code = await (await reka.fetch(SRC, { policy: "direct" })).text(); reka.store.set("cm_src_cache", code); reka.store.set("cm_src_cache_ts", String(Date.now())); } catch (_) {}
   }
   const fn = new Function(code.replace(/export\s+default\s+/, "return ") )();

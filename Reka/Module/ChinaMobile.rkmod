@@ -4,7 +4,7 @@ meta:
   id: sulirourou.chinamobile
   name: 中国移动
   description: 剩余话费 + 流量/其他流量/语音半圆仪表 + 近 7 天流量柱状图。先在「中国移动」App 用短信验证码登录一次自动捕获参数
-  version: 1.0.10
+  version: 1.0.11
   author: "@sulirourou"
   homepage: https://github.com/sulirourou/Script
   icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChinaMobile.png
@@ -36,8 +36,8 @@ mitm:
     - 10086.online-cmcc.cn
 script-sources:
   cm:
-    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/ChinaMobile.js?v=8
-    interval: 86400
+    url: https://raw.githubusercontent.com/sulirourou/Script/main/Reka/Module/ChinaMobile.js?v=9
+    interval: 21600
 scripts:
   - id: cm-capture-req
     name: 中国移动登录捕获
